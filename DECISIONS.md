@@ -1,0 +1,292 @@
+# Design decisions
+
+Each entry: what was chosen, the alternatives, and why.
+
+## Phase 1: Ingestion
+
+### 1. Docling as the main parser, pdfplumber only as a per-file fallback
+- **Chosen:** Docling (layout model + TableFormer) for all reports. If Docling raises on a
+  file, that file is re-parsed with pdfplumber (page text + `extract_tables`), and the
+  output JSON records `"parser": "pdfplumber"`.
+- **Alternatives:** pdfplumber/PyMuPDF only; Unstructured; LlamaParse (paid API).
+- **Why:** Annual reports have multi-row headers, merged cells and two-column layouts.
+  Docling recovers table structure and reading order, and labels headings, which
+  heading-based chunking needs. pdfplumber has no notion of headings, so it is a last resort,
+  not a peer. Local and free, which keeps eval runs cheap and repeatable.
+
+### 2. OCR off
+- **Chosen:** `do_ocr=False`.
+- **Alternatives:** OCR on every page.
+- **Why:** Listed Indian companies publish born-digital PDFs with a text layer. OCR adds
+  minutes per report on CPU and can introduce digit errors, which are fatal for financial
+  numbers. Revisit if a scanned report turns up (the chunk count would be near zero).
+
+### 3. A flat "elements" list between the parser and the chunker
+- **Chosen:** `parse_pdf.py` turns a Docling document into a list of plain dicts
+  (`heading` / `text` / `table`, each with `page`). The chunker only sees these.
+- **Alternatives:** chunk directly from the Docling document; use Docling's HybridChunker.
+- **Why:** The chunker and table logic can be unit-tested in milliseconds without models or
+  PDFs, and the pdfplumber fallback just has to produce the same dicts. HybridChunker was
+  skipped because I want explicit control over two rules below (one page per chunk, tables
+  as separate records).
+
+### 4. Chunk by section heading, never across a page, max 1,500 characters
+- **Chosen:** A new chunk starts at every heading and every page break. Paragraphs under the
+  same heading on the same page are packed together up to `MAX_CHUNK_CHARS = 1500`; longer
+  text is split at sentence ends. The limit is written into every output file
+  (`chunk_max_chars`).
+- **Alternatives:** fixed-size windows with overlap; semantic chunking; chunks that span pages
+  with a page range.
+- **Why:**
+  - Headings keep one topic per chunk ("Risk Management" does not bleed into "Dividend").
+  - One page per chunk means every citation is a single exact page, which the eval's
+    retrieval hit rate ("was the correct page retrieved?") depends on.
+  - 1,500 chars (~350 to 400 tokens) stays under bge-small's 512-token limit with room for a
+    heading prefix later, so nothing is silently truncated at embedding time.
+  - No overlap: section and page boundaries already give natural breaks, and overlap
+    would double-count text in BM25.
+  - Chunk size is a variable to test in Phase 5, not a settled choice.
+
+### 5. Two section fields: raw heading and a broad category
+- **Chosen:** `section` = the nearest heading text as printed; `section_category` = one of
+  ~12 fixed buckets (Risk factors, Balance sheet, Directors' report, ...) from keyword rules,
+  else "Other".
+- **Alternatives:** raw heading only; LLM classification of each section.
+- **Why:** Raw headings differ between companies ("Board's Report" vs "Directors' Report"),
+  so filtering needs a shared vocabulary. Keyword rules are free, deterministic and easy to
+  extend; an LLM classifier can be added later if the eval shows misfiled sections matter.
+
+### 6. Reject suspicious headings
+- **Chosen:** A Docling heading is kept only if it is at most 120 chars and more than half
+  letters; otherwise it is treated as body text.
+- **Why:** Docling labels bold figures ("12,345") and bold full sentences as section headers
+  in financial statements, which would start bogus sections and cut chunks short.
+
+### 7. Tables stored twice: structured record + summary chunk
+- **Chosen:** Each table becomes (a) a record in `tables` with `columns` and `rows` for
+  `get_table(id)` and calculations, and (b) a chunk of `type: "table"` whose text is a
+  summary, linked by `table_id`. Multi-row headers are joined per column
+  ("Consolidated / FY24").
+- **Alternatives:** embed the markdown table directly; LLM-written table summaries.
+- **Why:** Embeddings of raw grids of numbers retrieve badly, but the agent needs exact cells
+  to compute margins. The summary is deterministic (context line, column names, rows as
+  text, and row labels beyond the first 15). No LLM call: ingestion stays free and
+  reproducible, and row labels like "Revenue from operations" carry most of the search
+  signal. An LLM summary is a candidate experiment for Phase 5.
+
+### 8. Page footers dropped; page headers kept as `document_part` (see 13)
+- **Why:** Repeated lines like "Annual Report 2023-24 | 45" add noise to every chunk and
+  distort BM25, so footers are dropped (page numbers are read separately, see 11).
+  Running headers like "Consolidated Financial Statements" say which part of the report a
+  page belongs to, so they are kept as metadata instead of text.
+
+### 9. Company and fiscal year come from the file name
+- **Chosen:** Files must be named like `tcs_FY24.pdf` or `hdfc-bank_FY25.pdf`.
+  FY follows the Indian convention: FY24 = April 2023 to March 2024.
+- **Alternatives:** detect from the cover page text.
+- **Why:** Cover pages say "2023-24", "Integrated Annual Report 2024" or nothing usable;
+  detection would be fragile for four companies. The parser rejects unknown names loudly
+  instead of guessing.
+
+### 10. One JSON file per report
+- **Chosen:** `data/processed/<Company>_<FY>.json` with report metadata, `chunks`, `tables`,
+  parse time and parser used. Already processed reports are skipped unless `--force`.
+- **Why:** Parsing a 300-page report takes minutes on CPU; caching per report means
+  Phase 2 experiments never re-parse. JSON is easy to inspect by hand when a citation looks
+  wrong.
+
+### 11. Two page numbers on every chunk: `pdf_page` and `printed_page`
+- **Chosen:** Every chunk and table stores `pdf_page` (1-based position in the PDF file) and
+  `printed_page` (the label printed on the page: `"288"`, a spread range like `"42-43"`, or
+  `null`). Citations show `printed_page`; the UI opens the PDF with `#page=<pdf_page>`.
+  The eval set records both for every source (format below).
+- **Alternatives:** PDF page only; printed page only; compute printed page as
+  `pdf_page + offset`.
+- **Why:**
+  - The two differ, and not by a fixed amount across reports. The Infosys FY24 file in
+    `data/raw` is an excerpt whose first page is printed page 287; a full report starts
+    numbering after the cover pages.
+  - A reader checks a citation against the printed number. A PDF viewer can only jump
+    to a position. Storing both serves both, with no lookups at answer time.
+  - A single offset would be wrong after unnumbered inserts and spreads, and would hide
+    pages where detection failed.
+- **Detection rule** (`ingest/pages.py`, pdfplumber word boxes, independent of Docling):
+  - Look only at the outermost line of the bottom 10% of the page, then of the top 10%.
+    Table rows and signature blocks just above a footer often end in numbers too. A real
+    case is PDF page 41 of the Infosys file, where currency rows ending in "49" sit inside
+    the footer band.
+  - Accept an integer 1 to 1500 at the left or right end of that line. Years and values
+    like "2023-24" or "24,095" are rejected.
+  - A line with consecutive numbers at both ends is a two-page spread: `"n-(n+1)"`.
+    Non-consecutive numbers at both ends give `null`.
+  - If the outermost line looks like a table row (more than 3 words, mostly numbers or
+    dashes), the page gets `null`; the next line up is not tried. Real case: PDF page 15,
+    a landscape table whose printed number is rotated into the side margin.
+  - If the header and footer disagree, the page gets `null`. Nothing is inferred from
+    neighbouring pages.
+- **Why null instead of guessing:** a wrong page number in a citation is worse than an
+  honest "PDF p. 15". Each output file stores the full `printed_pages` map and
+  `printed_pages_found`, so gaps are visible. On the Infosys FY24 excerpt, 77 of 79 pages
+  are detected, all consistent with printed = PDF + 286; pages 1 (index, no footer) and
+  15 (rotated number) are `null`.
+- **Citation format:** `Infosys FY24, p. 288`, `pp. 42-43` for a spread, or
+  `PDF p. 15` when there is no printed number.
+- **Eval source format (Phase 5):** each source in `eval/questions.json` is
+  `{"company", "fiscal_year", "pdf_page", "printed_page"}`. Retrieval hit rate is scored on
+  `pdf_page`, which is always present and unique. A spread is one PDF page, so a range
+  like "42-43" causes no ambiguity.
+
+### 12. Year rows join the table header; unlabeled amount rows are flagged, not labelled
+- **Problem found:** Docling marks only the first header row. In the Infosys P&L
+  (printed p. 300) the columns came out as "Year ended March 31," twice, with
+  `['', '', '2024', '2023']` as a data row, so nothing said which column was FY24.
+- **Chosen:** Rows directly below the header whose first cell is empty and whose other
+  cells all name a period join the header. Period names include "2024", "2023-24", "FY24",
+  "FY 2024", "Fiscal 2024" and "As at March 31, 2024". Columns become
+  "Year ended March 31, / 2024".
+  Rows are now `{"cells": [...], "is_total_candidate": bool}`. The flag is true when the
+  first cell is empty and the rest are amounts or nil dashes (e.g. `['', '', '26,248',
+  '24,108']`).
+  Two more header patterns found on the real file:
+  - **Units line as header:** in 23 tables Docling marked only "(In ₹ crore)" as the
+    header, so the real header rows became data. Unit rows at the top are now lifted out
+    into a `units` field (also written into the table summary), and the header starts
+    after them.
+  - **Multi-row headers:** Docling repeats the first header cell ("Particulars") on every
+    extra header row. Rows that repeat it and hold no amounts join the header.
+  Result on Infosys FY24: tables with duplicate column names fell from 40 to 20. The rest
+  are mostly two-level group headers where the second level is missing (e.g. "As at
+  March 31, 2024" over two unnamed sub-columns), plus 2 signature blocks parsed as tables.
+- **Alternatives:** trust Docling's header flags; label unlabeled rows "Total"; drop them.
+- **Why:** A calculation tool needs to know which column is which year. Unlabeled rows are
+  usually subtotals, but of what (one group, or everything above) can't be told from
+  the grid. A made-up "Total" label would be a guess presented as fact, so the row is
+  only flagged and the agent decides with the table in view.
+
+### 13. `document_part` from running headers, never used as `section`
+- **Problem found:** "Consolidated Financial Statements" is printed at the top of every
+  page, and Docling labels it a section heading. It became the section of 108 of 400
+  chunks, overwriting real headings (e.g. RSU grants, printed p. 334).
+- **Chosen:** A running header is (a) any Docling page header, or (b) a heading that opens
+  at least 3 pages, or 10% of the pages if that is more. Text containing "annual report"
+  (the report title) is excluded. It is stored on every chunk and table as `document_part`,
+  carried forward over pages without one. It never sets the section. When the part
+  changes, the section resets, so a section from one part can't leak into the next.
+- **Alternatives:** delete such headings; a fixed list of known part names.
+- **Why:** Deleting loses useful context. In a full report "Consolidated" vs "Standalone"
+  statements decides which number is meant. A fixed list would break across companies.
+  The "opens many pages" test is what separates a running header from a heading that just
+  repeats inside the text, like "Accounting policy" (37 chunks, under many different notes).
+
+### 14. "(contd.)" stripped from headings; continued tables linked
+- **Chosen:** "(contd.)", "- Continued" and "(Cont'd)" are removed from headings, so a
+  continued section keeps one name. A table gets `continues_table_id` pointing at the
+  previous table only when all of these hold:
+  1. That table is on the previous page.
+  2. Nothing but headers, the same heading, or short lines like "(₹ in crore)" come
+     between them.
+  3. Both have the same number of columns.
+  4. There is evidence: the section was re-announced with "(contd.)" on the new page, or
+     the headers match.
+- **Header match** (`headers_match`) ignores unit phrases and compares words per column:
+  one header's words must all appear in the other. This is because Docling writes the
+  same printed header differently on each page: "(In ₹ crore) Total" vs "Total", and
+  "As at March 2024" vs "As at March 31, / 2024".
+- **Measured on Infosys FY24:**
+  - Column count alone gave 19 links.
+  - Exact header equality gave 8, losing real continuations (business segments, other
+    financial assets, subsidiary lists).
+  - Word-based matching gives 16.
+  - The pages 29 → 30 link was first suspected wrong (rows switch to "Estimated useful
+    life"). The PDF shows it is the same intangible-assets table, with the same headers
+    repeated, so it is correct.
+- **Alternatives:** merge the parts into one table; link on column count alone.
+- **Why:** Linking keeps each part's own page for citations, while `get_table` can follow
+  the link to rebuild the full table. A missing link is safer than linking two unrelated
+  tables. Tables whose headers Docling broke (placeholders like `col_3`) are never linked
+  by header; they still link through "(contd.)".
+
+### 14a. Signature blocks dropped
+- **Chosen:** A table with a signatory marker ("DIN", "Membership No", "on behalf of the
+  Board", "Firm's Registration No") and no amount cells is not stored.
+- **Why:** Docling lays out the signature block after each statement as a table. It holds
+  no data, but its names and DINs would match queries about directors. Requiring "no amounts"
+  keeps any real table that merely mentions the Board. 5 such tables removed from
+  Infosys FY24.
+
+### 15. Text chunks under 100 characters merged into the next chunk on the same page
+- **Chosen:** `MIN_CHUNK_CHARS = 100`. A short text chunk is prepended to the next chunk on
+  its page, whether that is text or a table summary. Several short chunks in a row all
+  move on together. A short chunk that is last on its page stays as is.
+- **Why:** The first run had chunks as short as 12 chars: unit lines, one-line notes,
+  fragments. On their own they are too short to retrieve but crowd results. Before a table
+  they are often the units ("(₹ in crore)"), which belong next to the table.
+- **Trade-off:** the merged text takes the next chunk's section. That is usually right, since
+  a line just above a table describes it, but a stray line could be filed under the following
+  section.
+
+### 16. Docling output cached as JSON, in resumable 25-page batches
+- **Chosen:** `data/cache/docling/<Company>_<FY>/pages_0001-0025.docling.json` and so on,
+  each with a `.meta.json` holding that batch's Docling time.
+  - `--force` rebuilds chunks from the cache in seconds; `--reparse` deletes the cache and
+    runs Docling again.
+  - After each batch, progress is printed and appended to `data/processed/ingest.log`:
+    pages done, batch time, and minutes left (average time per page so far × pages left).
+- **Crash safety:**
+  - Each file is written to `.tmp` and then renamed, so a final name only ever holds a
+    complete file.
+  - The `.meta.json` is written last, and a batch without one counts as unfinished.
+  - A rerun resumes at the first page no finished batch covers, and a new batch never
+    overlaps an existing one.
+  - A crash therefore loses at most the batch in progress, about 25 pages or ~7 minutes
+    at measured speeds.
+- **Alternatives:** one cache file per report (the first version); per-page files; no cache.
+- **Why:**
+  - Docling took 25 min for the 79-page excerpt, and a full report takes 1.5–2 hours.
+  - The laptop already shut down once mid-task and corrupted half-written files in the
+    venv, so losing a 2-hour parse is a real risk.
+  - 25 pages keeps the loss small while adding few files and only one model load per run.
+  - Docling keeps absolute page numbers when given a page range, so batches join
+    without renumbering.
+- **Trade-off:** Docling sees each batch alone, so reading order or a table split exactly
+  at a batch boundary is handled per batch. Continued tables are still linked across the
+  boundary, because linking happens after the batches are joined.
+
+### 17. Scope: 6 reports (Infosys, TCS, Wipro x FY24, FY25)
+- **Chosen:** 3 companies x 2 years instead of 4 x 4.
+- **Why:** At ~19 s/page on this laptop (i3-1005G1, 2 cores), 16 full reports would take
+  over 24 hours to parse. Three IT services peers report the same metrics (margin,
+  attrition, headcount), so cross-company questions compare like with like. Two years still
+  allow cross-year questions. HDFC Bank was dropped because bank financials use different
+  line items, which would make most cross-company comparisons meaningless.
+
+### 18. Docling settings: keep ACCURATE table mode, 4 threads (measured)
+- **Test:** PDF pages 21–30 of Infosys FY24 (1.7 tables/page, same as the whole file),
+  each config in its own process, model loading excluded, run one after another on the
+  i3-1005G1 (2 cores / 4 threads, 7.8 GB). Quality is measured against ACCURATE/4 threads:
+  share of its table cells found on the same page, and tables with an identical grid.
+
+  | Config | s/page | Cell recall | Identical tables |
+  |---|---|---|---|
+  | accurate, 4 threads (current) | 16.7 | 100% | 17/17 |
+  | fast, 4 threads | 8.8 | 91.5% | 7/17 |
+  | accurate, 2 threads | 16.8 | 100% | 17/17 |
+  | fast, 2 threads | 8.7 | 91.5% | 7/17 |
+  | no table model (diagnostic) | 2.9 | – | – |
+
+- **Findings:**
+  - The table model is ~83% of the parse time.
+  - Thread count makes no difference on this CPU.
+  - FAST halves the time, but loses 3.9% of numeric cells (18 of 457) and merges rows:
+    "Amortization expense" and "Deletions" become one cell, and two row labels on the PP&E
+    roll-forward run together.
+- **Chosen:** ACCURATE, 4 threads.
+- **Why:** A merged row moves values next to the wrong label. That gives a wrong answer
+  that looks right, which is worse than a slow parse. Parsing is a one-off cost
+  per report and is cached (16). The query-time path is unaffected.
+- **Time budget:** text-only pages cost ~3 s and table-heavy pages ~17 s. Six full reports
+  of ~300–350 pages should take roughly 5–9 hours in total, run overnight.
+
+### Environment note
+- Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
+  3.12 was not needed.

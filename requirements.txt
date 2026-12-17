@@ -1,0 +1,6 @@
+# Phase 1: ingestion
+docling>=2.0
+pdfplumber>=0.11
+
+# Tests
+pytest>=8.0
