@@ -8,3 +8,4 @@ data/processed/ingest.log
 *.tmp
 .claude/settings.local.json
 data/pending/
+data/samples/
