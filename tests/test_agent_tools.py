@@ -49,6 +49,21 @@ def test_missing_and_invalid_sources():
     assert resolved == {} and missing == ["a", "b", "c"]
 
 
+def test_values_are_checked_against_the_cited_passage():
+    from agent.resolve import verify_sources
+    sources = [{"text": "Basic | 20.89 | 20.73"}, {"text": "Basic | 12.56 | 10.44"},
+               {"text": "Revenue | 2,55,324"}]
+    checked = verify_sources([
+        {"name": "eps_24", "value": 20.89, "source": 2},      # wrong passage: moved to 1
+        {"name": "eps_25", "value": 12.56, "source": 2},      # right
+        {"name": "rev", "value": 255324.0, "source": 3},      # Indian grouping still matches
+        {"name": "rev_cr", "value": 25532.4, "source": 3},    # converted by the model: kept, unverified
+        {"name": "x", "value": 1.0, "source": 9}], sources)   # bad source and printed nowhere: dropped
+    assert [(c["name"], c["source"], c["verified"]) for c in checked] == [
+        ("eps_24", 1, True), ("eps_25", 2, True), ("rev", 3, True), ("rev_cr", 3, False)]
+    assert checked[0]["moved_from"] == 2
+
+
 def test_get_table_follows_continuations():
     def table(tid, page, cont=None):
         return ({"id": tid, "company": "TCS", "fiscal_year": "FY25", "document_part": "", "section": "Trend",

@@ -13,10 +13,45 @@ Candidates come from the extract step:
 where `source` is the 1-based number of the passage it was read from. The report it came
 from is that passage's fiscal_year.
 """
+import re
+
 from agent.calculator import parse_unit
 
 BASIS_ORDER = ("consolidated", "standalone")
 RESTATED_TOLERANCE = 0.005
+
+
+def numbers_in(text: str) -> list[float]:
+    """Every number printed in the text: '2,55,324' -> 255324, '(2,628)' -> 2628, '13.3%' -> 13.3."""
+    return [float(m.replace(",", "")) for m in re.findall(r"\d[\d,]*(?:\.\d+)?", text)]
+
+
+def appears_in(value, text: str) -> bool:
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        target = abs(float(value))
+        return any(abs(n - target) <= 1e-9 * max(1.0, target) for n in numbers_in(text))
+    return str(value).strip().lower() in text.lower()
+
+
+def verify_sources(candidates: list[dict], sources: list[dict]) -> list[dict]:
+    """Check each value against the passage it cites. If it is not printed there but is
+    printed in another passage, the citation moves to the first (best-ranked) such passage;
+    if it is printed nowhere
+    (e.g. the model converted units), the candidate is kept and marked unverified.
+    The LLM's attribution then never decides which report a figure came from."""
+    checked = []
+    for c in candidates:
+        source = c.get("source")
+        valid = isinstance(source, int) and 1 <= source <= len(sources)
+        if valid and appears_in(c["value"], sources[source - 1]["text"]):
+            checked.append({**c, "verified": True})
+            continue
+        elsewhere = [i for i, s in enumerate(sources, start=1) if appears_in(c["value"], s["text"])]
+        if elsewhere:
+            checked.append({**c, "source": elsewhere[0], "verified": True, "moved_from": source})
+        elif valid:
+            checked.append({**c, "verified": False})
+    return checked
 
 
 def _report_year(candidate: dict, sources: list[dict]) -> str:
@@ -56,7 +91,7 @@ def resolve(plan_variables: list[dict], candidates: list[dict], sources: list[di
         if not found:
             missing.append(name)
             continue
-        notes = []
+        notes, facts = [], {}
         wanted = (var.get("basis") or "consolidated").lower()
         same_basis = [c for c in found if (c.get("basis") or "").lower() == wanted]
         other_bases = [c for c in found if (c.get("basis") or "").lower() in BASIS_ORDER
@@ -66,18 +101,26 @@ def resolve(plan_variables: list[dict], candidates: list[dict], sources: list[di
             if other_bases:
                 o = other_bases[0]
                 notes.append(f"{o['basis']} figure also reported: {_show(o)}; {wanted} used")
+                facts["other_basis"] = o
         elif other_bases:
             pool = other_bases
             notes.append(f"no {wanted} figure found; {pool[0]['basis']} figure used")
+            facts["basis_used_instead"] = pool[0]["basis"]
         else:
-            pool = found  # basis not stated (e.g. a KPI that has only one form)
-        pool = sorted(pool, key=lambda c: _report_year(c, sources), reverse=True)  # later report first
+            pool = found  # basis not stated (e.g. a KPI that has only one form), or segment-level
+            stated = sorted({(c.get("basis") or "").lower() for c in pool} - {"", "other"})
+            if stated:
+                notes.append(f"only a {'/'.join(stated)} figure was found, not a {wanted} one")
+                facts["basis_used_instead"] = "/".join(stated)
+        # verified values first, then the later report (restated figures)
+        pool = sorted(pool, key=lambda c: (c.get("verified", True), _report_year(c, sources)), reverse=True)
         chosen = pool[0]
         for older in pool[1:]:
             if _report_year(older, sources) != _report_year(chosen, sources) and _differ(chosen, older):
                 notes.append(f"restated: the {_report_year(chosen, sources)} report gives {_show(chosen)}, "
                              f"the {_report_year(older, sources)} report gave {_show(older)}; "
                              f"the later (restated) figure is used")
+                facts["restated_from"] = {**older, "report": _report_year(older, sources)}
                 break
-        resolved[name] = {**chosen, "report": _report_year(chosen, sources), "notes": notes}
+        resolved[name] = {**chosen, "report": _report_year(chosen, sources), "notes": notes, **facts}
     return resolved, missing
