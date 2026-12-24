@@ -17,11 +17,25 @@ from retrieval.reranker import CrossEncoderReranker
 from retrieval.vector import VectorIndex
 
 
+def one_per_parent(ranked: list[tuple[dict, float]]) -> list[tuple[dict, float]]:
+    """Keep the best-ranked row group of each split table, so one long table cannot fill the
+    top k with its own groups. Documents that are not row groups are their own parent."""
+    seen, kept = set(), []
+    for doc, score in ranked:
+        parent = doc["metadata"].get("parent_chunk_id") or doc["id"]
+        if parent not in seen:
+            seen.add(parent)
+            kept.append((doc, score))
+    return kept
+
+
 class Retriever:
     def __init__(self, docs: list[dict] | None = None, bm25: BM25Index | None = None,
                  vector: VectorIndex | None = None, reranker: CrossEncoderReranker | None = None):
-        """Every part can be passed in (tests); otherwise loaded from data/ when first needed."""
+        """Every part can be passed in (tests); otherwise loaded from data/ when first needed.
+        A reranker passed in is used whatever the config's reranker_model says."""
         self._docs, self._bm25, self._vector, self._reranker = docs, bm25, vector, reranker
+        self._rerankers: dict[tuple[str, int], CrossEncoderReranker] = {}
 
     @property
     def bm25(self) -> BM25Index:
@@ -36,23 +50,28 @@ class Retriever:
             self._vector = VectorIndex()
         return self._vector
 
-    @property
-    def reranker(self) -> CrossEncoderReranker:
-        if self._reranker is None:
-            self._reranker = CrossEncoderReranker()
-        return self._reranker
+    def reranker(self, config: RetrievalConfig) -> CrossEncoderReranker:
+        """One loaded model per (model, max_length), kept for later calls."""
+        if self._reranker is not None:
+            return self._reranker
+        key = (config.reranker_model, config.rerank_max_length)
+        if key not in self._rerankers:
+            self._rerankers[key] = CrossEncoderReranker(*key)
+        return self._rerankers[key]
 
     def retrieve(self, query: str, filters: dict | None = None,
                  config: RetrievalConfig = RetrievalConfig()) -> list[dict]:
         if config.mode == "bm25":
-            ranked = self.bm25.search(query, filters, k=config.top_k)
+            ranked = self.bm25.search(query, filters, k=config.candidates)
         elif config.mode == "vector":
-            ranked = self.vector.search(query, filters, k=config.top_k)
+            ranked = self.vector.search(query, filters, k=config.candidates)
         else:
             keyword = [d for d, _ in self.bm25.search(query, filters, k=config.candidates)]
             semantic = [d for d, _ in self.vector.search(query, filters, k=config.candidates)]
             ranked = rrf([keyword, semantic], k=config.rrf_k)
-            if config.mode == "hybrid_rerank":
-                ranked = self.reranker.rerank(query, [d for d, _ in ranked[:config.rerank_top]])
+        if config.one_per_table:  # before reranking, so the cross-encoder sees distinct tables
+            ranked = one_per_parent(ranked)
+        if config.mode == "hybrid_rerank":
+            ranked = self.reranker(config).rerank(query, [d for d, _ in ranked[:config.rerank_top]])
         return [{**doc, "score": round(score, 6), "rank": rank}
                 for rank, (doc, score) in enumerate(ranked[:config.top_k], start=1)]
