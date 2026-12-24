@@ -1192,7 +1192,9 @@ Each entry: what was chosen, the alternatives, and why.
   - Which documents it misses depends on how the graph was built. The previous index grew
     by inserts and deletes; this one was built fresh in a new order.
   - So rebuilding the index changes retrieval a little, and with it the LLM prompts, even
-    when no text changes. The fix (exact search) is in 49.
+    when no text changes. Proposed fix, not yet made: exact cosine search in numpy over the
+    stored embeddings (about 2,000 vectors per report filter, so the cost is negligible),
+    keeping Chroma for storage only.
 - **Table ids stay positional** (`<Company>_<FY>_T0042`). They do appear in the agent's
   prompts (`| table_id: …`, so the extract step can ask for `get_table`).
   - Changing them now would change those prompts and lose the cached agent answers.
