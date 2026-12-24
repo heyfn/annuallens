@@ -1137,6 +1137,24 @@ Each entry: what was chosen, the alternatives, and why.
   keyed on id, then re-embeds nearly all documents: about 45 minutes here for a 0.7%
   change in chunks. Content-based ids (a hash of page and text) would re-embed only the
   300 changed ones. Not done now, because it changes every id the eval results refer to.
+- **Retrieval after the rebuild** (61-question set, agent-style, filtered; 84 sources, so one
+  source is 1.2 points):
+
+  | Config | Hit@5 before → after | Hit@10 before → after | MRR@10 |
+  |---|---|---|---|
+  | hybrid | 45% → 46% | 57% → 60% | 0.35 → 0.35 |
+  | hybrid + MiniLM rerank (default) | 48% → 45% | 61% → 60% | 0.36 → 0.34 |
+  | + BM25 top 1 (agent) | 48% → 45% | 62% → 60% | 0.36 → 0.34 |
+
+  - All moves are within noise; about 3 sources changed rank across the 5/10 cut-offs.
+    - Gains: q10's Wipro P&L (p. 272) is now found (hybrid 6th, rerank 7th), and q59
+      moves up.
+    - Losses: q57's Infosys P&L drops out of the reranker's top 10, and q14 slips from
+      10th to outside it.
+  - The q07 signature chunk is retrieved first by every config, and second for the agent's
+    query.
+  - `eval/retrieval_results.md` is left as the Phase 2 record. These numbers are from the
+    rebuilt index.
 - **Effect on the LLM evals:** the cached Phase 3 and Phase 4 answers were made against the
   old index. Questions whose retrieved passages change will miss the cache and need new
   requests. For a fair comparison, both systems must be rerun on the new index.
