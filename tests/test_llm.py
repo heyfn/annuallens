@@ -114,6 +114,21 @@ def test_qwen_grader_goes_to_groq_without_reasoning_effort(tmp_path):
     assert "reasoning_effort" not in json.loads(calls[0][1].content)
 
 
+def test_waits_for_the_token_window_before_a_request_that_would_not_fit(tmp_path):
+    low = groq_ok()
+    low.headers.update({"x-ratelimit-remaining-tokens": "200", "x-ratelimit-reset-tokens": "7.5s"})
+    llm, calls, sleeps = make({"groq": [low, groq_ok("second")]}, tmp_path)
+    llm.complete(MESSAGES)
+    assert sleeps == []
+    llm.complete([{"role": "user", "content": "x" * 3000}])  # ~1,500 tokens > 200 left
+    assert len(sleeps) == 1 and 7 < sleeps[0] <= 8.1
+
+
+def test_durations():
+    from llm.client import _duration
+    assert _duration("667ms") == 0.667 and _duration("14m24s") == 864 and _duration("7.66s") == 7.66
+
+
 def test_missing_key_names_the_variable_only():
     llm = LLM(providers=("groq",), env={}, cache_dir=None)
     with pytest.raises(LLMError, match="GROQ_API_KEY is not set"):

@@ -91,13 +91,13 @@ class Reply:
 
 
 def _duration(text: str) -> float | None:
-    """'34s', '1.5s', '2m30s', '14m24s' -> seconds."""
-    match = re.fullmatch(r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?",
-                         text.strip())
+    """'34s', '1.5s', '2m30s', '14m24s', '667ms' -> seconds."""
+    match = re.fullmatch(r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?"
+                         r"(?:(\d+(?:\.\d+)?)ms)?", text.strip())
     if not match or not any(match.groups()):
         return None
-    h, m, s = (float(g) if g else 0.0 for g in match.groups())
-    return h * 3600 + m * 60 + s
+    h, m, s, ms = (float(g) if g else 0.0 for g in match.groups())
+    return h * 3600 + m * 60 + s + ms / 1000
 
 
 def parse_rate_limit(response: httpx.Response) -> _RateLimited:
@@ -142,6 +142,7 @@ class LLM:
         self._keys = {p.name: env.get(p.key_env) for p in self.providers}
         self._http = httpx.Client(transport=transport, timeout=timeout)
         self._sleep, self.max_wait, self.retries = sleep, max_wait, retries
+        self._tokens_left: dict[str, tuple[int, float]] = {}  # provider -> (tokens, monotonic reset)
 
     # ---------- public ----------
     def complete(self, messages: list[dict], *, temperature: float = 0.0, max_tokens: int = 2048,
@@ -204,6 +205,7 @@ class LLM:
         else:
             url = GEMINI_URL.format(model=provider.model)
             headers, body = {"x-goog-api-key": api_key}, self._gemini_body(request)
+        self._pace(provider, body)
         try:
             response = self._http.post(url, headers=headers, json=body)
         except (httpx.TimeoutException, httpx.TransportError) as error:
@@ -215,8 +217,31 @@ class LLM:
         if response.status_code != 200:
             detail = _redact(response.text[:500], [api_key])
             raise LLMError(f"{provider.name} HTTP {response.status_code}: {detail}")
+        self._note_tokens_left(provider, response)
         data = response.json()
         return self._groq_text(data) if provider.api == "groq" else self._gemini_text(data)
+
+    # ---------- pacing (Groq: 8,000 tokens a minute) ----------
+    def _note_tokens_left(self, provider: Provider, response: httpx.Response) -> None:
+        left, reset = (response.headers.get("x-ratelimit-remaining-tokens"),
+                       response.headers.get("x-ratelimit-reset-tokens"))
+        seconds = _duration(reset) if reset else None
+        if left is not None and seconds is not None:
+            self._tokens_left[provider.name] = (int(left), time.monotonic() + seconds)
+
+    def _pace(self, provider: Provider, body: dict) -> None:
+        """Wait for the token window to refill before a request that would not fit in it,
+        instead of sending it and collecting a 429. The estimate is generous: ~3 characters
+        per token of the request, plus room for the reply."""
+        if provider.name not in self._tokens_left:
+            return
+        left, reset_at = self._tokens_left[provider.name]
+        estimate = len(json.dumps(body, ensure_ascii=False)) // 3 + 500
+        wait = reset_at - time.monotonic()
+        if estimate > left and wait > 0:
+            log.info("%s: waiting %.1f s for the token window (%d left, ~%d needed)",
+                     provider.name, wait, left, estimate)
+            self._sleep(min(wait, 65.0) + 0.5)
 
     @staticmethod
     def _groq_body(provider: Provider, request: dict) -> dict:
