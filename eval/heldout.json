@@ -1,0 +1,306 @@
+{
+  "about": "HELD-OUT eval set for AnnualLens. Do not open or tune on this during development; run once at the end. All answers read directly from the PDFs. Numeric answers scored within 1%. Amounts in INR crore unless unit says otherwise (Wipro reports INR million).",
+  "questions": [
+    {
+      "id": "h01",
+      "type": "lookup",
+      "question": "What was TCS's consolidated profit attributable to shareholders in FY24?",
+      "answer": 45908,
+      "unit": "INR crore",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY24",
+          "pdf_page": 181,
+          "printed_page": 181
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h02",
+      "type": "lookup",
+      "question": "What was Infosys's consolidated basic earnings per share for FY24?",
+      "answer": 63.39,
+      "unit": "INR",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 273,
+          "printed_page": 300
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h03",
+      "type": "lookup",
+      "question": "What was Wipro's IT services operating margin in FY24?",
+      "answer": 16.1,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 18,
+          "printed_page": 26
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h04",
+      "type": "lookup",
+      "question": "What percentage of TCS's workforce were women in FY24?",
+      "answer": 35.6,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY24",
+          "pdf_page": 9,
+          "printed_page": 9
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h05",
+      "type": "lookup",
+      "question": "What percentage of Infosys's workforce were women at the end of FY25?",
+      "answer": 39,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 17,
+          "printed_page": "32-33"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h06",
+      "type": "lookup",
+      "question": "How much free cash flow did Infosys generate in FY24, in US dollars?",
+      "answer": 2.9,
+      "unit": "USD billion",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 17,
+          "printed_page": "32-33"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h07",
+      "type": "lookup",
+      "question": "What was Wipro's consolidated profit attributable to equity holders in FY24?",
+      "answer": 110452,
+      "unit": "INR million",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 248,
+          "printed_page": 258
+        }
+      ],
+      "status": "checked",
+      "notes": "Ind AS consolidated; Wipro reports in INR million."
+    },
+    {
+      "id": "h08",
+      "type": "calculation",
+      "question": "What was TCS's FY24 net profit margin, using profit attributable to shareholders over revenue from operations?",
+      "answer": 19.06,
+      "unit": "%",
+      "working": "45908 / 240893 = 19.06%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY24",
+          "pdf_page": 181,
+          "printed_page": 181
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h09",
+      "type": "calculation",
+      "question": "What was Infosys's FY24 net profit margin, using profit attributable to owners over revenue from operations?",
+      "answer": 17.07,
+      "unit": "%",
+      "working": "26233 / 153670 = 17.07%",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 272,
+          "printed_page": 299
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 273,
+          "printed_page": 300
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h10",
+      "type": "calculation",
+      "question": "What was Wipro's FY24 net profit margin under Ind AS, using profit attributable to equity holders over revenue from operations?",
+      "answer": 12.31,
+      "unit": "%",
+      "working": "110452 / 897603 = 12.31%",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 247,
+          "printed_page": 257
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 248,
+          "printed_page": 258
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h11",
+      "type": "cross_year",
+      "question": "By what percentage did Infosys's free cash flow in US dollars grow from FY24 to FY25?",
+      "answer": 41.4,
+      "unit": "%",
+      "working": "4.1 / 2.9 - 1 = 41.4%",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 17,
+          "printed_page": "32-33"
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 17,
+          "printed_page": "32-33"
+        }
+      ],
+      "status": "checked",
+      "notes": "Both figures are rounded to one decimal in the reports."
+    },
+    {
+      "id": "h12",
+      "type": "cross_year",
+      "question": "By how many percentage points did Wipro's IT services operating margin change from FY24 to FY25?",
+      "answer": 1.0,
+      "unit": "percentage points",
+      "working": "17.1 - 16.1 = +1.0 pp",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 18,
+          "printed_page": 26
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 16,
+          "printed_page": 28
+        }
+      ],
+      "status": "checked",
+      "notes": "The FY25 letter says 'expanding 0.9%' using unrounded margins; accept 0.9 or 1.0."
+    },
+    {
+      "id": "h13",
+      "type": "cross_company",
+      "question": "Rank Infosys, TCS and Wipro by FY24 net profit margin.",
+      "answer": "TCS (19.06%) > Infosys (17.07%) > Wipro (12.31%)",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY24",
+          "pdf_page": 181,
+          "printed_page": 181
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 273,
+          "printed_page": 300
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 248,
+          "printed_page": 258
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "h14",
+      "type": "cross_company",
+      "question": "Rank Infosys, TCS and Wipro by FY24 consolidated revenue from operations.",
+      "answer": "TCS (INR 2,40,893 crore) > Infosys (INR 1,53,670 crore) > Wipro (INR 89,760 crore, i.e. 897,603 million)",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY24",
+          "pdf_page": 181,
+          "printed_page": 181
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 272,
+          "printed_page": 299
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 247,
+          "printed_page": 257
+        }
+      ],
+      "status": "checked",
+      "notes": "Tests unit conversion."
+    },
+    {
+      "id": "h15",
+      "type": "not_found",
+      "question": "What was Tech Mahindra's net profit in FY25?",
+      "answer": "Not found in the reports",
+      "unit": "text",
+      "sources": [],
+      "status": "checked",
+      "notes": "Tech Mahindra appears only as a past employer in Wipro's employee tables."
+    },
+    {
+      "id": "h16",
+      "type": "not_found",
+      "question": "What was TCS's headcount on March 31, 2026?",
+      "answer": "Not found in the reports",
+      "unit": "text",
+      "sources": [],
+      "status": "checked",
+      "notes": "After the FY25 period."
+    }
+  ]
+}
