@@ -54,6 +54,15 @@ def test_modes(mode, expected):
     assert [h["rank"] for h in hits] == list(range(1, len(expected) + 1))
 
 
+def test_keep_bm25_top_replaces_the_last_place():
+    retriever, _, _ = make()  # reranked: x, a, c, b; BM25's top is a
+    hits = retriever.retrieve("q", None, RetrievalConfig(top_k=2, keep_bm25_top=1))
+    assert [h["id"] for h in hits] == ["x", "a"]            # a already shown: unchanged
+    retriever.bm25.ids = ["b", "a", "c"]
+    hits = retriever.retrieve("q", None, RetrievalConfig(top_k=2, keep_bm25_top=1))
+    assert [h["id"] for h in hits] == ["x", "b"]            # b put in place of the last one
+
+
 def test_filters_and_candidate_count_reach_both_retrievers():
     retriever, bm25, vector = make()
     retriever.retrieve("attrition", {"company": "TCS", "fiscal_year": "FY25"},

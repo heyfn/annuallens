@@ -27,6 +27,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from agent.calculator import parse_unit
 from answer.generate import Answerer
 from llm.client import LLM, RateLimitExhausted
 
@@ -62,9 +63,14 @@ def numeric_correct(expected: float, expected_unit: str, value, unit: str | None
     if value is None:
         return False, "no value given"
     value = float(value)
-    want, got = scale(expected_unit), scale(unit)
-    if want and got and want != got:
-        value = value * got / want
+    want_currency, want = parse_unit(expected_unit)
+    got_currency, got = parse_unit(unit)
+    if want_currency and want_currency == got_currency and want != got:
+        value = value * got / want  # e.g. 4,199,550 INR (per employee) = 42.0 INR lakh
+    else:
+        want, got = scale(expected_unit), scale(unit)
+        if want and got and want != got:
+            value = value * got / want
     if expected == 0:
         ok = abs(value) < 1e-9
     else:

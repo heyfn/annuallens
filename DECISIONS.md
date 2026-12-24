@@ -1010,6 +1010,88 @@ Each entry: what was chosen, the alternatives, and why.
 - **Alternatives:** always use the variable's own report (q27's trap); always the later
   report, with no note (silently hides restatements, which the answer should explain).
 
+### 46. The agent: a fixed plan-and-execute pipeline, not LangGraph
+- **Chosen:** `agent/agent.py`, run as plan → retrieve → extract (→ one retry) → resolve →
+  calculate → compose.
+  - The LLM plans the variables and formulas, reads values, and writes the answer.
+  - Code runs the lookups, checks values, applies the basis and restated rules (45), and
+    does all the arithmetic (44).
+  - It costs 2 LLM requests for a plain lookup, 3 with a calculation or a note to explain,
+    and +1 for a missing value or a broken plan.
+- **Why not LangGraph or a tool-calling loop:**
+  - Groq's free tier allows 100 requests a day (40). A loop that calls the model after
+    every tool result costs 4–8 per question, so 3–5 days per eval run.
+  - The question types here have a known shape (read N figures, maybe combine them), so a
+    fixed pipeline loses little.
+  - LangGraph's cycles, checkpointing and model-chosen tools would go unused, and it is one
+    more dependency to explain.
+  - CLAUDE.md's "Agent: LangGraph" is updated to match.
+- **Steps and why:**
+  1. **Plan** (JSON): variables (company, period, metric, basis, query) and calculations
+     over them.
+     - Validated in code: each expression parses and uses only known names. A broken plan
+       gets one re-plan with the error spelled out. First real case: the planner wrote a
+       figure as a calculation `"<placeholder>"`.
+     - Not covered by the reports → refuse after 1 request.
+     - The prompt has one worked example on a made-up company, not an eval question.
+  2. **Retrieve:** one filtered lookup per variable and report. A prior-year figure is also
+     looked up in the next report (45). 18 passages at most (~4.5k tokens), 2–5 per lookup.
+  3. **Extract:** every candidate value with unit, basis and passage number.
+     - Each variable is told which reports to look in, including "comparative column of
+       the FY25 report".
+     - Without that, the model reported only the FY24 report's 20.89 for q27 and missed the
+       restated 10.44 next to it.
+  4. **Verify in code (new):** each value must be printed in the passage it cites (numbers
+     compared without commas).
+     - If not, the citation moves to the first passage that prints it; a value printed
+       nowhere is kept but marked unverified, and verified values win.
+     - Found on q27: the model gave the FY24 report's 20.89 but cited the FY25 report's
+       passage. Since the restated rule depends on which report a value came from, the
+       model's attribution can't be trusted for that.
+  5. **Retry once** when a value is missing: `get_table(id)` when the extract step names a
+     table shown only in part, or a new query.
+  6. **Calculate** in code; expressions that fail are logged and skipped, never evaluated
+     another way.
+  7. **Compose**, skipped for plain lookups, where the extract step already wrote the
+     answer.
+     - Code adds a computed ranking line when 2+ results share a unit, and the answer
+       lists every company's figure in that order.
+     - Code appends the restated and basis notes when the answer leaves them out (the
+       model ignored the prompt rule on q27). They are written from the stored values and
+       markers, so they can't be dropped or misquoted.
+- **The Wipro revenue cause (q20, q56), and the fix:**
+  - Not Ind AS vs IFRS, and not revenue vs total income.
+    - q20's −0.78% came from the management-discussion table (FY25 p. 38), whose "Revenue"
+      is segment revenue including exchange-rate effects (890,916 vs 897,943). Its footnote
+      gives the income-statement revenue, 890,884 vs 897,603, which is −0.75%.
+    - q56's "−2.3%" was IT Services revenue in constant currency, from the CEO letter.
+  - In both, the consolidated P&L (FY25 PDF p. 272) was not retrieved for the question as
+    written: not in the top 15 for BM25 or the reranker. Worded like the statement ("Wipro
+    revenue from operations FY25 consolidated statement of profit and loss"), it ranks
+    first in every mode.
+  - So the planner words queries after the statement for headline figures, and the extract
+    step labels segment and constant-currency figures `segment`, below `consolidated`.
+  - With the agent, q20 gives −0.75%, citing exactly the reference pages (FY24 p. 257,
+    FY25 p. 286).
+- **BM25's top hit kept in the agent's retrieval** (`keep_bm25_top=1`, a new config switch):
+  - TCS's headcount row (q51, FY25 p. 96) is BM25's #1 for the agent's query, but the
+    MiniLM reranker, trained on web passages, puts it 14th–15th. With only 2–5 passages per
+    lookup it was lost.
+  - The switch puts BM25's top document into the results, in place of the last one, if it
+    is missing.
+  - Retrieval eval (61 questions, raw questions, which is a weaker test than the agent's
+    worded queries): hit@5 48% both ways, hit@10 61% → 62%, no losses in any section.
+  - Used by the agent only; the Phase 3 baseline is unchanged.
+- **Grader fix found while developing:** "INR per employee" (no scale word) was not
+  converted to the reference's "INR lakh". Same-currency units now convert with a missing
+  scale counting as 1 (4,199,550 INR = 42.0 INR lakh). The Phase 3 answers are regraded
+  from the cache with the same rule before the comparison.
+- **Development set:** q27, q20, q51, q56, about 22 requests. All four correct after the
+  fixes above.
+- **Alternatives:** LangGraph ReAct (quota above); asking the model for restated and basis
+  choices (unverifiable, and it ignored the instruction once); a re-plan on every failure
+  (costs requests on questions that were fine).
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

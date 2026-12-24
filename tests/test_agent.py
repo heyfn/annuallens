@@ -75,6 +75,36 @@ def test_q27_restated_eps_is_used_and_explained():
     assert [c["label"] for c in result["citations"]] == ["Wipro FY25, p. 287", "Wipro FY24, p. 258"]
 
 
+def test_plan_problems_and_one_replan():
+    from agent.agent import plan_problems
+    broken = {"answerable": True, "final": "chg",
+              "variables": [{"name": "rev_24", "company": "Wipro", "period": "FY24"}],
+              "calculations": [{"name": "rev_25", "expression": "<placeholder>"},
+                               {"name": "chg", "expression": "pct_change(rev_25x, rev_24)"}]}
+    problems = plan_problems(broken)
+    assert len(problems) == 2 and "does not parse" in problems[0] and "rev_25x" in problems[1]
+    assert plan_problems(PLAN_Q27) == []
+    assert plan_problems({"answerable": False}) == []
+
+    class TwoPlans(ScriptedLLM):
+        def complete(self, messages, **kwargs):
+            if messages[0]["content"].startswith("You plan") and "plan" not in self.seen:
+                self.seen.append("plan")
+                return Reply(text=json.dumps(broken), provider="fake", model="fake-1")
+            if messages[0]["content"].startswith("You plan"):
+                assert "previous plan was invalid" in messages[1]["content"]
+            return super().complete(messages, **kwargs)
+
+    tools = FakeTools({("Wipro", "FY25"): [passage("p273", "Wipro", "FY25", 273, "287")],
+                       ("Wipro", "FY24"): [passage("p248", "Wipro", "FY24", 248, "258")]})
+    llm = TwoPlans(plan=PLAN_Q27, extract={"candidates": [
+        {"name": "eps_25", "value": 12.56, "unit": "INR", "basis": "consolidated", "source": 1},
+        {"name": "eps_24", "value": 10.44, "unit": "INR", "basis": "consolidated", "source": 1}], "missing": []},
+        compose={"answer": "EPS rose 20.31% [S1].", "not_found": False})
+    result = Agent(tools, llm, REPORTS).answer(Q27)
+    assert llm.seen[:2] == ["plan", "plan"] and round(result["value"], 2) == 20.31
+
+
 def test_notes_are_added_in_code_when_the_answer_omits_them():
     from agent.agent import add_notes
     variables = [{"name": "eps_24", "company": "Wipro", "period": "FY24", "metric": "basic EPS"},
@@ -149,3 +179,11 @@ def test_bad_expression_is_skipped_not_evaluated():
                                            ("K Krithivasan", "K Krithivasan"), (12.5, 12.5)])
 def test_number(raw, expected):
     assert number(raw) == expected
+
+
+def test_rank_results():
+    from agent.agent import rank_results
+    results = {"inf": {"value": 6.0649, "unit": "%"}, "tcs": {"value": 5.9906, "unit": "%"},
+               "wip": {"value": -0.7485, "unit": "%"}}
+    assert rank_results(results) == "inf 6.065 % > tcs 5.991 % > wip -0.7485 %"
+    assert rank_results({"a": {"value": 1, "unit": "%"}, "b": {"value": 2, "unit": "INR"}}) == ""

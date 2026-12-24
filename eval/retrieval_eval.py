@@ -45,6 +45,8 @@ CONFIGS = {
     "rerank bge top15/256": RetrievalConfig(rerank_top=15, reranker_model=BGE_RERANKER, rerank_max_length=256, top_k=TOP_K),
     "rerank minilm top30/256": RetrievalConfig(rerank_top=30, reranker_model=MINILM_RERANKER, rerank_max_length=256, top_k=TOP_K),
     "rerank minilm top15/256": RetrievalConfig(rerank_top=15, reranker_model=MINILM_RERANKER, rerank_max_length=256, top_k=TOP_K),
+    "rerank minilm + bm25 top1": RetrievalConfig(rerank_top=15, reranker_model=MINILM_RERANKER, rerank_max_length=256,
+                                                 top_k=TOP_K, keep_bm25_top=1),
 }
 
 # What a plain run measures. The bge and MiniLM-top30 rerankers stay runnable with --configs,
@@ -199,6 +201,7 @@ def report(results: dict, questions: list[dict]) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--configs", nargs="*", default=DEFAULT_CONFIGS, choices=list(CONFIGS))
+    ap.add_argument("--out", type=Path, default=RESULTS, help="results file (default eval/retrieval_results.md)")
     args = ap.parse_args()
 
     questions = [q for q in json.loads(QUESTIONS.read_text(encoding="utf-8"))["questions"] if q["sources"]]
@@ -211,7 +214,7 @@ def main():
         results[name] = run_config(retriever, questions, config)
         print(f"{name}: done in {time.perf_counter() - start:.0f}s", flush=True)
     text = report(results, questions)
-    RESULTS.write_text(text, encoding="utf-8")
+    args.out.write_text(text, encoding="utf-8")
     print(text)
 
 

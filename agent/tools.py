@@ -15,11 +15,15 @@ from retrieval.documents import report_default_units, table_text
 from retrieval.retriever import Retriever
 
 PROCESSED_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+# The default hybrid + MiniLM retrieval, plus BM25's top hit always kept: the agent's queries
+# name exact line items ("Headcount (including subsidiaries)"), which BM25 ranks first and the
+# web-trained reranker can push out of a top 5 (DECISIONS 46).
+AGENT_RETRIEVAL = RetrievalConfig(keep_bm25_top=1)
 MAX_TABLE_PARTS = 4  # a table continued over more pages than this is cut, to bound the prompt
 
 
 class Tools:
-    def __init__(self, retriever: Retriever | None = None, config: RetrievalConfig = RetrievalConfig(),
+    def __init__(self, retriever: Retriever | None = None, config: RetrievalConfig = AGENT_RETRIEVAL,
                  processed_dir: Path = PROCESSED_DIR, tables: dict | None = None):
         """`tables` ({id: (table, report default units)}) can be passed in for tests."""
         self.retriever = retriever or Retriever()

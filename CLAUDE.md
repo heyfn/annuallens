@@ -31,7 +31,8 @@ than features.
   fallback when Groq rate-limits. (Llama 3.3 70B, the first choice, is no longer on Groq.)
   Responses are cached on disk. Reported eval runs use one provider end to end, with no
   fallback; the interactive CLI may fall back.
-- Agent: LangGraph
+- Agent: hand-written plan-and-execute pipeline (LangGraph considered; rejected for the
+  free-tier request budget, see DECISIONS 46)
 - Frontend: React + Tailwind (Streamlit is acceptable for a first version)
 - Tests: pytest
 

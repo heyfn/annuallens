@@ -73,5 +73,21 @@ class Retriever:
             ranked = one_per_parent(ranked)
         if config.mode == "hybrid_rerank":
             ranked = self.reranker(config).rerank(query, [d for d, _ in ranked[:config.rerank_top]])
+        ranked = ranked[:config.top_k]
+        if config.keep_bm25_top and config.mode != "bm25":
+            ranked = self._keep_bm25_top(query, filters, config, ranked)
         return [{**doc, "score": round(score, 6), "rank": rank}
-                for rank, (doc, score) in enumerate(ranked[:config.top_k], start=1)]
+                for rank, (doc, score) in enumerate(ranked, start=1)]
+
+    def _keep_bm25_top(self, query, filters, config, ranked):
+        """Put BM25's top n into the results if missing, in place of the last ones."""
+        shown = {doc["metadata"].get("parent_chunk_id") or doc["id"] for doc, _ in ranked}
+        keyword = self.bm25.search(query, filters, k=config.keep_bm25_top)
+        if config.one_per_table:
+            keyword = one_per_parent(keyword)
+        missing = [(doc, 0.0) for doc, _ in keyword
+                   if (doc["metadata"].get("parent_chunk_id") or doc["id"]) not in shown]
+        if not missing:
+            return ranked
+        keep = max(0, config.top_k - len(missing))
+        return ranked[:keep] + missing[:config.top_k]

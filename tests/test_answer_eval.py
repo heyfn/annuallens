@@ -16,6 +16,8 @@ def test_currency_scales_are_converted():
     assert numeric_correct(255324, "INR crore", 2553240, "INR million")[0]
     assert numeric_correct(42.0, "INR lakh", 0.42, "INR crore")[0]
     assert numeric_correct(5.4, "USD billion", 5400, "USD million")[0]
+    assert numeric_correct(42.0, "INR lakh", 4199550, "INR per employee")[0]   # no scale word = rupees
+    assert not numeric_correct(134.19, "INR", 134.19, "INR crore")[0]         # a real scale mismatch
 
 
 def test_missing_value_is_wrong():

@@ -16,6 +16,8 @@ class RetrievalConfig:
     rerank_max_length: int = 256  # tokens of query + passage given to the cross-encoder
     top_k: int = 8               # results returned; the answer step uses 5-8
     one_per_table: bool = True   # keep only the best row group of each split table
+    keep_bm25_top: int = 0       # BM25's top n always kept in the results (exact line items the
+                                 # reranker undervalues); they replace the last places
 
     def __post_init__(self):
         if self.mode not in MODES:

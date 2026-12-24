@@ -13,11 +13,12 @@ the model after every tool call (DECISIONS 46).
 The result has the same keys as the Phase 3 Answerer's, plus "steps" and "llm_calls", so
 the eval scores both the same way.
 """
+import ast
 import json
 import re
 import time
 
-from agent.calculator import CalculationError, calculate
+from agent.calculator import FUNCTIONS, CalculationError, calculate
 from agent.resolve import resolve, verify_sources
 from agent.tools import Tools
 from answer.citations import page_label, resolve as resolve_markers
@@ -48,7 +49,15 @@ Rules:
 - basis: "consolidated" for financial-statement figures unless the question says standalone; null for things with no basis (names, headcount, attrition, deal values).
 - query: name the company, the year and the exact line item; for headline financial figures also name the statement, e.g. "Wipro revenue from operations FY25 consolidated statement of profit and loss". For KPIs use the report's wording, e.g. "TCS headcount including subsidiaries March 31 2025".
 - Expressions may use only variable names, numbers, + - * / ** ( ) and abs, round, min, max, pct_change(new, old) (returns a percentage). Write "* 100" for a ratio expressed in %. Units of amounts are converted automatically: set "unit" to the wanted result unit, e.g. "INR lakh", "%", "employees", "percentage points".
-- No calculation when the answer is read directly (a figure, a name)."""
+- No calculation when the answer is read directly (a figure, a name).
+- Every figure that must be read from a report is a variable; calculations only combine variables.
+
+Example: "How much did Acme's consolidated net profit grow from FY24 to FY25?" ->
+{{"answerable": true,
+ "variables": [{{"name": "acme_profit_fy25", "company": "Acme", "period": "FY25", "metric": "consolidated net profit (profit for the year)", "basis": "consolidated", "query": "Acme profit for the year FY25 consolidated statement of profit and loss"}},
+               {{"name": "acme_profit_fy24", "company": "Acme", "period": "FY24", "metric": "consolidated net profit (profit for the year)", "basis": "consolidated", "query": "Acme profit for the year FY24 consolidated statement of profit and loss"}}],
+ "calculations": [{{"name": "acme_profit_growth", "expression": "pct_change(acme_profit_fy25, acme_profit_fy24)", "unit": "%"}}],
+ "final": "acme_profit_growth"}}"""
 
 EXTRACT_PROMPT = """You read numbered passages from annual reports and report the values asked for. You do not compute anything.
 
@@ -72,7 +81,7 @@ COMPOSE_PROMPT = """You write the final answer to a question about company annua
 Rules:
 - Cite every figure with its source marker as given, e.g. [S3]; a calculated result cites the markers of its inputs.
 - If a value has notes, say so in the answer: a restated figure ("FY24 EPS as restated in the FY25 report"), the basis used ("consolidated; standalone was X"), or a segment-only figure.
-- Rankings and comparisons follow the calculated numbers.
+- For a comparison or ranking, give every company's (or year's) figure, in the order of the "ranking" line when there is one, even if the question asks only for the top one.
 - If the values do not answer the question (needed values missing), set "not_found": true.
 
 Return JSON: {"answer": "<1-4 sentences with [S#] markers>", "not_found": false}"""
@@ -109,6 +118,43 @@ def format_source(n: int, hit: dict) -> str:
     table = f" | table_id: {m['table_id']}" if m.get("table_id") else ""
     return (f"[S{n}] {m['company']} {m['fiscal_year']} annual report, "
             f"{page_label(m['printed_page'], m['pdf_page'])}{table}\n{hit['text']}")
+
+
+def plan_problems(plan: dict) -> list[str]:
+    """What is wrong with a plan, checked in code: every expression must parse and use only
+    variables or earlier calculations; every variable needs a company and a period."""
+    problems = []
+    if plan.get("answerable") is False:
+        return problems
+    variables = [v for v in plan.get("variables") or [] if isinstance(v, dict)]
+    known = set()
+    for v in variables:
+        if not v.get("name") or not v.get("company") or not v.get("period"):
+            problems.append(f"variable {v.get('name')!r} needs a name, company and period")
+        known.add(v.get("name"))
+    for c in plan.get("calculations") or []:
+        if not isinstance(c, dict):
+            continue
+        try:
+            tree = ast.parse(str(c.get("expression", "")), mode="eval")
+        except SyntaxError:
+            problems.append(f"calculation {c.get('name')!r} has an expression that does not parse: "
+                            f"{c.get('expression')!r} (a figure to read must be a variable, not a calculation)")
+            continue
+        unknown = sorted({n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} - known - set(FUNCTIONS))
+        if unknown:
+            problems.append(f"calculation {c.get('name')!r} uses {', '.join(unknown)}, which are not variables")
+        known.add(c.get("name"))
+    return problems
+
+
+def rank_results(results: dict) -> str:
+    """'tcs_growth 5.99 % > wipro_growth -0.75 %' when 2+ results share a unit, else ''."""
+    units = {out["unit"] for out in results.values()}
+    if len(results) < 2 or len(units) != 1:
+        return ""
+    ordered = sorted(results.items(), key=lambda item: item[1]["value"], reverse=True)
+    return " > ".join(f"{name} {out['value']:.4g} {out['unit'] or ''}".strip() for name, out in ordered)
 
 
 def _amount(v: dict) -> str:
@@ -211,8 +257,15 @@ class Agent:
         years = sorted({fy for _, fy in self.reports})
         reports_text = f"{', '.join(companies)}, each for {', '.join(years)}"
 
-        # 1. plan
-        plan = self._ask(PLAN_PROMPT.format(reports=reports_text), f"Question: {question}", result, "plan", 1500)
+        # 1. plan, re-planned once if the plan is broken
+        system = PLAN_PROMPT.format(reports=reports_text)
+        plan = self._ask(system, f"Question: {question}", result, "plan", 1500)
+        problems = plan_problems(plan)
+        if problems:
+            result["steps"].append({"step": "plan", "error": "; ".join(problems)})
+            plan = self._ask(system, f"Question: {question}\n\nYour previous plan was invalid: "
+                                     f"{'; '.join(problems)}.\nPrevious plan: {json.dumps(plan)}\n"
+                                     "Return the full corrected plan.", result, "replan", 1500)
         variables = [v for v in plan.get("variables") or [] if isinstance(v, dict) and v.get("name")]
         calculations = [c for c in plan.get("calculations") or [] if isinstance(c, dict) and c.get("expression")]
         result["steps"].append({"step": "plan", "answerable": plan.get("answerable", True),
@@ -345,6 +398,9 @@ class Agent:
         for name, out in results.items():
             inputs = ", ".join(f"{n}" for n in out["inputs"])
             lines.append(f"- {name} = {out['expression']} = {out['value']:.6g} {out['unit'] or ''} (inputs: {inputs})")
+        ranking = rank_results(results)
+        if ranking:
+            lines.append(f"- ranking (computed, highest first): {ranking}")
         if missing:
             lines.append(f"- not found in the sources: {', '.join(missing)}")
         data = self._ask(COMPOSE_PROMPT, f"Question: {question}\n\nValues:\n" + "\n".join(lines), result,
