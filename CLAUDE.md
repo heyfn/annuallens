@@ -99,4 +99,5 @@ annuallens/
 - Keep code simple and readable; no unnecessary abstractions.
 - Write a small test for each module.
 - Never hardcode API keys; read them from a .env file (gitignored).
+- Commit messages must not include co-author trailers (no "Co-Authored-By:" lines).
 - Don't move to the next phase until I say so.
