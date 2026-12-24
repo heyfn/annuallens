@@ -3,9 +3,13 @@
 Citations show the printed page, because that is what a reader finds in the report.
 The UI opens the PDF at pdf_page, because viewers address pages by position.
 """
+import hashlib
+import json
 import re
 from pathlib import Path
 
+# Bump when the detection rule changes, so cached maps are recomputed (see cached_printed_pages).
+DETECTOR_VERSION = 1
 BAND = 0.10          # look in the top / bottom 10% of the page
 LINE_TOLERANCE = 3   # words whose tops differ by <= 3pt are on the same line
 MAX_PAGE_NUMBER = 1500
@@ -77,6 +81,37 @@ def detect_printed_pages(pdf_path: str | Path) -> dict[int, str | None]:
         for pdf_page, page in enumerate(pdf.pages, start=1):
             result[pdf_page] = printed_page_from_words(page.extract_words(), page.height)
     return result
+
+
+def file_sha256(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def cached_printed_pages(pdf_path: str | Path, cache_path: Path,
+                         detect=detect_printed_pages) -> dict[int, str | None]:
+    """detect_printed_pages, saved to cache_path and reused while the PDF and the detector
+    are unchanged.
+
+    The pdfplumber pass over a 500-page report takes 1-3 minutes, which dominated rebuilds
+    from the Docling cache. The cache is keyed on the PDF's SHA-256, not its name, so a
+    replaced file (TCS FY25 was swapped for the exchange copy) can never reuse a stale map.
+    """
+    sha = file_sha256(pdf_path)
+    if cache_path.exists():
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if cached.get("pdf_sha256") == sha and cached.get("detector_version") == DETECTOR_VERSION:
+            return {int(k): v for k, v in cached["pages"].items()}
+    pages = detect(pdf_path)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache_path.with_name(cache_path.name + ".tmp")
+    tmp.write_text(json.dumps({"pdf_sha256": sha, "detector_version": DETECTOR_VERSION,
+                               "pages": {str(k): v for k, v in pages.items()}}), encoding="utf-8")
+    tmp.replace(cache_path)
+    return pages
 
 
 def citation_label(company: str, fiscal_year: str, printed_page: str | None, pdf_page: int) -> str:

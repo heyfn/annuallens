@@ -46,9 +46,13 @@ ROLE_TITLE = re.compile(
 # A page number printed next to the header: "70 Management Discussion and Analysis",
 # "14 | Notice of the 44th Annual General Meeting". A trailing year ("..., 2024") is kept.
 PAGE_NUMBER_EDGE = re.compile(r"^\d{1,4}\s*\|?\s+|\s+\|?\s*(?!(?:19|20)\d\d$)\d{1,4}$")
-# The title page of the financial statements, announced once rather than repeated:
-# "Standalone Financial Statements under Indian Accounting Standards (Ind AS) for the year..."
-PART_TITLE = re.compile(r"^(standalone|consolidated) financial statements\b", re.IGNORECASE)
+# The title of the financial statements, or of one primary statement, at the top of a page:
+# "Standalone Financial Statements under Indian Accounting Standards (Ind AS) for the year...",
+# "Consolidated Statements of Financial Position", "Consolidated Statement of Income",
+# "Consolidated Balance Sheet". Wipro's IFRS statements follow the auditor's report with no
+# running header, so without the statement titles they inherited the auditor's report as part.
+PART_TITLE = re.compile(r"^(standalone|consolidated) (?:financial statements|statements? of|balance sheet)\b",
+                        re.IGNORECASE)
 
 
 def part_text(text: str) -> str:

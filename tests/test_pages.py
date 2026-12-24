@@ -2,7 +2,10 @@
 
 Page is 612 x 792pt (portrait) unless noted; footer band is the bottom 10% (y > 712.8).
 """
-from ingest.pages import citation_label, pdf_link, printed_page_from_words
+import json
+
+from ingest import pages
+from ingest.pages import cached_printed_pages, citation_label, pdf_link, printed_page_from_words
 
 H = 792
 
@@ -81,3 +84,31 @@ def test_citation_prefers_printed_page():
     assert citation_label("Infosys", "FY24", "42-43", 30) == "Infosys FY24, pp. 42-43"
     assert citation_label("Infosys", "FY24", None, 1) == "Infosys FY24, PDF p. 1"
     assert pdf_link("infosys_FY24.pdf", 2) == "infosys_FY24.pdf#page=2"
+
+
+def test_printed_page_map_is_cached_until_pdf_or_detector_changes(tmp_path, monkeypatch):
+    pdf = tmp_path / "tcs_FY25.pdf"
+    pdf.write_bytes(b"%PDF first copy")
+    cache = tmp_path / "cache" / "printed_pages.json"
+    calls = []
+
+    def detect(path):
+        calls.append(path)
+        return {1: None, 2: "2-3", 3: "4"}
+
+    first = cached_printed_pages(pdf, cache, detect)
+    assert first == {1: None, 2: "2-3", 3: "4"} and len(calls) == 1
+    assert json.loads(cache.read_text())["pages"] == {"1": None, "2": "2-3", "3": "4"}
+
+    # Same file: read from the cache, int keys restored, detector not run.
+    assert cached_printed_pages(pdf, cache, detect) == first and len(calls) == 1
+
+    # Same name, different content (a replaced PDF): detected again.
+    pdf.write_bytes(b"%PDF exchange copy")
+    cached_printed_pages(pdf, cache, detect)
+    assert len(calls) == 2
+
+    # Detection rule changed: detected again.
+    monkeypatch.setattr(pages, "DETECTOR_VERSION", pages.DETECTOR_VERSION + 1)
+    cached_printed_pages(pdf, cache, detect)
+    assert len(calls) == 3

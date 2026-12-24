@@ -373,6 +373,16 @@ Each entry: what was chosen, the alternatives, and why.
   - **(c) A title heading at the top of a page** that starts "Standalone/Consolidated
     Financial Statements" starts that part. Infosys FY25 announces its statements once,
     with no running header; without this, its BRSR part ran on over pages 181–356.
+    - The titles of the primary statements count too: "Consolidated Statement(s) of …"
+      and "Consolidated/Standalone Balance Sheet".
+    - Wipro's IFRS statements follow the US auditor's report with no running header, so
+      they had inherited "Report of Independent Registered Public Accounting Firm" as
+      their part (FY25 pp. 377–383, e.g. the statement of financial position).
+    - Checked against the previous outputs: only Wipro changed, 11 pages per year (the
+      IFRS statements and the cash-flow pages, now all "Consolidated Financial
+      Statements"). Infosys and TCS are unchanged, because their page headers win.
+    - IFRS vs Ind AS statements share this part name; the section ("Consolidated
+      Statement of Income") still tells them apart.
   - **Never parts:** unit lines, dates, the report title, page numbers, and text over 70
     characters. A page number at either end of a header is stripped (a trailing year is
     kept).
@@ -387,8 +397,7 @@ Each entry: what was chosen, the alternatives, and why.
   here, with no company-specific code. The one-off title rule (c) is the only
   name-based rule, and it covers the part that matters most for numbers: standalone vs
   consolidated.
-- **Known gap:** Wipro's narrative front section (FY24 pp. 1–73, FY25 pp. 1–99) has no
-  part. Nothing in its text says which tab is active.
+- **Known gaps:** see 26.
 
 ### 22. Unit lines and signatories are never sections
 - **Chosen:** these headings are skipped; the current section continues:
@@ -418,6 +427,46 @@ Each entry: what was chosen, the alternatives, and why.
 - **Not changed:** "58 2" (no separator), which could be two numbers.
 - **Why:** the calculator and the 1% numeric grading need a parseable number. A space
   inside one would otherwise turn it into text or two values.
+
+### 25. Printed-page map cached per report, keyed on the PDF's hash
+- **Chosen:** `cached_printed_pages` saves `detect_printed_pages`' result to
+  `data/cache/docling/<Company>_<FY>/printed_pages.json`. It is reused while both of these
+  are unchanged:
+  - the PDF's SHA-256;
+  - `DETECTOR_VERSION` in `ingest/pages.py`, which is bumped when the detection rule
+    changes.
+- **Why:** with the Docling output cached, the pdfplumber pass was most of a rebuild:
+  1–3.5 minutes per report, about 15 minutes for all six.
+  - Hashing a 25 MB PDF takes under a second.
+  - The key is the content, not the file name or timestamp. TCS FY25 was replaced by a
+    different PDF under the same name (19), and a name-based cache would have kept the
+    old page numbers without any error.
+- **Alternatives:** key on file size and modification time (cheaper, but copying a file
+  can keep the time); no version number (a rule change would silently keep old maps).
+- **Not covered:** the Docling batches themselves are not tied to a PDF hash. When TCS
+  FY25 was replaced, its old batches were moved aside by hand. Replacing a PDF still
+  needs `--reparse`.
+
+### 26. Known issues (documented, not fixed)
+- **Wipro's narrative front section has no `document_part`:** FY24 pp. 1–73 and FY25
+  pp. 1–99.
+  - Its page headers are a navigation bar with all seven tabs on every page; the current
+    one is shown only by colour. The tabs are not in pdfplumber's text layer either (21).
+  - Effect: questions about Wipro's strategy or narrative get no part-level context. The
+    section heading still applies.
+  - A possible fix is the report's table of contents, which maps page ranges to parts.
+- **Wipro FY24 pp. 74–89 are labelled "Reporting Context Reporting Context",** from a
+  doubled page header. Harmless, but untidy.
+- **Wipro FY24 pp. 342–343 (the US auditor's report) carry "Notes to the Consolidated
+  Financial Statements".** That heading is at the top of only 2 pages, under the 3-page
+  minimum.
+- **Section names that run on too long.** A heading followed by many pages of tables with
+  no headings of their own keeps its name over all of them. For example, "Close members
+  of Key management personnel:" is the section of 100 Wipro chunks, covering subsidiary
+  and related-party tables, and "Impairment" covers PP&E tables at Infosys.
+  - Effect: the section in a table summary can mislead retrieval.
+  - A possible fix: let a table's caption or first row name its section when no heading
+    precedes it on the page. To be judged on retrieval hit rate in Phase 2/5.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so

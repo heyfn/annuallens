@@ -173,6 +173,20 @@ def test_financial_statements_title_page_starts_a_part():
                      4: "Consolidated Financial Statements", 5: "Consolidated Financial Statements"}
 
 
+def test_primary_statement_title_starts_financial_statements_part():
+    # Wipro FY25: the IFRS statements follow the US auditor's report with no running
+    # header; each statement's title at the top of its page names the part.
+    auditor = "Report of Independent Registered Public Accounting Firm"
+    _, parts = find_document_parts(
+        [heading(p, auditor, top=0.09) for p in (1, 2, 3)]
+        + [heading(4, "Consolidated Statements of Financial Position", top=0.09),
+           heading(5, "Consolidated Statement of Income", top=0.09),
+           heading(6, "Consolidated Statement of Changes in Equity", top=0.5),  # mid-page
+           heading(7, "Standalone Balance Sheet", top=0.09)])
+    assert [parts[p] for p in range(1, 8)] == (
+        [auditor] * 3 + ["Consolidated Financial Statements"] * 3 + ["Standalone Financial Statements"])
+
+
 def test_unit_label_and_signatory_headings_are_not_sections():
     chunks, _ = make([
         heading(7, "2.3 Revenue"),

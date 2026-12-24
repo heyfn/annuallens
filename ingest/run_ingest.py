@@ -1,8 +1,9 @@
 """Parse every PDF in data/raw into data/processed/<Company>_<FY>.json.
 
 Docling's raw output is cached in data/cache/docling/<Company>_<FY>/ in batches of 25
-pages. A crash loses at most one batch; running the same command again resumes. Rebuilding
-chunks after a code change reads the cache and takes seconds.
+pages. A crash loses at most one batch; running the same command again resumes. The
+printed-page map is cached there too (printed_pages.json, keyed on the PDF's hash).
+Rebuilding chunks after a code change reads the cache and takes seconds.
 
 Progress is printed and appended to data/processed/ingest.log.
 
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from ingest.chunker import MAX_CHUNK_CHARS, build_chunks
 from ingest.metadata import parse_filename
-from ingest.pages import detect_printed_pages
+from ingest.pages import cached_printed_pages
 from ingest.parse_pdf import parse_pdf
 from ingest.quality import FLAG_SHARE, report_texts, text_quality
 
@@ -52,7 +53,7 @@ def ingest_file(pdf_path: Path, out_dir: Path = OUT_DIR, force: bool = False,
     log(f"start {pdf_path.name}")
     start = time.perf_counter()
     elements, parser, docling_seconds = parse_pdf(pdf_path, CACHE_DIR / name, reparse, log)
-    printed_pages = detect_printed_pages(pdf_path)
+    printed_pages = cached_printed_pages(pdf_path, CACHE_DIR / name / "printed_pages.json")
     chunks, tables = build_chunks(elements, company=company, fiscal_year=fiscal_year,
                                   printed_pages=printed_pages)
     build_seconds = round(time.perf_counter() - start, 1)
