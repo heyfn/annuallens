@@ -26,7 +26,11 @@ than features.
 - Vector store: Qdrant (local, Docker) or Chroma
 - Keyword search: rank_bm25
 - Reranker: BAAI/bge-reranker-base
-- LLM: GPT-4o-mini via API (behind one interface so it can be swapped)
+- LLM: free tiers only, no paid APIs, behind one interface (llm/) so it can be swapped:
+  Groq openai/gpt-oss-120b as the main provider, Gemini Flash (gemini-3.8-flash) as the
+  fallback when Groq rate-limits. (Llama 3.3 70B, the first choice, is no longer on Groq.)
+  Responses are cached on disk. Reported eval runs use one provider end to end, with no
+  fallback; the interactive CLI may fall back.
 - Agent: LangGraph
 - Frontend: React + Tailwind (Streamlit is acceptable for a first version)
 - Tests: pytest
@@ -39,6 +43,9 @@ annuallens/
   data/cache/docling/  # raw Docling output, so re-chunking needs no re-parse (gitignored)
   ingest/              # parsing, chunking, metadata
   retrieval/           # bm25, vector, hybrid, reranker
+  llm/                 # one LLM client: Groq + Gemini, retries, disk cache
+  answer/              # answer generation with citations (Phase 3)
+  data/cache/llm/      # cached LLM responses (gitignored)
   agent/               # LangGraph graph, tools (calculator, table lookup)
   api/                 # FastAPI app
   eval/                # question set, eval runner, results

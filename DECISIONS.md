@@ -759,6 +759,44 @@ Each entry: what was chosen, the alternatives, and why.
   (37); the TCS 10-year trend row and the Infosys headcount page (35); q09, q30, q32, q34
   and q42, missed by every mode.
 
+## Phase 3: Answer generation
+
+### 40. Free-tier LLMs: Groq gpt-oss-120b, Gemini Flash as fallback
+- **Chosen:** no paid APIs.
+  - Main provider: Groq, `openai/gpt-oss-120b`, with `reasoning_effort: low`.
+  - Fallback: Google Gemini, `gemini-3.8-flash`, pinned rather than the moving
+    `gemini-flash-latest` alias, so results stay reproducible.
+  - Both sit behind one client (`llm/`), which handles retries, fallback and a disk cache.
+- **Llama 3.3 70B, the first choice, is gone from Groq.**
+  - Checked 2026-12-24: `llama-3.3-70b-versatile` is not in this key's model list, and a
+    call returns 404 `model_not_found`.
+  - The Groq chat models left are gpt-oss-120b, gpt-oss-20b and qwen3.8-27b. The largest
+    was taken, because reading the right cell of a financial table is the hard part.
+- **Free-tier limits, measured on this key on 2026-12-24** (neither docs page lists these
+  models):
+  - **Groq**, from the `x-ratelimit-*` response headers: **100 requests per day and 8,000
+    tokens per minute**, per model, the same for all three models.
+    - Groq documents `-requests` as per day and `-tokens` as per minute.
+    - A 429 carries `retry-after` in seconds.
+  - **Gemini** returns no limit headers. Google's docs say limits are "viewed in Google AI
+    Studio", applied per project, and that daily quotas reset at midnight Pacific time.
+    - Measured: a 2-token prompt took 36–46 s on `gemini-3.8-flash` with thinking on, and
+      the thinking tokens used up a 16-token output budget. So thinking is set to its
+      lowest level.
+    - The exact Gemini RPM/RPD for this project still has to be read from
+      aistudio.google.com/rate-limit.
+- **What 100 requests a day means:**
+  - One eval run (61 questions) fits in one day only if little else uses the quota that
+    day.
+  - So the text-answer grader runs on Gemini.
+  - Development runs against fakes in the tests. The real smoke test (`python -m
+    llm.smoke`) sends one short prompt per provider (a few hundred tokens), and its answer
+    is cached, so repeating it costs nothing.
+  - The disk cache means each question is paid for once.
+- **Alternatives:** GPT-4o-mini (paid, the original plan); local Llama via Ollama (a 70B
+  model doesn't fit in 7.8 GB, and an 8B model on this CPU takes minutes per answer);
+  OpenRouter free models (shifting model list, lower limits).
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
