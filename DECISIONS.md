@@ -957,6 +957,33 @@ Each entry: what was chosen, the alternatives, and why.
 - **Quota used:** 59 gpt-oss-120b requests (2 questions were refused before the LLM) and 14
   qwen grader requests; prompts ~1.6k tokens. A rerun costs nothing.
 
+## Phase 4: Agent
+
+### 44. Calculator: an AST whitelist, with currency scales converted before evaluating
+- **Chosen:** `agent/calculator.py`. `calculate(expression, {name: (value, unit)},
+  result_unit)` parses the expression with `ast` and evaluates only:
+  - numbers and variable names;
+  - `+ - * / **`, with the exponent capped at 10;
+  - unary minus and plus;
+  - calls to `abs`, `round`, `min`, `max` and `pct_change(new, old)`.
+
+  Everything else is rejected before evaluation: attributes, subscripts, strings,
+  keywords, lambdas, comprehensions, conditionals and booleans. Tests cover
+  `__import__`, `a.__class__`, `2 ** 1000` and more. There is no `eval`.
+- **Units:** amounts with a currency scale ("INR crore", "INR million", "USD billion",
+  "₹ in million") are converted to rupees or dollars first. A currency `result_unit` is
+  converted back from the base unit.
+  - So revenue in crore over headcount, with `result_unit="INR lakh"`, gives lakh per
+    employee (q51: 42.0).
+  - Wipro's INR million and TCS's INR crore can be compared directly.
+  - Mixing INR and USD in one expression is an error, not a silent wrong number.
+- **Why not full unit algebra** (e.g. `pint`): the questions only need scale conversion.
+  Percentages, headcounts and per-share amounts pass through unchanged, and the expression
+  states `* 100` for a percentage. A dimension system would be more code than the eval needs.
+- **Alternatives:** `numexpr` or `simpleeval` (dependencies with a larger surface than
+  about 60 lines of whitelist); letting the LLM do the arithmetic (the Phase 3 baseline,
+  which this replaces).
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
