@@ -5,6 +5,7 @@ __pycache__/
 data/raw/
 data/cache/
 data/processed/
+data/index/
 *.tmp
 .claude/settings.local.json
 data/pending/

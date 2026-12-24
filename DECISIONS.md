@@ -468,6 +468,44 @@ Each entry: what was chosen, the alternatives, and why.
   - A possible fix: let a table's caption or first row name its section when no heading
     precedes it on the page. To be judged on retrieval hit rate in Phase 2/5.
 
+## Phase 2: Retrieval
+
+### 27. Index text built at index time, with a context header first
+- **Chosen:** `retrieval/documents.py` turns each processed chunk into the text that BM25
+  and the embedder see. The stored chunk text is unchanged. Every document starts with
+  `"<Company> <FY> annual report | <document_part> | Section: <section>"`.
+- **Table documents** are rebuilt from the structured record, not the Phase 1 summary:
+  - `Units:` — the table's units, normalised to "INR crore", "INR million", "USD million",
+    and so on;
+  - `Years:` — fiscal years named in the column headers;
+  - `Columns:`, then up to 40 rows in full, then the labels of the rest.
+  The page number is left out: it is metadata, and in the text it is noise for BM25.
+- **Units when the table states none:** `Units: not stated on the table (report mostly
+  uses INR million)`, using the unit most common among the report's tables.
+  - Measured: only 31–47% of Infosys and TCS tables state units, and 4–5% of Wipro's.
+    Wipro states its unit once per statement, on a text line.
+  - The rupee sign comes out as a different glyph per font (₹, ` at TCS, C/H/I/K at
+    Wipro). These are recognised only before a unit word ("H in million"), and only as
+    capitals.
+  - The wording keeps the source of the unit honest: stated on the table, or the report's
+    usual one.
+- **Years:** questions say "FY25"; tables say "Year ended March 31, 2025", "2024-25" or
+  "FY 2025". All are mapped to Indian fiscal years (April–March): a date in January–March
+  belongs to that year's FY, April–December to the next. So BM25 and the embedder can
+  match "FY25" to the table directly.
+- **Text chunks** get the same header. A chunk's text rarely names its company or year,
+  and without them a TCS attrition paragraph and a Wipro one embed alike.
+- **Why the header goes first:** bge-small truncates at 512 tokens (about 2,000 chars). A
+  long table then loses its last rows, never its company, year or units. Median document
+  sizes are about 600 chars for text and 670–860 for tables.
+- **Alternatives:**
+  - Embed the Phase 1 summary as is: no document_part, no normalised years, and
+    "Table from … page 179" adds noise.
+  - Put metadata only in filters, not in the text: filters can't help an unfiltered
+    query, and BM25 can't see them.
+  - LLM-written contextual descriptions per chunk: costs money and time for 10.7k chunks,
+    and is not deterministic. A Phase 5 experiment candidate.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
