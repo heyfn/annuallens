@@ -43,6 +43,24 @@ def test_docling_to_elements():
     assert elements[4]["label"] == "footnote"
 
 
+def test_text_inside_pictures_is_kept_and_never_a_heading():
+    # TCS FY25 p.14: the CEO letter's signature is a caption under the signature image
+    doc = DoclingDocument(name="sample")
+    doc.add_page(page_no=14, size=Size(width=600, height=800))
+    doc.add_heading("Dear Shareholders,", prov=prov(14))
+    doc.add_text(DocItemLabel.TEXT, "We thank you for your continued support.", prov=prov(14))
+    picture = doc.add_picture(prov=prov(14))
+    doc.add_text(DocItemLabel.CAPTION, "Best regards, K Krithivasan Chief Executive Officer and Managing Director",
+                 prov=prov(14), parent=picture)
+    doc.add_heading("Performance highlights", prov=prov(14), parent=picture)  # a graphic's title
+    doc.add_text(DocItemLabel.PAGE_FOOTER, "Integrated Annual Report 2024-25", prov=prov(14), parent=picture)
+    elements = docling_to_elements(doc)
+    assert [(e["kind"], e["text"][:20]) for e in elements] == [
+        ("heading", "Dear Shareholders,"), ("text", "We thank you for you"),
+        ("text", "Best regards, K Krit"), ("text", "Performance highligh")]
+    assert elements[2]["label"] == "caption"
+
+
 def test_heading_top_from_bottom_left_box():
     # PDFs measure from the bottom-left corner: a box whose top edge is at y=720 on an
     # 800-high page starts 10% down from the top.

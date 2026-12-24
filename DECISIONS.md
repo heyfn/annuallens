@@ -1092,6 +1092,55 @@ Each entry: what was chosen, the alternatives, and why.
   choices (unverifiable, and it ignored the instruction once); a re-plan on every failure
   (costs requests on questions that were fine).
 
+### 47. Text inside pictures was dropped at ingestion (found from q07); now kept
+- **Problem:** q07 asks who signed TCS's FY25 CEO letter. `pdftotext` finds "K Krithivasan"
+  on PDF p. 14, but no chunk had it.
+  - Docling does extract it, as a `caption`: "Best regards, K Krithivasan Chief Executive
+    Officer and Managing Director".
+  - But Docling put it under the signature image (`#/pictures/69`), and docling-core's
+    `iterate_items()` skips picture children by default (`traverse_pictures=False`).
+  - Our signatory and signature-block rules (14a, 22) were not the cause. They act only on
+    headings and on tables with no amounts, never on body text.
+- **Fix:** `docling_to_elements` walks with `traverse_pictures=True`.
+  - Text, captions and footnotes inside pictures become text elements.
+  - A heading inside a picture is the graphic's title, so it is kept as text and never
+    starts a section.
+  - Page headers and footers inside pictures are handled as everywhere else.
+- **Effect** (rebuilt from the Docling cache, compared with the previous output):
+
+  | Report | Chunks before → after | New or changed chunk texts | Pages changed | Chars added |
+  |---|---|---|---|---|
+  | Infosys FY24 | 1,621 → 1,635 | 60 | 38 | 11,771 |
+  | Infosys FY25 | 1,657 → 1,675 | 61 | 37 | 11,180 |
+  | TCS FY24 | 1,399 → 1,406 | 47 | 37 | 11,301 |
+  | TCS FY25 | 1,404 → 1,408 | 57 | 39 | 6,779 |
+  | Wipro FY24 | 2,087 → 2,098 | 35 | 30 | 9,534 |
+  | Wipro FY25 | 2,174 → 2,189 | 40 | 26 | 11,252 |
+  | **Total** | **10,342 → 10,411** | **300** | **207** | **61,817** |
+
+  - Tables are identical in every report.
+  - No section name was lost. Some new ones appear ("Free cash flows", "Board
+    committees"): body headings followed only by a graphic, whose chunk used to be under
+    100 characters and so merged into the next one (15). The graphic's text now fills it.
+  - The signature is now in the "Dear Shareholders," chunk on TCS FY25 p. 14.
+- **What was recovered:** people with their roles ("Jayesh Sanghrajka Chief Financial
+  Officer", "Salil Parekh CEO and MD"), letter sign-offs, committee memberships, and
+  infographic labels and figures.
+- **Risk:** chart text comes without its structure. Infosys FY25 p. 23's "Free cash flows"
+  chunk holds the FCF figures (20,443 / 23,865 / 34,549) but also another chart's figures
+  (5,92,394 …), with no labels to tell them apart. The agent's value check (46) only
+  confirms a number is printed in the passage, not what it measures. A possible later fix
+  is to tag picture text in the index ("Chart text:") so the extract step treats it with
+  care.
+- **Known cost: positional chunk ids.** Ids are `<report>_<sequence number>`, so one
+  inserted chunk shifts every later id in that report. The incremental index update (29),
+  keyed on id, then re-embeds nearly all documents: about 45 minutes here for a 0.7%
+  change in chunks. Content-based ids (a hash of page and text) would re-embed only the
+  300 changed ones. Not done now, because it changes every id the eval results refer to.
+- **Effect on the LLM evals:** the cached Phase 3 and Phase 4 answers were made against the
+  old index. Questions whose retrieved passages change will miss the cache and need new
+  requests. For a fair comparison, both systems must be rerun on the new index.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

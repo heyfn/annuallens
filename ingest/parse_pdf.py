@@ -8,7 +8,7 @@ import re
 import time
 from pathlib import Path
 
-from docling_core.types.doc import DocItemLabel, DoclingDocument, TableItem, TextItem
+from docling_core.types.doc import DocItemLabel, DoclingDocument, PictureItem, TableItem, TextItem
 
 HEADING_LABELS = {DocItemLabel.TITLE, DocItemLabel.SECTION_HEADER}
 SKIP_LABELS = {DocItemLabel.PAGE_HEADER, DocItemLabel.PAGE_FOOTER}  # page headers added separately
@@ -44,6 +44,17 @@ def top_of(doc: DoclingDocument, prov) -> float | None:
     return round(prov.bbox.to_top_left_origin(page_height=height).t / height, 3)
 
 
+def in_picture(doc: DoclingDocument, item) -> bool:
+    """True if the item sits anywhere under a picture in Docling's document tree."""
+    parent = item.parent
+    while parent is not None:
+        node = parent.resolve(doc)
+        if isinstance(node, PictureItem):
+            return True
+        parent = getattr(node, "parent", None)
+    return False
+
+
 def docling_to_elements(doc: DoclingDocument) -> list[dict]:
     """Walk the document body in reading order, then add page headers.
 
@@ -53,8 +64,11 @@ def docling_to_elements(doc: DoclingDocument) -> list[dict]:
     `top` (position on the page), used to recognise headings repeated at the top of pages.
     """
     elements = []
-    for item, _level in doc.iterate_items():
-        if not getattr(item, "prov", None):
+    # traverse_pictures: Docling nests text it finds inside a figure under the picture (a
+    # CEO letter's signature "Best regards, K Krithivasan ..." is a caption child of the
+    # signature image), and iterate_items skips picture children by default.
+    for item, _level in doc.iterate_items(traverse_pictures=True):
+        if not getattr(item, "prov", None) or isinstance(item, PictureItem):
             continue
         page = item.prov[0].page_no
 
@@ -69,7 +83,8 @@ def docling_to_elements(doc: DoclingDocument) -> list[dict]:
             text = re.sub(r"\s+", " ", item.text).strip()
             if not text:
                 continue
-            if item.label in HEADING_LABELS and looks_like_heading(text):
+            # A heading inside a figure is the graphic's title, not a report section.
+            if item.label in HEADING_LABELS and looks_like_heading(text) and not in_picture(doc, item):
                 elements.append({"kind": "heading", "page": page, "text": text,
                                  "top": top_of(doc, item.prov[0])})
             else:
