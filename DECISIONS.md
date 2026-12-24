@@ -572,6 +572,7 @@ Each entry: what was chosen, the alternatives, and why.
     reranker also sees company, year, part and units.
 - **Alternatives:** no reranker; bge-reranker-large (about 3x slower on CPU); an LLM
   reranker (API cost on every query).
+- **Superseded by 36:** too slow on this CPU; the default is now MiniLM over the top 15.
 
 ### 32. One config object switches the mode
 - **Chosen:** `RetrievalConfig(mode=...)` with `bm25`, `vector`, `hybrid` and
@@ -662,6 +663,101 @@ Each entry: what was chosen, the alternatives, and why.
     to the header.
   - A bigger-context embedder: slower on this CPU, and BM25's length penalty would
     remain.
+- **Result:** a partial fix. BM25 now ranks the TCS headcount group first for q03 (it
+  was not in the top 10), but vector search and the reranker still miss it, and q11
+  (Infosys p.37) is still missed by every mode. On the old 27-question set, hybrid hit@10
+  went from 53% to 50% (one source; noise). The row text "Headcount (including
+  subsidiaries)" next to 10 columns of numbers embeds poorly whatever the group size.
+
+### 36. Reranker: MiniLM-L-6 over the fused top 15, 256 tokens (default)
+- **Target:** under 2 s per retrieval call, for the app.
+- **Measured** (old 27-question set, 38 sources, agent-style, filtered; before 38):
+
+  | Option | Source hit@5 | Source hit@10 | MRR@10 | Median | p90 |
+  |---|---|---|---|---|---|
+  | hybrid, no reranker | 37% | 47% | 0.26 | 145 ms | 196 ms |
+  | bge-reranker-base, top 30, 512 tokens | 39% | 50% | 0.28 | 35.7 s | 51.9 s |
+  | bge-reranker-base, top 15, 512 | 39% | 47% | 0.27 | 14.3 s | 19.0 s |
+  | bge-reranker-base, top 15, 256 | 34% | 45% | 0.26 | 7.4 s | 14.4 s |
+  | MiniLM-L-6, top 30, 256 | 39% | 47% | 0.26 | 2.9 s | 3.4 s |
+  | MiniLM-L-6, top 15, 256 | 37% | 50% | 0.27 | 1.4 s | 1.5 s |
+
+  On the 61-question set (39), MiniLM top 15/256: median 1.6 s, p90 2.1 s.
+- **Chosen:** `cross-encoder/ms-marco-MiniLM-L-6-v2`, rescoring the top 15, passages cut at
+  256 tokens. It is the only option under 2 s, and on 38 sources every option is within
+  2 sources of the others, so bge's accuracy edge is not measurable here.
+  - Latency scales with pairs × tokens: halving both gives about 4x. MiniLM (6 layers,
+    384 wide) is about 5x faster than bge-reranker-base (12 layers, 768 wide) at the
+    same settings: 1.4 s vs 7.4 s for top 15/256.
+  - 256 tokens is enough because the context header, title, units and columns come
+    first (27, 35), and row groups keep table documents short.
+- **The bge rows were not re-run on the 61-question set:** about 3 hours of CPU for an
+  option already ruled out on latency.
+- **Honest caveat:** on raw questions the reranker adds nothing over hybrid (57% vs 58%
+  hit@10); its gain comes from the per-company cross-company queries (37).
+- **Alternatives:** bge-reranker-base on a GPU or a hosted reranker API (cost and
+  latency per query); no reranker (hybrid alone is 154 ms and nearly as good);
+  MiniLM-L-12 (2x slower, not measured).
+
+### 37. Cross-company eval: raw questions and per-company queries, both reported
+- **Chosen:** each cross-company question is scored twice. Once as written, filtered to
+  each company's report. Once with the company list rewritten to the one company being
+  looked up, by a fixed regex ("Infosys, TCS and Wipro", "the three companies", "Which
+  company" become "TCS"). The second is the stand-in for the Phase 4 agent's
+  sub-queries. Headline numbers use it, and the raw numbers are reported beside them.
+- **Why:** the agent will split these questions anyway, so the raw numbers understate
+  the system. But the rewrite is not the agent's real (LLM-written) sub-query, so the
+  per-company numbers alone would overstate it. The README will show both.
+- **Measured** (61-question set, 8 questions, 27 sources):
+
+  | Config | Raw hit@5 | Raw hit@10 | Per-company hit@5 | Per-company hit@10 |
+  |---|---|---|---|---|
+  | hybrid | 22% | 33% | 22% | 30% |
+  | MiniLM rerank | 26% | 30% | 30% | 41% |
+
+  The rewrite only helps with the reranker: a plain one-company question gives the
+  cross-encoder a cleaner target. Even then 59% of cross-company sources are missed in
+  the top 10, mostly consolidated P&L pages (TCS p.182, Infosys p.276, Wipro p.272).
+- **Alternatives:** hand-written sub-queries (would test my wording, not the system); an
+  LLM rewrite now (pulls Phase 4 forward and adds API calls to every eval run).
+- **The rewrite refuses** a question it can't change (a test checks every cross-company
+  question in the set), so a new phrasing can't silently fall back to the raw question.
+
+### 38. One row group per table in the results
+- **Chosen:** after fusion and before reranking, only the best-ranked document of each
+  `parent_chunk_id` is kept (`one_per_table`, on by default, switchable in the config).
+- **Why:** row groups (35) let one long table take several of the top 10 places, for
+  example Wipro FY25 p.275 and p.276 with two groups each for q10. Each group
+  carries the same page, so the extra ones add no new page to cite and push other pages
+  out. Before reranking, so the cross-encoder's 15 slots go to 15 different tables.
+- **Measured:** vector hit@10 48% vs 46% with all groups; hybrid unchanged (57%). A
+  small effect, within noise. Kept because it costs nothing and gives the answer step
+  more distinct sources.
+- **Cost:** if the best group isn't the one holding the needed row, the others are
+  dropped. The agent's `get_table(id)` returns the whole table, so the row is still
+  reachable.
+- **Alternatives:** keep all groups (measured above); merge the groups back into one
+  document before returning (long passages again, for the reranker and the prompt).
+
+### 39. Final Phase 2 retrieval results (61-question set)
+- **Eval set:** 61 hand-checked questions (q28–q61 added), 57 with source pages, 84
+  sources. One source is 1.2 points.
+- **Results** (`eval/retrieval_results.md`, agent-style, filtered):
+
+  | Config | Source hit@5 | Source hit@10 | Question hit@10 | MRR@10 | Median latency |
+  |---|---|---|---|---|---|
+  | bm25 | 36% | 44% | 46% | 0.23 | 59 ms |
+  | vector | 32% | 48% | 49% | 0.26 | 91 ms |
+  | hybrid | 45% | 57% | 60% | 0.35 | 154 ms |
+  | hybrid + MiniLM rerank (default) | 48% | 61% | 61% | 0.36 | 1.6 s |
+
+  Unfiltered hit@10: 31 / 38 / 40 / 40%, so the company/year filters are worth 10–21
+  points.
+- **By type, hit@5, default config:** lookup 59%, cross-year 55%, calculation 50%,
+  cross-company 30%.
+- **Known misses for Phase 3 and 4:** consolidated P&L pages in cross-company questions
+  (37); the TCS 10-year trend row and the Infosys headcount page (35); q09, q30, q32, q34
+  and q42, missed by every mode.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
