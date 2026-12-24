@@ -22,6 +22,7 @@ from ingest.chunker import MAX_CHUNK_CHARS, build_chunks
 from ingest.metadata import parse_filename
 from ingest.pages import detect_printed_pages
 from ingest.parse_pdf import parse_pdf
+from ingest.quality import FLAG_SHARE, report_texts, text_quality
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -55,6 +56,11 @@ def ingest_file(pdf_path: Path, out_dir: Path = OUT_DIR, force: bool = False,
     chunks, tables = build_chunks(elements, company=company, fiscal_year=fiscal_year,
                                   printed_pages=printed_pages)
     build_seconds = round(time.perf_counter() - start, 1)
+    quality = text_quality(report_texts(chunks, tables))
+    if quality["flagged"]:
+        log(f"WARNING {pdf_path.name}: {quality['suspicious_share']:.2%} of characters are glyph "
+            f"debris (over {FLAG_SHARE:.1%}); the text layer is likely corrupted, numbers "
+            f"cannot be trusted. Try another copy of the PDF.")
 
     record = {
         "source_file": pdf_path.name,
@@ -68,6 +74,7 @@ def ingest_file(pdf_path: Path, out_dir: Path = OUT_DIR, force: bool = False,
         "printed_pages": {str(k): v for k, v in printed_pages.items()},
         "docling_seconds": docling_seconds,  # time of the original Docling parse
         "build_seconds": build_seconds,      # this run, including any cache load
+        "text_quality": quality,             # glyph-debris check (ingest/quality.py)
         "chunks": chunks,
         "tables": tables,
     }
@@ -75,7 +82,9 @@ def ingest_file(pdf_path: Path, out_dir: Path = OUT_DIR, force: bool = False,
     out_path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"done {pdf_path.name}: {len(chunks)} chunks, {len(tables)} tables, "
         f"{record['num_pages']} pages ({record['printed_pages_found']} with printed numbers), "
-        f"{parser}, Docling {docling_seconds}s, this run {build_seconds}s -> {out_path.name}")
+        f"{parser}, glyph debris {quality['suspicious_share']:.3%}"
+        f"{' FLAGGED' if quality['flagged'] else ''}, Docling {docling_seconds}s, "
+        f"this run {build_seconds}s -> {out_path.name}")
     return out_path
 
 

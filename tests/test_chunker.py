@@ -1,5 +1,6 @@
 from ingest.chunker import (NO_SECTION, build_chunks, find_document_parts, headers_match,
-                            merge_short_chunks, split_long, strip_contd)
+                            is_signatory, is_unit_label, merge_short_chunks, split_long,
+                            strip_contd)
 
 LONG = "This sentence is long enough to stand as a chunk on its own in the tests here. " * 2
 
@@ -27,7 +28,7 @@ def test_chunks_follow_headings_and_pages():
         ("Risk Management", 2, "42-43", "Currency risk. Client concentration."),
         ("Risk Management", 3, "44", "Cyber risk."),
     ]
-    assert chunks[1]["section_category"] == "Risk factors"
+    assert "section_category" not in chunks[1]  # dropped: see DECISIONS.md
     assert all(c["type"] == "text" and c["company"] == "Wipro" for c in chunks)
     assert [c["id"] for c in chunks] == ["Wipro_FY24_00000", "Wipro_FY24_00001", "Wipro_FY24_00002"]
     assert tables == []
@@ -65,18 +66,53 @@ def test_strip_contd():
     assert strip_contd("Accounting policy") == "Accounting policy"
 
 
+def heading(page, text, top=0.5):
+    return {"kind": "heading", "page": page, "text": text, "top": top}
+
+
 def test_running_header_is_document_part_not_section():
     part = "Consolidated Financial Statements"
     elements = []
     for page in range(1, 6):
-        elements += [{"kind": "heading", "page": page, "text": part},
-                     {"kind": "text", "page": page, "text": LONG}]
-    elements.insert(3, {"kind": "heading", "page": 2, "text": "2.5 Investments"})
+        elements += [heading(page, part, top=0.05), {"kind": "text", "page": page, "text": LONG}]
+    elements.insert(3, heading(2, "2.5 Investments"))
     chunks, _ = make(elements)
     assert all(c["document_part"] == part for c in chunks)
     assert all(c["section"] != part for c in chunks)
     # The real heading on page 2 survives the running header that opens pages 3 to 5.
     assert [c["section"] for c in chunks] == [NO_SECTION] + ["2.5 Investments"] * 4
+
+
+def test_running_header_ignores_case_and_spacing():
+    # Real variants (TCS): the same header spelt three ways across pages.
+    spellings = ["NOTES FORMING PART OF CONSOLIDATED FINANCIAL STATEMENTS",
+                 "Notes forming part of C onsolidated Financial Statements",
+                 "Notes forming part of Consolidated Financial Statements",
+                 "Notes forming part of Consolidated Financial Statements"]
+    elements = [heading(p, s, top=0.04) for p, s in enumerate(spellings, start=1)]
+    running, parts = find_document_parts(elements)
+    assert running == {"notesformingpartofconsolidatedfinancialstatements"}
+    assert set(parts.values()) == {"Notes forming part of Consolidated Financial Statements"}
+
+
+def test_repeated_heading_not_at_top_stays_a_section():
+    # Infosys "Accounting policy": on 25 pages, never at the top of one.
+    elements = []
+    for page in range(1, 6):
+        elements += [heading(page, "Accounting policy", top=0.4),
+                     {"kind": "text", "page": page, "text": LONG}]
+    running, _ = find_document_parts(elements)
+    assert running == set()
+    chunks, _ = make(elements)
+    assert {c["section"] for c in chunks} == {"Accounting policy"}
+
+
+def test_heading_mostly_below_the_top_is_not_a_running_header():
+    # BRSR "Leadership Indicators": at the top of 3 of its 5 pages (60% < 80%).
+    tops = [0.05, 0.05, 0.05, 0.5, 0.5]
+    running, _ = find_document_parts([heading(p, "Leadership Indicators", top=t)
+                                      for p, t in enumerate(tops, start=1)])
+    assert running == set()
 
 
 def test_page_header_element_sets_document_part_and_carries_forward():
@@ -86,9 +122,82 @@ def test_page_header_element_sets_document_part_and_carries_forward():
         {"kind": "page_header", "page": 3, "text": "Integrated Annual Report 2023-24"},
         {"kind": "page_header", "page": 3, "text": "Corporate Governance (contd.)"},
         {"kind": "page_header", "page": 3, "text": "302"},  # rotated page number on a landscape page
+        {"kind": "page_header", "page": 4, "text": "(In ₹ crore)"},  # unit line
+        {"kind": "page_header", "page": 5, "text": "As of March 31, 2024"},  # date
     ])
-    assert running == {"Board's Report", "Corporate Governance"}
-    assert parts == {1: "Board's Report", 2: "Board's Report", 3: "Corporate Governance"}
+    assert running == {"boardsreport", "corporategovernance"}
+    assert parts == {1: "Board's Report", 2: "Board's Report", 3: "Corporate Governance",
+                     4: "Corporate Governance", 5: "Corporate Governance"}
+
+
+def test_navigation_bar_headers_are_not_parts():
+    # Wipro prints every tab of its navigation bar on every page; the parts come from the
+    # heading at the top of the page instead.
+    tabs = ["Reporting Context", "Corporate Overview", "Risk Management",
+            "Statutory Reports and Financial Statements"]
+    elements = []
+    for page in range(1, 5):
+        elements += [{"kind": "page_header", "page": page, "text": t} for t in tabs]
+        title = "Board's Report" if page <= 3 else "Notes to the Standalone Financial Statements"
+        elements.append(heading(page, title, top=0.05))
+    elements += [heading(p, "Notes to the Standalone Financial Statements", top=0.05) for p in (5, 6)]
+    running, parts = find_document_parts(elements)
+    assert running == {"boardsreport", "notestothestandalonefinancialstatements"}
+    assert parts[1] == parts[3] == "Board's Report"
+    assert parts[4] == parts[6] == "Notes to the Standalone Financial Statements"
+
+
+def test_page_number_next_to_header_is_ignored():
+    # TCS FY24 prints the page number beside the header on alternate pages.
+    _, parts = find_document_parts([
+        {"kind": "page_header", "page": 1, "text": "Management Discussion and Analysis"},
+        {"kind": "page_header", "page": 2, "text": "70 Management Discussion and Analysis"},
+        {"kind": "page_header", "page": 3, "text": "14 | Notice of the Annual General Meeting"},
+    ])
+    assert parts == {1: "Management Discussion and Analysis", 2: "Management Discussion and Analysis",
+                     3: "Notice of the Annual General Meeting"}
+
+
+def test_financial_statements_title_page_starts_a_part():
+    # Infosys FY25 announces the statements once, on a title page, with no running header.
+    _, parts = find_document_parts([
+        {"kind": "page_header", "page": 1, "text": "Business Responsibility and Sustainability Report"},
+        heading(2, "Standalone Financial Statements under Indian Accounting Standards (Ind AS) "
+                   "for the year ended March 31, 2025", top=0.05),
+        heading(3, "Balance Sheet", top=0.05),
+        heading(4, "Consolidated Financial Statements under Ind AS", top=0.05),
+        heading(5, "Consolidated Financial Statements are discussed below", top=0.6),  # not at top
+    ])
+    assert parts == {1: "Business Responsibility and Sustainability Report",
+                     2: "Standalone Financial Statements", 3: "Standalone Financial Statements",
+                     4: "Consolidated Financial Statements", 5: "Consolidated Financial Statements"}
+
+
+def test_unit_label_and_signatory_headings_are_not_sections():
+    chunks, _ = make([
+        heading(7, "2.3 Revenue"),
+        heading(7, "(` crore)"),                       # TCS unit line marked as heading
+        {"kind": "text", "page": 7, "text": "Revenue from operations rose."},
+        heading(7, "for Deloitte Haskins & Sells LLP"),
+        heading(7, "Anand Subramanian"),
+        {"kind": "text", "page": 7, "text": "Partner Membership No.: 110815"},
+    ])
+    assert {c["section"] for c in chunks} == {"2.3 Revenue"}
+
+
+def test_is_unit_label_and_is_signatory():
+    assert is_unit_label("(In ₹ crore)") and is_unit_label("(` crore)")
+    assert is_unit_label("(C in millions, except share and per share data, unless otherwise stated)")
+    assert not is_unit_label("Revenue crossed ₹ 2 lakh crore")  # not parenthesised
+    assert is_signatory("Amit Somani", "Partner")
+    assert is_signatory("Aparna C. Iyer", "Chief Financial Officer")
+    assert is_signatory("For Deloitte Haskins & Sells LLP", None)
+    assert is_signatory("Company Secretary", None)  # role line marked as a heading
+    assert is_signatory("Chief Executive Officer and Managing Director", None)
+    assert not is_signatory("Partner ecosystem", None)
+    assert not is_signatory("Board of Directors", "Directors are appointed by the shareholders.")
+    assert not is_signatory("Message from the Chairman", "Chairman's letter to shareholders")
+    assert not is_signatory("Risk factors", None)
 
 
 def test_contd_heading_keeps_section_and_links_continued_table():

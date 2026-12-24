@@ -1,6 +1,6 @@
 import pytest
 
-from ingest.metadata import parse_filename, section_category
+from ingest.metadata import parse_filename
 
 
 @pytest.mark.parametrize("name, expected", [
@@ -21,9 +21,3 @@ def test_parse_filename_rejects_unknown_company():
 def test_parse_filename_requires_year():
     with pytest.raises(ValueError):
         parse_filename("tcs_annual_report.pdf")
-
-
-def test_section_category():
-    assert section_category("Standalone Balance Sheet as at March 31, 2024") == "Balance sheet"
-    assert section_category("Risk Management Framework") == "Risk factors"
-    assert section_category("Our journey") == "Other"

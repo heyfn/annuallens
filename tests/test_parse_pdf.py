@@ -1,6 +1,6 @@
 """Tests docling_to_elements on a DoclingDocument built in code (no PDF, no models)."""
-from docling_core.types.doc import (BoundingBox, DocItemLabel, DoclingDocument, ProvenanceItem,
-                                    Size, TableCell, TableData)
+from docling_core.types.doc import (BoundingBox, CoordOrigin, DocItemLabel, DoclingDocument,
+                                    ProvenanceItem, Size, TableCell, TableData)
 
 from ingest.parse_pdf import docling_to_elements, looks_like_heading
 
@@ -34,13 +34,24 @@ def test_docling_to_elements():
     elements = docling_to_elements(build_doc())
     assert [e["kind"] for e in elements] == ["heading", "text", "text", "table", "text", "page_header"]
     assert elements[-1] == {"kind": "page_header", "page": 1, "text": "Annual Report 2023-24"}
-    assert elements[0] == {"kind": "heading", "page": 1, "text": "Directors' Report"}
+    assert elements[0] == {"kind": "heading", "page": 1, "text": "Directors' Report", "top": 0.0}
     assert elements[1]["text"] == "Revenue grew 8% year on year."
     assert elements[2]["text"] == "12,345"  # demoted to text
     table = elements[3]
     assert table["page"] == 2 and table["header_rows"] == 1
     assert table["grid"] == [["Particulars", "FY24"], ["Revenue", "100"]]
     assert elements[4]["label"] == "footnote"
+
+
+def test_heading_top_from_bottom_left_box():
+    # PDFs measure from the bottom-left corner: a box whose top edge is at y=720 on an
+    # 800-high page starts 10% down from the top.
+    doc = DoclingDocument(name="sample")
+    doc.add_page(page_no=1, size=Size(width=600, height=800))
+    box = BoundingBox(l=0, t=720, r=100, b=700, coord_origin=CoordOrigin.BOTTOMLEFT)
+    doc.add_heading("Notes to the Consolidated Financial Statements",
+                    prov=ProvenanceItem(page_no=1, bbox=box, charspan=(0, 1)))
+    assert docling_to_elements(doc)[0]["top"] == 0.1
 
 
 def test_looks_like_heading():

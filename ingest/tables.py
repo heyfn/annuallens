@@ -20,8 +20,19 @@ UNIT_CELL = re.compile(r"\(\s*(?:in\b|₹|rs\.?|inr|usd|\$).*|.*\b(?:crore|lakh|
                        re.IGNORECASE)
 
 
+# Spaces Docling leaves next to a thousands or decimal separator: "2, 59, 286", "26 . 5".
+NUMBER_GAP = re.compile(r"(?<=\d)\s+(?=[,.]\s*\d)|(?<=\d[,.])\s+(?=\d)")
+
+
 def clean(cell: str | None) -> str:
     return " ".join((cell or "").split())
+
+
+def join_number(cell: str) -> str:
+    """'2, 59, 286' -> '2,59,286'. Only when the result is one amount, so text such as
+    'Notes 3, 4' is left alone. Spaces without a separator ('58 2') are ambiguous: kept."""
+    joined = NUMBER_GAP.sub("", NUMBER_GAP.sub("", cell))  # twice: "26 . 5" has a gap each side
+    return joined if joined != cell and AMOUNT_CELL.fullmatch(joined) else cell
 
 
 def is_year_row(row: list[str]) -> bool:
@@ -74,9 +85,10 @@ def grid_to_table(grid: list[list[str]], header_rows: int = 1) -> tuple[list[str
       ['', '2024', '2023'] and (b) rows repeating the header's first cell ("Particulars"),
       which is how Docling writes the extra rows of a multi-row header.
     - Multi-row headers are joined per column ("Year ended March 31, / 2024").
+    - Stray spaces inside numbers are removed ("2, 59, 286" -> "2,59,286").
     - Empty rows are dropped. Each row is {"cells": [...], "is_total_candidate": bool}.
     """
-    grid = [[clean(c) for c in row] for row in grid]
+    grid = [[join_number(clean(c)) for c in row] for row in grid]
     grid = [row for row in grid if any(row)]
     if not grid:
         return [], [], ""

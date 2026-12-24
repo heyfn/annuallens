@@ -47,7 +47,7 @@ Each entry: what was chosen, the alternatives, and why.
     would double-count text in BM25.
   - Chunk size is a variable to test in Phase 5, not a settled choice.
 
-### 5. Two section fields: raw heading and a broad category
+### 5. Two section fields: raw heading and a broad category (category dropped, see 23)
 - **Chosen:** `section` = the nearest heading text as printed; `section_category` = one of
   ~12 fixed buckets (Risk factors, Balance sheet, Directors' report, ...) from keyword rules,
   else "Other".
@@ -163,7 +163,7 @@ Each entry: what was chosen, the alternatives, and why.
   the grid. A made-up "Total" label would be a guess presented as fact, so the row is
   only flagged and the agent decides with the table in view.
 
-### 13. `document_part` from running headers, never used as `section`
+### 13. `document_part` from running headers, never used as `section` (detection rule replaced, see 21)
 - **Problem found:** "Consolidated Financial Statements" is printed at the top of every
   page, and Docling labels it a section heading. It became the section of 108 of 400
   chunks, overwriting real headings (e.g. RSU grants, printed p. 334).
@@ -286,6 +286,138 @@ Each entry: what was chosen, the alternatives, and why.
   per report and is cached (16). The query-time path is unaffected.
 - **Time budget:** text-only pages cost ~3 s and table-heavy pages ~17 s. Six full reports
   of ~300–350 pages should take roughly 5–9 hours in total, run overnight.
+
+### 19. TCS FY25: the stock-exchange copy replaces a PDF with a broken font map
+- **Problem found:** in the first TCS FY25 PDF, Calibri's character map is broken. Glyph
+  numbers come out instead of characters: pdfplumber shows `(cid:1004)`, and Docling turns
+  each one into the code point with that number, so the digit 0 became U+03EC `Ϭ` (glyph
+  1004), 4 became `ϰ` (1008), and so on. Revenue read `2,55,32ϰ`. Docling also dropped some
+  digits that pdfplumber reads (`24.` for 24.3) and some letters ("Stan alo e").
+  - 23.1% of numeric table cells held look-alike characters, and 3.3% had split or lost
+    digits.
+  - 35 pages had no printed page number. On 28 of them the header number itself was
+    broken (`1(cid:1004)2` = 102); the other 7 are covers.
+- **Chosen:** the copy TCS filed with NSE/BSE (`data/pending/tcs_FY25_exchange.pdf`).
+  - Checked with pdfplumber before any Docling run: 0 suspicious characters in all 337
+    pages, against 2.55% in the first 20 pages of the old copy.
+  - Its page 1 is the covering letter to the exchanges, so PDF and printed page numbers
+    differ by one more than before. That is harmless, because pages are detected one by
+    one (11).
+  - The old PDF and its Docling cache are kept in `data/samples/` for comparison.
+- **Alternatives:**
+  - Map the glyphs back (U+03EC–U+03F5 → 0–9, `й` → %, `͘` → .). This is exact for digits
+    and runs on the cache in seconds, but cannot recover dropped digits or letters.
+  - Re-read every cell's text from pdfplumber at Docling's cell boxes.
+  - OCR the whole report, which is slow and adds OCR errors.
+- **Why:** a clean source fixes every symptom at once (digits, letters, page numbers) with
+  no special-case code that applies to one file. The mapping would have stayed as
+  permanent code for one bad PDF.
+
+### 20. Text-layer corruption check in ingestion
+- **Chosen:** `ingest/quality.py` counts suspicious characters over all chunk text, table
+  headers and cells.
+  - Suspicious means: `(cid:N)`, spacing modifiers and combining marks, Greek/Coptic,
+    Cyrillic, the private-use area, and U+FFFD.
+  - The share is written to every output JSON (`text_quality`) and to the "done" line in
+    `ingest.log`. Above `FLAG_SHARE` (0.1%) the report is flagged and a WARNING line is
+    logged.
+- **Not counted:** control characters. Wipro and TCS use `\x07` as a bullet (up to 0.09%
+  of characters), which is harmless.
+- **Measured** with this exact measure, before the fixes in 19:
+
+  | Report | Suspicious share |
+  |---|---|
+  | Infosys FY24 / FY25 | 0.000% / 0.000% |
+  | TCS FY24 | 0.002% (bullets from a symbol font) |
+  | Wipro FY24 / FY25 | 0.005% / 0.000% |
+  | **TCS FY25, old copy** | **0.68%** |
+
+- **Threshold: 0.1%, not the 1% first proposed.** At 1% the old TCS FY25 copy would *not*
+  have been flagged. Each broken glyph is one character, and dropped characters can't be
+  counted at all, so even badly broken text scores well under 1%. 0.1% is 7x below the
+  broken copy (0.68%) and 20x above the highest clean report (Wipro FY24, 0.005%).
+  - **Tests:** the old copy is flagged and a clean report is not, run on the real files in
+    `data/` when present. A synthetic case with the same measured counts pins the
+    threshold, so it holds on a fresh clone.
+  - **Risk:** a fourth company with more symbol-font bullets could be flagged without a
+    real problem. A flag is a warning to inspect the report, not a failure, so a false
+    alarm costs a look and no data.
+- **Alternatives:** detect at the PDF level with pdfplumber (catches `(cid:N)` but needs a
+  second pass over the file); compare digits between Docling and pdfplumber (more exact,
+  more code).
+- **Why:** it is cheap and runs on what the pipeline actually produced. A broken font map
+  is otherwise invisible until a wrong number reaches an answer.
+
+### 21. Running headers by frequency and position; real parts for Wipro
+- **Problem found:**
+  - The old rule ("a heading that is the *first* element on many pages") missed headers
+    preceded by something else on the page. "Notes to the Consolidated Financial
+    Statements" was the section of 713 Wipro chunks; TCS's notes header, spelt three ways,
+    was the section of about 230.
+  - Wipro's page headers are a navigation bar: all seven tabs on every page, with the
+    current one shown only by colour. So every Wipro chunk was "Reporting Context" or
+    "Value Creation for Stakeholders".
+  - Unit lines became parts ("(In ₹ crore)" on 573 Infosys FY25 chunks), and so did dates
+    ("As of March 31, 2024") and page numbers glued to headers ("70 Management Discussion
+    and Analysis").
+- **Chosen** (`find_document_parts`; header text compared ignoring case and spacing):
+  - **(a) Page headers,** except navigation bars. A header counts as navigation when it is
+    one of 3 or more repeated headers on the same page.
+  - **(b) Headings in the top 12% of the page,** on at least 3 pages, and in that band on
+    at least 80% of the pages where they appear at all. Measured on the cache:
+    - Part names are at the top on 93–100% of their pages ("Notes to the Consolidated
+      Financial Statements": 170 of 170).
+    - Repeated sub-headings never are ("Accounting policy": 0 of 25; signatory names:
+      0).
+    - "Leadership Indicators" (6 of 9, 67%) is the borderline case the 80% excludes.
+  - **(c) A title heading at the top of a page** that starts "Standalone/Consolidated
+    Financial Statements" starts that part. Infosys FY25 announces its statements once,
+    with no running header; without this, its BRSR part ran on over pages 181–356.
+  - **Never parts:** unit lines, dates, the report title, page numbers, and text over 70
+    characters. A page number at either end of a header is stripped (a trailing year is
+    kept).
+  - The part's name is its most common spelling. A page header wins over a heading on the
+    same page.
+- **Alternatives:**
+  - Read the active Wipro tab from its colour: the tabs are not in pdfplumber's text layer
+    at all, so this needs more digging.
+  - Use the table of contents for page ranges.
+  - Keep a fixed list of part names per company.
+- **Why:** position plus frequency is what makes a running header, for every layout seen
+  here, with no company-specific code. The one-off title rule (c) is the only
+  name-based rule, and it covers the part that matters most for numbers: standalone vs
+  consolidated.
+- **Known gap:** Wipro's narrative front section (FY24 pp. 1–73, FY25 pp. 1–99) has no
+  part. Nothing in its text says which tab is active.
+
+### 22. Unit lines and signatories are never sections
+- **Chosen:** these headings are skipped; the current section continues:
+  - parenthesised unit lines: "(` crore)" (TCS's rupee glyph), "(In ₹ crore)",
+    "(C in millions, …)";
+  - signatory names followed by a role line ("Anand Subramanian" → "Partner Membership
+    No.", "Aparna C. Iyer" → "Chief Financial Officer");
+  - firm lines ("For Deloitte Haskins & Sells LLP");
+  - headings that are only a role ("Company Secretary").
+
+  The role must end at a word boundary, and the role line must be short (≤120 chars). That
+  way "Directors are appointed…" or "Chairman's letter…" after a heading don't count.
+- **Why:** "(` crore)" was the section of 51 TCS chunks, and signatory names of about 50.
+  The section name goes into each table summary, so a wrong one misleads retrieval.
+
+### 23. `section_category` dropped
+- **Chosen:** removed from chunks and code.
+- **Why:** 66–93% of chunks were "Other", so it filtered nothing. Phase 2 filters by
+  company and year only. A risk-factors question is better served by retrieval on the
+  heading text than by a keyword bucket. A real classifier (LLM or rules per company) can
+  come back if the eval shows a need.
+
+### 24. Stray spaces inside numbers removed in table cells
+- **Chosen:** spaces next to a thousands or decimal separator between digits are removed:
+  "2, 59, 286" → "2,59,286", "26 . 5" → "26.5". This applies only when the result is a
+  single amount, so "Notes 3, 4" is untouched.
+- **Not changed:** "58 2" (no separator), which could be two numbers.
+- **Why:** the calculator and the 1% numeric grading need a parseable number. A space
+  inside one would otherwise turn it into text or two values.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so

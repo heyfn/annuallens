@@ -1,21 +1,86 @@
 """Elements -> chunks. Chunks follow section headings and never cross a page boundary."""
 import re
+from collections import Counter
 
-from ingest.metadata import section_category
-from ingest.tables import grid_to_table, is_signature_block, summarize_table
+from ingest.tables import YEAR_CELL, grid_to_table, is_signature_block, summarize_table
 
 # bge-small-en-v1.5 truncates at 512 tokens (~2000 chars of English). Stay under that.
 MAX_CHUNK_CHARS = 1500
 # Text chunks shorter than this are merged into the next chunk on the same page.
 MIN_CHUNK_CHARS = 100
 NO_SECTION = "(no heading)"
-# A heading repeated at the top of this many pages (or 10% of pages, if more) is a running
-# header: it names the part of the report, not a section.
+
+# A heading is a running header (it names the part of the report, not a section) when it
+# sits in the top band of at least RUNNING_HEADER_MIN_PAGES pages, and is in that band on
+# at least RUNNING_HEADER_TOP_SHARE of the pages where it appears at all. Sub-headings that
+# repeat ("Accounting policy", 25 pages) are never at the top; part names nearly always are.
 RUNNING_HEADER_MIN_PAGES = 3
+RUNNING_HEADER_TOP_SHARE = 0.8
+TOP_BAND = 0.12
+# A page carrying this many repeated page headers shows a navigation bar (Wipro prints all
+# its tabs on every page): those headers say nothing about which part the page is in.
+NAV_BAR_MIN_HEADERS = 3
+MAX_PART_CHARS = 70
 
 CONTD = re.compile(r"[\s\-–—:]*\(?\s*(?:contd|cont'd|continued)\.?\s*\)?\s*$", re.IGNORECASE)
 UNIT_PHRASE = re.compile(r"\(\s*(?:in\b|₹)[^)]*\)?", re.IGNORECASE)
 HEADER_WORD = re.compile(r"col_\d+|[a-z0-9]+")
+# "(In ₹ crore)", "(` crore)" (TCS's rupee glyph), "(C in millions, except per share data)".
+UNIT_WORD = re.compile(r"\b(?:crores?|lakhs?|millions?|billions?|thousands?)\b|^\(\s*in\b", re.IGNORECASE)
+# The line under a signatory's name: "Partner", "Chairman", "Membership No.", "DIN: ...".
+SIGNATORY_ROLE = re.compile(
+    r"^(?:partner|chairman|chairperson|chief (?:executive|financial|operating)|company secretary"
+    r"|(?:managing |whole[- ]time |executive |independent |non-executive )*director|ceo|cfo"
+    r"|membership no|din|chartered accountants|for [^,]{0,60}\bllp|for and on behalf)\b(?!')",
+    re.IGNORECASE)
+MAX_ROLE_LINE_CHARS = 120  # a role line is short; a paragraph starting "Directors are" is not
+# The auditor or board line above the names: "For Deloitte Haskins & Sells LLP".
+SIGNATORY_FIRM = re.compile(r"^for\s+(?:and on behalf of\b|.{0,60}\b(?:llp|& co\.?|chartered accountants)\b)",
+                            re.IGNORECASE)
+# A role line Docling marked as a heading: "Company Secretary", "Chief Financial Officer".
+ROLE_TITLE = re.compile(
+    r"(?:company secretary|chief (?:executive|financial|operating) officer|chairman|chairperson|partner"
+    r"|(?:managing |whole[- ]time |executive |independent |non-executive )*director|ceo|cfo)"
+    r"(?:\s+(?:and|&)\s+[a-z ]{3,40})?(?:[\s,]+(?:din|membership no)\b.*)?",
+    re.IGNORECASE)
+# A page number printed next to the header: "70 Management Discussion and Analysis",
+# "14 | Notice of the 44th Annual General Meeting". A trailing year ("..., 2024") is kept.
+PAGE_NUMBER_EDGE = re.compile(r"^\d{1,4}\s*\|?\s+|\s+\|?\s*(?!(?:19|20)\d\d$)\d{1,4}$")
+# The title page of the financial statements, announced once rather than repeated:
+# "Standalone Financial Statements under Indian Accounting Standards (Ind AS) for the year..."
+PART_TITLE = re.compile(r"^(standalone|consolidated) financial statements\b", re.IGNORECASE)
+
+
+def part_text(text: str) -> str:
+    """Header text without '(contd.)' and without a page number at either end."""
+    return PAGE_NUMBER_EDGE.sub("", strip_contd(text)).strip()
+
+
+def header_key(text: str) -> str:
+    """Compare headers ignoring case and spacing: 'Notes forming part of C onsolidated' and
+    'NOTES FORMING PART OF CONSOLIDATED' are the same header."""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def is_unit_label(text: str) -> bool:
+    """A parenthesised unit line such as '(In ₹ crore)': never a section or a part."""
+    return text.lstrip().startswith("(") and bool(UNIT_WORD.search(text))
+
+
+def is_signatory(heading: str, next_text: str | None) -> bool:
+    """A signatory's name (or the firm line above it) that Docling marked as a heading."""
+    if SIGNATORY_FIRM.match(heading) or ROLE_TITLE.fullmatch(heading.strip()):
+        return True
+    return (len(heading.split()) <= 5 and next_text is not None
+            and len(next_text) <= MAX_ROLE_LINE_CHARS
+            and bool(SIGNATORY_ROLE.match(next_text.strip())))
+
+
+def can_be_part(text: str) -> bool:
+    """Rejects page numbers, the report title, unit lines, dates and long lines."""
+    return (sum(ch.isalpha() for ch in text) >= 3 and len(text) <= MAX_PART_CHARS
+            and "annual report" not in text.lower() and not is_unit_label(text)
+            and not YEAR_CELL.fullmatch(text))
 
 
 def headers_match(a: list[str], b: list[str]) -> bool:
@@ -42,42 +107,71 @@ def strip_contd(heading: str) -> str:
 
 
 def find_document_parts(elements: list[dict]) -> tuple[set[str], dict[int, str | None]]:
-    """Return (running header texts, page -> document_part).
+    """Return (running header keys, page -> document_part).
 
-    Running headers are (a) Docling page headers and (b) headings that open many pages.
-    Text containing 'annual report' (the report title) is not a part. A page with no
-    running header keeps the part of the page before it.
+    Running headers are compared by header_key (case and spacing ignored) and come from:
+    (a) Docling page headers, except navigation bars (pages showing NAV_BAR_MIN_HEADERS or
+        more repeated headers), and
+    (b) headings that sit in the top band of many pages (see RUNNING_HEADER_*), and
+    (c) a title heading at the top of a page that opens the financial statements
+        ("Standalone Financial Statements under Ind AS ..."), named by its first words, for
+        reports that announce the part once instead of repeating it (Infosys FY25).
+    Page numbers, the report title, unit lines and dates are never parts (can_be_part).
+    A page header wins over a running heading on the same page. A page with no running
+    header keeps the part of the page before it. The part's name is the header's most
+    common spelling.
     """
-    per_page: dict[int, list[str]] = {}
-    first_heading_pages: dict[str, set[int]] = {}
-    seen_pages = set()
+    spellings: dict[str, Counter] = {}
+    header_pages: dict[str, set[int]] = {}
+    heading_pages: dict[str, set[int]] = {}
+    heading_top_pages: dict[str, set[int]] = {}
+    heading_title_pages: dict[str, set[int]] = {}
+    per_page: dict[int, list[str]] = {}  # page -> candidate keys, page headers first
+
     for el in elements:
-        page = el["page"]
+        if el["kind"] not in ("page_header", "heading"):
+            continue
+        text = part_text(el["text"])
+        at_top = el.get("top") is not None and el["top"] < TOP_BAND
+        title = PART_TITLE.match(text)
+        if el["kind"] == "heading" and at_top and title:
+            name = f"{title.group(1).capitalize()} Financial Statements"
+            spellings.setdefault(header_key(name), Counter())[name] += 1
+            heading_title_pages.setdefault(header_key(name), set()).add(el["page"])
+        if not can_be_part(text):
+            continue
+        key = header_key(text)
+        spellings.setdefault(key, Counter())[text] += 1
         if el["kind"] == "page_header":
-            # Rotated page numbers on landscape pages come back as page headers: skip them.
-            if sum(ch.isalpha() for ch in el["text"]) >= 3:
-                per_page.setdefault(page, []).append(strip_contd(el["text"]))
-            continue
-        if page in seen_pages:
-            continue
-        seen_pages.add(page)
-        if el["kind"] == "heading":  # first body element on its page
-            first_heading_pages.setdefault(strip_contd(el["text"]), set()).add(page)
+            header_pages.setdefault(key, set()).add(el["page"])
+            per_page.setdefault(el["page"], []).append(key)
+        else:
+            heading_pages.setdefault(key, set()).add(el["page"])
+            if at_top:
+                heading_top_pages.setdefault(key, set()).add(el["page"])
+
+    repeated = {k for k, pages in header_pages.items() if len(pages) >= RUNNING_HEADER_MIN_PAGES}
+    nav = set()
+    for page, keys in per_page.items():
+        if len(set(keys) & repeated) >= NAV_BAR_MIN_HEADERS:
+            nav |= set(keys) & repeated
+    running = (set(header_pages) - nav) | set(heading_title_pages)
+    for key, pages in heading_title_pages.items():  # after the page headers of each page
+        for page in pages:
+            per_page.setdefault(page, []).append(key)
+    for key, top in heading_top_pages.items():
+        if (len(top) >= RUNNING_HEADER_MIN_PAGES
+                and len(top) >= RUNNING_HEADER_TOP_SHARE * len(heading_pages[key])):
+            running.add(key)
+            for page in heading_pages[key]:
+                per_page.setdefault(page, []).append(key)
 
     num_pages = max((el["page"] for el in elements), default=0)
-    min_pages = max(RUNNING_HEADER_MIN_PAGES, num_pages // 10)
-    running = {text for text, pages in first_heading_pages.items() if len(pages) >= min_pages}
-    for text in running:
-        for page in first_heading_pages[text]:
-            per_page.setdefault(page, []).append(text)
-    running |= {t for texts in per_page.values() for t in texts}
-    running = {t for t in running if "annual report" not in t.lower()}
-
     parts, current = {}, None
     for page in range(1, num_pages + 1):
-        candidates = [t for t in per_page.get(page, []) if t in running]
+        candidates = [k for k in per_page.get(page, []) if k in running]
         if candidates:
-            current = candidates[0]
+            current = spellings[candidates[0]].most_common(1)[0][0]
         parts[page] = current
     return running, parts
 
@@ -157,7 +251,6 @@ def build_chunks(elements: list[dict], *, company: str, fiscal_year: str,
     def base(page: int, kind: str) -> dict:
         return {"company": company, "fiscal_year": fiscal_year,
                 "document_part": parts.get(page), "section": section,
-                "section_category": section_category(section),
                 "pdf_page": page, "printed_page": printed_pages.get(page), "type": kind}
 
     def flush():
@@ -169,9 +262,8 @@ def build_chunks(elements: list[dict], *, company: str, fiscal_year: str,
                 chunks.append(chunk)
         buffer, buffer_page = [], None
 
-    for el in elements:
-        if el["kind"] == "page_header":
-            continue
+    body = [el for el in elements if el["kind"] != "page_header"]
+    for i, el in enumerate(body):
         if parts.get(el["page"]) != part_seen:  # a new part of the report starts
             flush()
             part_seen = parts.get(el["page"])
@@ -179,8 +271,12 @@ def build_chunks(elements: list[dict], *, company: str, fiscal_year: str,
 
         if el["kind"] == "heading":
             heading = strip_contd(el["text"])
-            if heading in running:
+            if header_key(part_text(heading)) in running:
                 continue  # running header: already recorded as document_part
+            nxt = body[i + 1] if i + 1 < len(body) else None
+            next_text = nxt["text"] if nxt and nxt["kind"] == "text" else None
+            if is_unit_label(heading) or is_signatory(heading, next_text):
+                continue  # "(In ₹ crore)", "Anand Subramanian" / "Partner": not a section
             if heading != section:
                 flush()
                 section, last_table, contd_page = heading, None, None

@@ -35,12 +35,22 @@ def table_grid(item: TableItem) -> tuple[list[list[str]], int]:
     return grid, max(header_rows, 1)
 
 
+def top_of(doc: DoclingDocument, prov) -> float | None:
+    """Top edge of an item as a fraction of page height (0 = top of page)."""
+    page = doc.pages.get(prov.page_no)
+    if page is None or not page.size.height:
+        return None
+    height = page.size.height
+    return round(prov.bbox.to_top_left_origin(page_height=height).t / height, 3)
+
+
 def docling_to_elements(doc: DoclingDocument) -> list[dict]:
     """Walk the document body in reading order, then add page headers.
 
     Page headers (e.g. "Consolidated Financial Statements") come back as 'page_header'
     elements: the chunker turns them into each chunk's document_part. Page footers are
-    dropped; printed page numbers are read separately (ingest/pages.py).
+    dropped; printed page numbers are read separately (ingest/pages.py). Headings carry
+    `top` (position on the page), used to recognise headings repeated at the top of pages.
     """
     elements = []
     for item, _level in doc.iterate_items():
@@ -60,7 +70,8 @@ def docling_to_elements(doc: DoclingDocument) -> list[dict]:
             if not text:
                 continue
             if item.label in HEADING_LABELS and looks_like_heading(text):
-                elements.append({"kind": "heading", "page": page, "text": text})
+                elements.append({"kind": "heading", "page": page, "text": text,
+                                 "top": top_of(doc, item.prov[0])})
             else:
                 elements.append({"kind": "text", "page": page, "text": text,
                                  "label": item.label.value})

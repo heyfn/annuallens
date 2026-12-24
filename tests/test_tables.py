@@ -1,7 +1,7 @@
 import pytest
 
 from ingest.tables import (MAX_SUMMARY_ROWS, YEAR_CELL, grid_to_table, is_total_candidate,
-                           summarize_table)
+                           join_number, summarize_table)
 
 
 def cells(rows):
@@ -101,6 +101,24 @@ def test_total_candidates():
     assert not is_total_candidate(["", "-", "–"])                   # nil row, no amount
     assert not is_total_candidate(["", "Equity-settled RSUs", "5"])  # text in a cell
     assert not is_total_candidate(["", "2024", "2023"])              # mid-table year row
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("2, 59, 286", "2,59,286"),        # TCS FY25 P&L, total income
+    ("26 . 5", "26.5"),
+    ("(3, 557)", "(3,557)"),
+    ("12. 5%", "12.5%"),
+    ("Notes 3, 4", "Notes 3, 4"),      # text: left alone
+    ("58 2", "58 2"),                  # no separator: two numbers or one? kept
+    ("2,40,893", "2,40,893"),
+])
+def test_join_number(raw, expected):
+    assert join_number(raw) == expected
+
+
+def test_grid_cells_have_number_gaps_removed():
+    _, rows, _ = grid_to_table([["Particulars", "FY25"], ["TOTAL INCOME", "2, 59, 286"]])
+    assert cells(rows) == [["TOTAL INCOME", "2,59,286"]]
 
 
 def test_grid_to_table_empty():
