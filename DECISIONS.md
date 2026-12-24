@@ -984,6 +984,32 @@ Each entry: what was chosen, the alternatives, and why.
   about 60 lines of whitelist); letting the LLM do the arithmetic (the Phase 3 baseline,
   which this replaces).
 
+### 45. Basis and restated figures chosen in code, not by the LLM
+- **Chosen:** the extract step returns *every* candidate value it sees, each with its unit,
+  basis (consolidated, standalone, segment, other) and source passage. `agent/resolve.py`
+  then picks one per variable by two fixed rules:
+  1. **Basis.** The basis the plan asked for wins: consolidated, unless the question says
+     standalone. If the other basis was also found, a note carries its value and citation,
+     so the answer can mention it. If only the other basis was found, it is used and
+     flagged.
+  2. **Restated figures.** For the same figure and period from two reports, the later
+     report wins: a prior-year figure as the comparative column of the next report. If the
+     two differ by more than 0.5%, after unit scaling, so INR crore and INR million
+     compare, a note gives both. The answer then says the figure was restated. This is q27:
+     FY24 EPS was 20.89 in the FY24 report and 10.44 in FY25's, after the 1:1 bonus issue.
+- **Why in code:** the rule is the same every time and testable without an API call. An
+  LLM asked to "prefer restated figures" might or might not notice two candidates in a long
+  prompt. The LLM only has to report what each passage says, which it is good at, and say
+  which basis the passage states.
+- **Why a prior-year figure is looked up in both reports:** the next report's comparative
+  is the restated one, but the variable's own report is where a non-financial figure
+  (headcount, attrition) is most likely printed. Looking in both costs retrieval time
+  (about 1.5 s), not LLM requests.
+- **`get_table(id)`** returns the stored table plus up to 3 continuation parts (14), one
+  passage per part, so each keeps its own page for citations.
+- **Alternatives:** always use the variable's own report (q27's trap); always the later
+  report, with no note (silently hides restatements, which the answer should explain).
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
