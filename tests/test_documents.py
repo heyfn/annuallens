@@ -1,7 +1,7 @@
 import pytest
 
 from retrieval.documents import (canonical_units, fiscal_years, report_documents,
-                                 report_default_units, table_units)
+                                 report_default_units, row_groups, table_units)
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -74,6 +74,40 @@ def test_text_document_gets_header_and_metadata_has_no_none():
     for d in docs.values():
         assert all(v is not None for v in d["metadata"].values())
     assert docs["c3"]["metadata"]["printed_page"] == "" and docs["c1"]["metadata"]["pdf_page"] == 182
+
+
+@pytest.mark.parametrize("n, sizes", [(15, [15]), (16, [8, 8]), (24, [12, 12]), (25, [9, 8, 8]),
+                                      (45, [12, 11, 11, 11])])
+def test_row_groups(n, sizes):
+    groups = row_groups(n)
+    assert [b - a for a, b in groups] == sizes
+    assert groups[0][0] == 0 and groups[-1][1] == n
+    assert all(groups[i][1] == groups[i + 1][0] for i in range(len(groups) - 1))
+
+
+def test_long_table_becomes_row_groups_with_repeated_context():
+    rec = record()
+    rows = [(f"Metric {i}", str(i), str(i + 1)) for i in range(30)]
+    rec["tables"][0]["rows"] = [{"cells": list(r), "is_total_candidate": False} for r in rows]
+    docs = [d for d in report_documents(rec) if d["metadata"]["parent_chunk_id"] == "c1"]
+    assert [d["id"] for d in docs] == ["c1_g1", "c1_g2", "c1_g3"]
+    assert [d["metadata"]["row_group"] for d in docs] == ["1/3", "2/3", "3/3"]
+    for d in docs:  # every group repeats context, title, units, years and columns
+        lines = d["text"].split("\n")
+        assert lines[0].startswith("TCS FY25 annual report | Consolidated Financial Statements")
+        assert lines[1].startswith("Table: Consolidated Statement of Profit and Loss (rows ")
+        assert "Units: INR crore" in lines and "Years: FY25, FY24" in lines
+        assert lines[4].startswith("Columns: col_0 | Year ended March 31, 2025")
+        # citations unchanged: same page as the table, linked to it
+        assert (d["metadata"]["pdf_page"], d["metadata"]["table_id"]) == (182, "T1")
+    assert "Table: Consolidated Statement of Profit and Loss (rows 21-30 of 30)" in docs[2]["text"]
+    assert "Metric 29 | 29 | 30" in docs[2]["text"] and "Metric 0 |" not in docs[2]["text"]
+
+
+def test_short_table_stays_one_document():
+    docs = {d["id"]: d for d in report_documents(record())}
+    assert "c1_g1" not in docs and docs["c1"]["metadata"]["row_group"] == ""
+    assert "Table: Consolidated Statement of Profit and Loss" in docs["c1"]["text"].split("\n")
 
 
 def test_report_default_units():

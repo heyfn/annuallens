@@ -52,14 +52,21 @@ class VectorIndex:
         self.query_prefix = query_prefix
 
     def build(self, docs: list[dict], log=print) -> dict:
-        """Add new or changed documents, delete removed ones. Returns counts."""
+        """Embed new or changed documents, update metadata that changed on its own (no
+        re-embedding), delete removed documents. Returns counts."""
         existing = self.collection.get(include=["metadatas"])
-        stored = {i: m.get("text_hash") for i, m in zip(existing["ids"], existing["metadatas"])}
+        stored = dict(zip(existing["ids"], existing["metadatas"]))
         wanted = {d["id"]: d for d in docs}
         removed = [i for i in stored if i not in wanted]
-        todo = [d for d in docs if stored.get(d["id"]) != text_hash(d["text"])]
+        full_meta = {d["id"]: {**d["metadata"], "text_hash": text_hash(d["text"])} for d in docs}
+        todo = [d for d in docs if (stored.get(d["id"]) or {}).get("text_hash") != text_hash(d["text"])]
+        todo_ids = {d["id"] for d in todo}
+        meta_only = [i for i in wanted if i in stored and i not in todo_ids and stored[i] != full_meta[i]]
         if removed:
             self.collection.delete(ids=removed)
+        for n in range(0, len(meta_only), ADD_BATCH):
+            ids = meta_only[n:n + ADD_BATCH]
+            self.collection.update(ids=ids, metadatas=[full_meta[i] for i in ids])
 
         start = time.perf_counter()
         for n in range(0, len(todo), ADD_BATCH):
@@ -68,12 +75,13 @@ class VectorIndex:
                 ids=[d["id"] for d in batch],
                 embeddings=self.embed([d["text"] for d in batch]),
                 documents=[d["text"] for d in batch],
-                metadatas=[{**d["metadata"], "text_hash": text_hash(d["text"])} for d in batch])
+                metadatas=[full_meta[d["id"]] for d in batch])
             done = n + len(batch)
             elapsed = time.perf_counter() - start
             log(f"embedded {done}/{len(todo)} in {elapsed:.0f}s "
                 f"(~{elapsed / done * (len(todo) - done) / 60:.0f} min left)")
-        return {"embedded": len(todo), "removed": len(removed), "unchanged": len(docs) - len(todo),
+        return {"embedded": len(todo), "metadata_updated": len(meta_only), "removed": len(removed),
+                "unchanged": len(docs) - len(todo) - len(meta_only),
                 "seconds": round(time.perf_counter() - start, 1)}
 
     def search(self, query: str, filters: dict | None = None, k: int = 50) -> list[tuple[dict, float]]:

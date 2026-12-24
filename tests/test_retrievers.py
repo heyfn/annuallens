@@ -78,5 +78,13 @@ def test_vector_index_build_search_filter_and_incremental_update(tmp_path):
     changed = [DOCS[0], {**DOCS[1], "text": "TCS attrition fell to 13.3%"}, DOCS[2]]
     calls.clear()
     stats = VectorIndex(tmp_path / "chroma", embedder=embed, query_prefix="").build(changed, log=lambda m: None)
-    assert stats == {**stats, "embedded": 1, "removed": 1, "unchanged": 2}
+    assert stats == {**stats, "embedded": 1, "removed": 1, "unchanged": 2, "metadata_updated": 0}
     assert index.collection.count() == 3
+
+    # Metadata changed, text the same: metadata updated in place, nothing re-embedded.
+    relabelled = [{**changed[0], "metadata": {**changed[0]["metadata"], "row_group": "1/2"}}] + changed[1:]
+    calls.clear()
+    stats = VectorIndex(tmp_path / "chroma", embedder=embed, query_prefix="").build(relabelled, log=lambda m: None)
+    assert stats == {**stats, "embedded": 0, "metadata_updated": 1, "unchanged": 2}
+    assert calls == []
+    assert index.collection.get(ids=["a"])["metadatas"][0]["row_group"] == "1/2"

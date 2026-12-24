@@ -545,6 +545,10 @@ Each entry: what was chosen, the alternatives, and why.
     embedding the whole corpus is slow. Measured: 10,342 documents in 48 minutes on the
     i3-1005G1 (about 3.6 per second; documents are 600–860 chars). A rebuild with nothing
     changed takes 0 s.
+  - **Bug found and fixed:** the first version compared only the text hash, so documents
+    whose metadata changed but whose text didn't kept stale metadata. When row groups
+    added `row_group` and `parent_chunk_id`, 7,604 documents lacked them. Now metadata-only
+    changes are applied with Chroma's `update`, without re-embedding, and a test covers it.
 
 ### 30. Hybrid search: reciprocal rank fusion (k = 60) over the top 50 of each
 - **Chosen:** BM25 and vector each return their top 50 within the filter, merged with RRF:
@@ -629,6 +633,35 @@ Each entry: what was chosen, the alternatives, and why.
      rerank the top 10–15 instead of 30, max_length 256, or a smaller cross-encoder.
 - **Sample size:** with 38 sources, one source is 2.6 points, so differences under about
   5 points (e.g. per question type, with 7 sources each) are noise.
+
+### 35. Long tables split into row groups for the index
+- **Problem found (34):** the answer to q03, q17 and q23 is one row ("Headcount
+  (including subsidiaries)") near the bottom of TCS's 10-year trend table. That puts it
+  past bge-small's 512 tokens, and BM25 marks the long document down for its length.
+- **Chosen:** a table with more than 15 rows becomes several index documents of at most
+  12 rows, split as evenly as possible.
+  - Every group repeats the context header, a title line ("Table: Performance Trend - 10
+    years (rows 25-36 of 36)"), units, years and column names.
+  - Group ids are `<chunk id>_g<n>`. Each keeps the table's `pdf_page` and
+    `printed_page`, so citations are unchanged, and links back through `table_id` and
+    `parent_chunk_id`.
+  - Every table document, split or not, now has the `Table:` title line, using the
+    caption or else the section.
+  - The stored table (data/processed) is unchanged; the agent's `get_table(id)` returns
+    the whole table.
+- **Size:** 486 of 2,770 tables are split, into 1,320 groups, making 11,176 documents.
+  Re-embedding the changed ones took 14 minutes (3,572 documents).
+- **"10–15 rows" can't hold for every table:** a 16–19-row table can only be two groups of
+  8–10. Groups are capped at 12 rows rather than 15, because wide tables (TCS's 13 year
+  columns) reach about 100 chars a row, and 15 such rows plus the header come near 512
+  tokens.
+- **Alternatives:**
+  - Keep the whole table as well as the groups: duplicate hits fill the top k with one
+    table.
+  - Split by token count: more exact, but group boundaries would move with every change
+    to the header.
+  - A bigger-context embedder: slower on this CPU, and BM25's length penalty would
+    remain.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so

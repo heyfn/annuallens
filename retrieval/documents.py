@@ -8,15 +8,20 @@ means a long table loses its last rows, never its context.
 
 Table documents are rebuilt from the structured table, not the stored summary, so they
 always carry units, the column headers, the fiscal years those headers name, and the rows.
+A table longer than SPLIT_OVER_ROWS becomes several row-group documents, each repeating the
+header, title, units, years and columns: one row near the bottom of a long table (TCS's
+headcount in a 10-year trend table) was otherwise past the embedder's 512 tokens.
 """
 import json
+import math
 import re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = ROOT / "data" / "processed"
-MAX_TABLE_ROWS = 40  # rows written out in full; labels of the rest are listed
+SPLIT_OVER_ROWS = 15  # tables with more rows are split into row groups
+GROUP_ROWS = 12       # at most this many rows per group; groups are made as even as possible
 
 SCALE = re.compile(r"\b(crores?|lakhs?|millions?|billions?|thousands?)\b", re.IGNORECASE)
 USD = re.compile(r"\busd\b|us\$|\$|\bu\.?s\.? dollars?\b", re.IGNORECASE)
@@ -87,10 +92,30 @@ def context_header(chunk: dict) -> str:
     return " | ".join(parts)
 
 
-def table_text(chunk: dict, table: dict, report_units: str | None) -> str:
+def row_groups(n_rows: int) -> list[tuple[int, int]]:
+    """(start, end) row slices: one group up to SPLIT_OVER_ROWS rows, else as even as possible
+    with at most GROUP_ROWS each. 45 rows -> 12, 11, 11, 11; 16 rows -> 8, 8."""
+    if n_rows <= SPLIT_OVER_ROWS:
+        return [(0, n_rows)]
+    n_groups = math.ceil(n_rows / GROUP_ROWS)
+    size, extra = divmod(n_rows, n_groups)
+    bounds, start = [], 0
+    for g in range(n_groups):
+        end = start + size + (1 if g < extra else 0)
+        bounds.append((start, end))
+        start = end
+    return bounds
+
+
+def table_text(chunk: dict, table: dict, report_units: str | None,
+               rows: tuple[int, int] | None = None) -> str:
+    """Index text of a table, or of rows[0]:rows[1] of it (a row group)."""
+    start, end = rows or (0, len(table["rows"]))
     lines = [context_header(chunk)]
-    if table.get("caption"):
-        lines.append(f"Table: {table['caption']}")
+    title = table.get("caption") or chunk["section"]
+    if (start, end) != (0, len(table["rows"])):
+        title += f" (rows {start + 1}-{end} of {len(table['rows'])})"
+    lines.append(f"Table: {title}")
     units = table_units(table)
     if units:
         lines.append(f"Units: {units}")
@@ -100,12 +125,8 @@ def table_text(chunk: dict, table: dict, report_units: str | None) -> str:
     if years:
         lines.append("Years: " + ", ".join(years))
     lines.append("Columns: " + " | ".join(table["columns"]))
-    rows = table["rows"]
-    for row in rows[:MAX_TABLE_ROWS]:
+    for row in table["rows"][start:end]:
         lines.append(" | ".join(c for c in row["cells"] if c))
-    if len(rows) > MAX_TABLE_ROWS:
-        labels = [r["cells"][0] for r in rows[MAX_TABLE_ROWS:] if r["cells"] and r["cells"][0]]
-        lines.append(f"... {len(rows) - MAX_TABLE_ROWS} more rows: " + "; ".join(labels))
     return "\n".join(lines)
 
 
@@ -116,22 +137,34 @@ def report_default_units(tables: list[dict]) -> str | None:
 
 
 def report_documents(record: dict) -> list[dict]:
-    """One document per chunk of a processed report: {id, text, metadata}."""
+    """Documents of a processed report: {id, text, metadata}.
+
+    One per text chunk; one per table, or one per row group of a long table. A row group's
+    id is '<chunk id>_g<n>'; it keeps the table's pdf_page and printed_page (so citations
+    are unchanged) and links back through table_id and parent_chunk_id, where get_table
+    finds the whole table.
+    """
     tables = {t["id"]: t for t in record["tables"]}
     default_units = report_default_units(record["tables"])
     docs = []
     for chunk in record["chunks"]:
-        if chunk["type"] == "table":
-            text = table_text(chunk, tables[chunk["table_id"]], default_units)
-        else:
-            text = context_header(chunk) + "\n" + chunk["text"]
-        docs.append({"id": chunk["id"], "text": text, "metadata": {
-            # Chroma metadata cannot hold None.
+        meta = {  # Chroma metadata cannot hold None.
             "company": chunk["company"], "fiscal_year": chunk["fiscal_year"],
             "pdf_page": chunk["pdf_page"], "printed_page": chunk["printed_page"] or "",
             "type": chunk["type"], "table_id": chunk.get("table_id") or "",
             "section": chunk["section"], "document_part": chunk["document_part"] or "",
-            "source_file": record["source_file"]}})
+            "source_file": record["source_file"], "parent_chunk_id": chunk["id"], "row_group": ""}
+        if chunk["type"] != "table":
+            docs.append({"id": chunk["id"], "text": context_header(chunk) + "\n" + chunk["text"],
+                         "metadata": meta})
+            continue
+        table = tables[chunk["table_id"]]
+        groups = row_groups(len(table["rows"]))
+        for g, rows in enumerate(groups, start=1):
+            single = len(groups) == 1
+            docs.append({"id": chunk["id"] if single else f"{chunk['id']}_g{g}",
+                         "text": table_text(chunk, table, default_units, None if single else rows),
+                         "metadata": {**meta, "row_group": "" if single else f"{g}/{len(groups)}"}})
     return docs
 
 
