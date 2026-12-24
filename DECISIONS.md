@@ -599,6 +599,37 @@ Each entry: what was chosen, the alternatives, and why.
   retrieved, the answer can't cite it. 38 sources is a small sample, so one source moves
   source hit rate by 2.6 points; differences smaller than that are noise.
 
+### 34. First retrieval results (measured) and what they say
+- **Results** (`eval/retrieval_results.md`, 25 questions, 38 sources, filtered per report):
+
+  | Mode | Source hit@5 | Source hit@10 | Question hit@10 | MRR@10 | Median latency |
+  |---|---|---|---|---|---|
+  | bm25 | 24% | 34% | 36% | 0.17 | 52 ms |
+  | vector | 34% | 47% | 48% | 0.24 | 65 ms |
+  | hybrid | 39% | 53% | 56% | 0.28 | 118 ms |
+  | hybrid_rerank | 45% | 58% | 60% | 0.35 | 33.7 s |
+
+  Unfiltered, hit@10 drops to 24 / 34 / 42 / 45%, so the filters are worth 10–13 points.
+- **What holds up:**
+  - Each step adds: hybrid beats both single retrievers, and the reranker adds 5 points
+    at both k.
+  - Lookups are mostly solved: 83% hit@5 with vector or with the reranker.
+- **Where it fails:**
+  1. **Cross-company questions: 0–17% hit@5.** The raw question names three companies,
+     so within one report's filter it matches text about comparisons, not that report's
+     figure. Expected: the Phase 4 agent will issue one sub-query per company ("TCS
+     revenue from operations FY25"). The raw question is a lower bound.
+  2. **Long multi-metric tables.** The TCS 10-year trend table (q03, q17, q23) and the
+     Infosys headcount page (q11) are never in the top 10. The answer is one row near
+     the bottom of a long document: past bge-small's 512 tokens, and penalised by BM25's
+     length normalisation. Likely fix: split long tables into row groups of about 10–15
+     rows, each repeating the context header and columns.
+  3. **Reranker latency.** 34 s per call (30 pairs × up to 512 tokens, bge-reranker-base
+     on a 2-core CPU) is too slow for an interactive app. Options, to be measured:
+     rerank the top 10–15 instead of 30, max_length 256, or a smaller cross-encoder.
+- **Sample size:** with 38 sources, one source is 2.6 points, so differences under about
+  5 points (e.g. per question type, with 7 sources each) are noise.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
