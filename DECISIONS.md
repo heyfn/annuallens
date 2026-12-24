@@ -780,15 +780,26 @@ Each entry: what was chosen, the alternatives, and why.
     - A 429 carries `retry-after` in seconds.
   - **Gemini** returns no limit headers. Google's docs say limits are "viewed in Google AI
     Studio", applied per project, and that daily quotas reset at midnight Pacific time.
-    - Measured: a 2-token prompt took 36–46 s on `gemini-3.8-flash` with thinking on, and
-      the thinking tokens used up a 16-token output budget. So thinking is set to its
-      lowest level.
-    - The exact Gemini RPM/RPD for this project still has to be read from
-      aistudio.google.com/rate-limit.
-- **What 100 requests a day means:**
-  - One eval run (61 questions) fits in one day only if little else uses the quota that
-    day.
-  - So the text-answer grader runs on Gemini.
+    - The 429 body gives the number: **20 generate-content requests per day, per model**
+      (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `quotaValue: "20"`).
+    - Failed requests count too. The quota ran out after about 20 calls to
+      `gemini-3.8-flash`, of which only ~5 succeeded; the rest were 503 "high demand" and
+      one 400.
+    - It is slow:
+      - 45–112 s for a 20-token prompt on gemini-3.5/3.8-flash, even with no thinking
+        tokens used.
+      - 503s come in runs.
+      - `thinkingLevel: minimal` is rejected by 3.8-flash, so `low` is used. With
+        thinking on, the thinking tokens had used up a 16-token output budget.
+- **What these limits mean:**
+  - Gemini (20 a day, slow) is only an emergency fallback for the interactive CLI.
+  - One eval run (61 questions) fits in Groq's 100 a day only if little else uses the
+    quota that day.
+  - Groq's quotas are per model, so the text-answer grader runs on Groq
+    `qwen/qwen3.8-27b`, which has its own 100 a day. It is also a different model family
+    from the answerer, which reduces self-preference in grading. The plan was to grade on
+    Gemini; at 20 requests a day that would not even cover the 14 text questions plus
+    development.
   - Development runs against fakes in the tests. The real smoke test (`python -m
     llm.smoke`) sends one short prompt per provider (a few hundred tokens), and its answer
     is cached, so repeating it costs nothing.
@@ -796,6 +807,44 @@ Each entry: what was chosen, the alternatives, and why.
 - **Alternatives:** GPT-4o-mini (paid, the original plan); local Llama via Ollama (a 70B
   model doesn't fit in 7.8 GB, and an 8B model on this CPU takes minutes per answer);
   OpenRouter free models (shifting model list, lower limits).
+
+### 41. One LLM client: plain HTTP, retries by error type, disk cache, single-provider evals
+- **Chosen:** `llm/client.py`, about 250 lines, using `httpx` directly with no SDKs.
+  - Groq uses its OpenAI-compatible chat endpoint.
+  - Gemini uses its native `generateContent` endpoint, because only the native one exposes
+    the thinking setting. The OpenAI-compatible endpoint also timed out (60 s) on the first
+    test.
+  - Callers see one call, `LLM(providers=...).complete(messages, json_mode=...)`, which
+    returns text, provider, model, usage, whether it was cached, and seconds taken.
+- **Errors are handled by type:**
+  - A 429 with a short wait (≤ 30 s, e.g. Groq's 8k tokens per minute) sleeps for
+    `retry-after` and retries the same provider.
+  - A 429 with a daily quota, or a long wait, goes to the next provider. The quota is
+    detected from "per day" in the body or a wait over 30 s.
+  - 5xx errors and timeouts back off 5 s, then 10 s, then go to the next provider. Only 2
+    retries, because Gemini counts failed requests against its 20 a day.
+  - Any other 4xx raises at once: retrying a bad request only spends quota.
+- **Single provider for reported evals:** `LLM(providers=("groq",))` never falls back.
+  When the quota is spent it raises `RateLimitExhausted`; the eval stops, and the next
+  day's run picks up from the cache. Every reported number then comes from one model. A
+  mid-run switch to Gemini would make the results a mix of two models that can't be told
+  apart in the table.
+- **Disk cache:** one JSON file per request in `data/cache/llm/`, written to `.tmp` and
+  then renamed.
+  - The key is a hash of the messages, temperature, max_tokens, JSON mode and the provider
+    chain, not the provider that answered. Keyed on the answering provider, a fallback
+    answer would be stored under Gemini, every re-run would try Groq first, miss, and
+    spend a request.
+  - Each entry records the provider and model that actually answered.
+  - `CACHE_VERSION` is bumped if the request format changes.
+- **Keys** go only in headers (Gemini's `x-goog-api-key`, not its `?key=` URL form), so
+  they can't leak through an exception that prints the URL. Error bodies are redacted
+  before they are raised. A test checks both.
+- **Temperature 0** everywhere, so a cached run and a fresh run are comparable.
+- **Alternatives:** the `groq` and `google-genai` SDKs (two dependencies, each with its own
+  retry behaviour to work around); LiteLLM (a large dependency for two providers);
+  `tenacity` for retries (installed, but the policy differs by error type, so it would save
+  little).
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
