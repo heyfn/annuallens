@@ -74,6 +74,15 @@ def test_markers_become_citations_and_unknown_ones_are_dropped():
     assert adjacent == "Revenue [TCS FY25, p. 179; Wipro FY25, PDF p. 272]."
 
 
+def test_marker_forms_seen_in_real_replies():
+    sources = [hit("a"), hit("b", pdf_page=96, printed_page="93")]
+    spaced, cites, _ = resolve("An AI-first approach\u202f[ S1 ]", sources)
+    assert spaced == "An AI-first approach\u202f[TCS FY25, p. 179]" and len(cites) == 1
+    formula, cites, _ = resolve("a decline of 39.9% [(12.56-20.89)/20.89 × 100, S2, S1].", sources)
+    assert formula == "a decline of 39.9% ((12.56-20.89)/20.89 × 100) [TCS FY25, p. 93; TCS FY25, p. 179]."
+    assert len(cites) == 2
+
+
 # ---------- reply parsing ----------
 def test_parse_reply_tolerates_fences_and_string_numbers():
     parsed = parse_reply('```json\n{"answer": "x [S1]", "value": "2,55,324", "unit": "INR crore", '

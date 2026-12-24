@@ -899,6 +899,64 @@ Each entry: what was chosen, the alternatives, and why.
   the model write citations as text (unverifiable, and it can invent pages); a score floor
   (above).
 
+### 43. Answer eval: scoring, and the first results (measured)
+- **Scoring** (`eval/answer_eval.py`):
+  - **Numeric:** correct within 1%, on the `value` field. Currency scales are converted
+    (crore / lakh / million / billion); the sign counts.
+  - **Text** (14 questions): graded by Groq qwen3.8-27b with a fixed rubric. All key facts,
+    names and the order must match; extra detail is fine; a refusal is wrong.
+  - **Not-found** (4): correct only when refused.
+  - **Also reported:** false refusals, citation hit (the reference pdf_page is among the
+    cited pages), whether the reference page reached the prompt at all, and latency.
+  - **One provider per run:** no fallback, and partial runs write nothing. A spent quota
+    stops the run, and a rerun continues from the cache.
+- **Results** (`eval/answer_results.md`, Groq gpt-oss-120b, 61 questions, one question = 1.6
+  points):
+
+  | Metric | Result |
+  |---|---|
+  | Overall | 43/61 (70%) |
+  | Numeric within 1% / text / not-found | 32/43 / 7/14 / 4/4 |
+  | False refusals | 13/57 |
+  | Reference page in prompt / cited | 60% / 39% of sources |
+  | Median latency | 3.6 s (retrieval 1.2 s, LLM 0.7 s) |
+  | By type | lookup 81%, calculation 78%, cross-year 38%, cross-company 38% |
+
+- **What the 18 misses are:**
+  - **Retrieval, not generation, is the main limit.**
+    - 9 of the 13 false refusals had the reference page partly or wholly missing from the
+      prompt: q03, q10, q11, q17, q18, q24, q42 and q57 entirely, q16 and q51 in part. They
+      are mostly the known misses from 39 (TCS 10-year trend row, Infosys headcount page,
+      consolidated P&L pages in multi-report questions).
+    - The model refusing there instead of guessing is the behaviour wanted. The 4 not-found
+      questions were all refused too.
+  - **Refused with the page in the prompt:** q12 and q54 (attrition), and q58 with 2 of 3
+    pages present.
+  - **Wrong answers (5):**
+    - q27 fell into the trap the eval set notes: the FY24 lookup brought in the FY24
+      report's pre-bonus EPS (20.89), and the model used it, giving −39.9% instead of
+      +20.31%. The per-report lookup (42) made this possible.
+    - q20 and q56 took a different Wipro revenue figure (−0.78% and −2.3% vs −0.75%).
+    - q23 named the wrong company with the largest headcount.
+    - q47 gave "AI-first" instead of "ai360".
+  - **Cross-year and cross-company (38% each)** are where Phase 4's sub-queries, `get_table`
+    and the calculator should help. Calculation questions were 7/9 with the LLM doing the
+    arithmetic: the baseline the calculator has to beat.
+- **The citation-hit number understates citation quality.** Many correct answers cite a
+  different page that prints the same figure. For example, TCS revenue is cited to the
+  directors' report (p. 68), not the P&L (p. 179). The metric counts only the eval set's
+  page. A check that each cited passage actually contains the cited figure is a Phase 5
+  item.
+- **A parser bug found by the run:**
+  - The model sometimes writes `[ S1 ]` or puts a formula inside the brackets:
+    `[(12.56-20.89)/20.89 × 100, S7, S6]`. 3 answers lost their citations this way.
+  - The parser now takes every `S<n>` inside any bracket group and keeps the other text in
+    parentheses.
+  - Rescored from the cache with zero new requests: uncited answers went from 3 to 0, and
+    citation hit from 37% to 39%.
+- **Quota used:** 59 gpt-oss-120b requests (2 questions were refused before the LLM) and 14
+  qwen grader requests; prompts ~1.6k tokens. A rerun costs nothing.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

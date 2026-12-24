@@ -1,0 +1,7930 @@
+[
+ {
+  "id": "q01",
+  "type": "lookup",
+  "question": "What was TCS's consolidated revenue from operations in FY25?",
+  "expected": 255324,
+  "expected_unit": "INR crore",
+  "lookups": [
+   {
+    "query": "What was TCS's consolidated revenue from operations in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00245",
+    "score": 9.22912,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_00995",
+    "score": 7.086927,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "228",
+    "section": "19) Segment information"
+   },
+   {
+    "id": "TCS_FY25_00745_g1",
+    "score": 6.620746,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 182,
+    "printed_page": "179",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00756_g3",
+    "score": 5.655367,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 185,
+    "printed_page": "182",
+    "section": "Consolidated Statement of Cash Flows"
+   },
+   {
+    "id": "TCS_FY25_00912",
+    "score": 5.498511,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 215,
+    "printed_page": "212",
+    "section": "12) Revenue recognition"
+   },
+   {
+    "id": "TCS_FY25_00061",
+    "score": 5.157653,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "TCS Value Creation and Distribution (FY 2021 - 25) 1"
+   },
+   {
+    "id": "TCS_FY25_00338",
+    "score": 5.120142,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Financial Performance Overview"
+   },
+   {
+    "id": "TCS_FY25_01224",
+    "score": 4.903813,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "283",
+    "section": "10) Revenue recognition"
+   }
+  ],
+  "retrieval_s": 1.06,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.62,
+  "usage": {
+   "prompt_tokens": 2211,
+   "completion_tokens": 76
+  },
+  "answer": "TCS's consolidated revenue from operations in FY 25 was `2,55,324 crore [TCS FY25, p. 179].",
+  "value": 255324,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "179",
+    "pdf_page": 182,
+    "label": "TCS FY25, p. 179"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 255324 vs 255324",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.06
+ },
+ {
+  "id": "q02",
+  "type": "lookup",
+  "question": "What was TCS's consolidated basic earnings per share for FY25?",
+  "expected": 134.19,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What was TCS's consolidated basic earnings per share for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00986",
+    "score": 8.62113,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "227",
+    "section": "18) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_01299",
+    "score": 7.351833,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 301,
+    "printed_page": "298",
+    "section": "16) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_00987",
+    "score": 7.013953,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "227",
+    "section": "18) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 6.065869,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00745_g4",
+    "score": 6.023026,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 182,
+    "printed_page": "179",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00747",
+    "score": 5.918146,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 183,
+    "printed_page": "180",
+    "section": "A. EQUITY SHARE CAPITAL"
+   },
+   {
+    "id": "TCS_FY25_01300",
+    "score": 5.778133,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 301,
+    "printed_page": "298",
+    "section": "16) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_00033",
+    "score": 5.716343,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "12",
+    "section": "The Year Gone By Q4"
+   }
+  ],
+  "retrieval_s": 1.04,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.4,
+  "usage": {
+   "prompt_tokens": 1622,
+   "completion_tokens": 99
+  },
+  "answer": "TCS's consolidated basic earnings per share for FY25 was ₹134.19 [TCS FY25, p. 227].",
+  "value": 134.19,
+  "unit": "INR",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "227",
+    "pdf_page": 230,
+    "label": "TCS FY25, p. 227"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 134.19 vs 134.19",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.08
+ },
+ {
+  "id": "q03",
+  "type": "lookup",
+  "question": "What was TCS's headcount (including subsidiaries) as on March 31, 2025?",
+  "expected": 607979,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "What was TCS's headcount (including subsidiaries) as on March 31, 2025?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00246",
+    "score": 6.603425,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "5. Subsidiary companies"
+   },
+   {
+    "id": "TCS_FY25_00714",
+    "score": 5.344765,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 172,
+    "printed_page": "169",
+    "section": "Opinion"
+   },
+   {
+    "id": "TCS_FY25_01315",
+    "score": 5.253701,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 305,
+    "printed_page": "302",
+    "section": "Foreign"
+   },
+   {
+    "id": "TCS_FY25_01317",
+    "score": 5.245488,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 306,
+    "printed_page": "303",
+    "section": "Foreign"
+   },
+   {
+    "id": "TCS_FY25_00240",
+    "score": 5.067385,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 70,
+    "printed_page": "67",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY25_00983",
+    "score": 4.977607,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 229,
+    "printed_page": "226",
+    "section": "Deferred income taxes"
+   },
+   {
+    "id": "TCS_FY25_00998",
+    "score": 4.668911,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 232,
+    "printed_page": "229",
+    "section": "· Indirect tax matters"
+   },
+   {
+    "id": "TCS_FY25_00760",
+    "score": 4.446917,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 187,
+    "printed_page": "184",
+    "section": "1) Corporate information"
+   }
+  ],
+  "retrieval_s": 1.17,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.32,
+  "usage": {
+   "prompt_tokens": 2084,
+   "completion_tokens": 43
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.19
+ },
+ {
+  "id": "q04",
+  "type": "lookup",
+  "question": "What was TCS's IT services attrition rate for FY25?",
+  "expected": 13.3,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was TCS's IT services attrition rate for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00030",
+    "score": 6.406486,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00324",
+    "score": 5.839056,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 86,
+    "printed_page": "83",
+    "section": "Employee Retention"
+   },
+   {
+    "id": "TCS_FY25_00066",
+    "score": 4.865776,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 25,
+    "printed_page": "22",
+    "section": "Fresher Hiring"
+   },
+   {
+    "id": "TCS_FY25_00036",
+    "score": 3.362064,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "12",
+    "section": "TCS has become the second global IT services brand to surpass US$20 billion"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 3.32105,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_01082",
+    "score": 2.780628,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 259,
+    "printed_page": "256",
+    "section": "1) Corporate information"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 2.7514,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY25_00513",
+    "score": 2.525262,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 131,
+    "printed_page": "128",
+    "section": "II. Products/services 5"
+   }
+  ],
+  "retrieval_s": 1.12,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.47,
+  "usage": {
+   "prompt_tokens": 1887,
+   "completion_tokens": 77
+  },
+  "answer": "TCS's IT services attrition rate for FY 2025 was 13.3% [TCS FY25, p. 11].",
+  "value": 13.3,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "11",
+    "pdf_page": 14,
+    "label": "TCS FY25, p. 11"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 13.3 vs 13.3",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.13
+ },
+ {
+  "id": "q05",
+  "type": "lookup",
+  "question": "What total contract value (TCV) did TCS report for FY25?",
+  "expected": 39.4,
+  "expected_unit": "USD billion",
+  "lookups": [
+   {
+    "query": "What total contract value (TCV) did TCS report for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00030",
+    "score": 7.298117,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_01336_g1",
+    "score": 5.396169,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 313,
+    "printed_page": "310",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY25_01239",
+    "score": 4.909006,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 289,
+    "printed_page": "286",
+    "section": "Information about major customers"
+   },
+   {
+    "id": "TCS_FY25_01152",
+    "score": 4.904856,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 271,
+    "printed_page": "268",
+    "section": "(k) Fair value hierarchy"
+   },
+   {
+    "id": "TCS_FY25_01216_g1",
+    "score": 4.803821,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 284,
+    "printed_page": "281",
+    "section": "Other assets - Current"
+   },
+   {
+    "id": "TCS_FY25_00833",
+    "score": 4.738166,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 199,
+    "printed_page": "196",
+    "section": "(k) Derivative financial instruments and hedging activity"
+   },
+   {
+    "id": "TCS_FY25_00829",
+    "score": 4.514963,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 199,
+    "printed_page": "196",
+    "section": "(j) Fair value hierarchy"
+   },
+   {
+    "id": "TCS_FY25_00904_g1",
+    "score": 4.439841,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 213,
+    "printed_page": "210",
+    "section": "Other assets - Current"
+   }
+  ],
+  "retrieval_s": 1.05,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 38.06,
+  "usage": {
+   "prompt_tokens": 2128,
+   "completion_tokens": 132
+  },
+  "answer": "TCS reported a Total Contract Value (TCV) of US$ 39.4 billion for FY25 [TCS FY25, p. 11].",
+  "value": 39.4,
+  "unit": "USD billion",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "11",
+    "pdf_page": 14,
+    "label": "TCS FY25, p. 11"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 39.4 vs 39.4",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.07
+ },
+ {
+  "id": "q06",
+  "type": "lookup",
+  "question": "What was TCS's standalone return on equity ratio for FY25?",
+  "expected": 65.1,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was TCS's standalone return on equity ratio for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_01324",
+    "score": 5.934875,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 308,
+    "printed_page": "305",
+    "section": "· Ratios"
+   },
+   {
+    "id": "TCS_FY25_01187",
+    "score": 5.853384,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 277,
+    "printed_page": "274",
+    "section": "Equity shares extinguished on buy-back"
+   },
+   {
+    "id": "TCS_FY25_00065",
+    "score": 5.439806,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Shareholder Payouts"
+   },
+   {
+    "id": "TCS_FY25_01223_g2",
+    "score": 4.53625,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "283",
+    "section": "9) Other equity"
+   },
+   {
+    "id": "TCS_FY25_01080_g2",
+    "score": 4.515066,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 258,
+    "printed_page": "255",
+    "section": "Standalone Statement of Cash Flows"
+   },
+   {
+    "id": "TCS_FY25_01070",
+    "score": 4.462216,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 255,
+    "printed_page": "252",
+    "section": "Standalone Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_01073",
+    "score": 4.343535,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 256,
+    "printed_page": "253",
+    "section": "(a) Capital reserve"
+   },
+   {
+    "id": "TCS_FY25_01300",
+    "score": 4.223432,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 301,
+    "printed_page": "298",
+    "section": "16) Earnings per share"
+   }
+  ],
+  "retrieval_s": 1.08,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.4,
+  "usage": {
+   "prompt_tokens": 2300,
+   "completion_tokens": 96
+  },
+  "answer": "TCS's standalone return on equity ratio for FY25 was 65.1% [TCS FY25, p. 305].",
+  "value": 65.1,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "305",
+    "pdf_page": 308,
+    "label": "TCS FY25, p. 305"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 65.1 vs 65.1",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.1
+ },
+ {
+  "id": "q07",
+  "type": "lookup",
+  "question": "Who signed the FY25 letter to shareholders as Chief Executive Officer of TCS?",
+  "expected": "K Krithivasan",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Who signed the FY25 letter to shareholders as Chief Executive Officer of TCS?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00032",
+    "score": 5.845644,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00030",
+    "score": 3.434419,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00251",
+    "score": 3.238518,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 72,
+    "printed_page": "69",
+    "section": "7. Directors and Key Managerial Personnel (\"KMP\")"
+   },
+   {
+    "id": "TCS_FY25_00252",
+    "score": 3.218857,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 72,
+    "printed_page": "69",
+    "section": "7. Directors and Key Managerial Personnel (\"KMP\")"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 2.745184,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00194",
+    "score": 2.637277,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 56,
+    "printed_page": "53",
+    "section": "Item No. 4:"
+   },
+   {
+    "id": "TCS_FY25_00130",
+    "score": 2.433856,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 44,
+    "printed_page": "41",
+    "section": "Special Business"
+   },
+   {
+    "id": "TCS_FY25_00016",
+    "score": 2.067723,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 10,
+    "printed_page": "7",
+    "section": "Corporate"
+   }
+  ],
+  "retrieval_s": 1.13,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.45,
+  "usage": {
+   "prompt_tokens": 2515,
+   "completion_tokens": 132
+  },
+  "answer": "The FY25 letter to shareholders was signed by K Krithivasan, the Chief Executive Officer and Managing Director of TCS [TCS FY25, p. 69].",
+  "value": null,
+  "unit": null,
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "69",
+    "pdf_page": 72,
+    "label": "TCS FY25, p. 69"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies K Krithivasan as the signatory, matching the reference answer.",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.13
+ },
+ {
+  "id": "q08",
+  "type": "lookup",
+  "question": "What was Infosys's consolidated profit attributable to owners of the company in FY24?",
+  "expected": 26233,
+  "expected_unit": "INR crore",
+  "lookups": [
+   {
+    "query": "What was Infosys's consolidated profit attributable to owners of the company in FY24?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_01227",
+    "score": 6.864096,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 273,
+    "printed_page": "300",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY24_00079",
+    "score": 6.33904,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY24_01569_g3",
+    "score": 5.814995,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 338,
+    "printed_page": "365",
+    "section": "2.27 Function-wise classification of Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY24_01194",
+    "score": 3.939668,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 261,
+    "printed_page": "288",
+    "section": "Opinion"
+   },
+   {
+    "id": "Infosys_FY24_01529",
+    "score": 3.553532,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 326,
+    "printed_page": "353",
+    "section": "2.22.3 Superannuation"
+   },
+   {
+    "id": "Infosys_FY24_01267",
+    "score": 3.201836,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 286,
+    "printed_page": "313",
+    "section": "Impairment"
+   },
+   {
+    "id": "Infosys_FY24_01239",
+    "score": 2.845557,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 281,
+    "printed_page": "308",
+    "section": "1.1 Company overview"
+   },
+   {
+    "id": "Infosys_FY24_01393",
+    "score": 2.767714,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 306,
+    "printed_page": "333",
+    "section": "Accounting policy"
+   }
+  ],
+  "retrieval_s": 1.31,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 31.52,
+  "usage": {
+   "prompt_tokens": 2162,
+   "completion_tokens": 83
+  },
+  "answer": "Infosys's consolidated profit attributable to owners of the company in FY24 was INR 26,233 crore [Infosys FY24, p. 300].",
+  "value": 26233,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "printed_page": "300",
+    "pdf_page": 273,
+    "label": "Infosys FY24, p. 300"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 26233 vs 26233",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.34
+ },
+ {
+  "id": "q09",
+  "type": "lookup",
+  "question": "What was Infosys's consolidated revenue from operations in FY25?",
+  "expected": 162990,
+  "expected_unit": "INR crore",
+  "lookups": [
+   {
+    "query": "What was Infosys's consolidated revenue from operations in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_01460",
+    "score": 7.219836,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 321,
+    "printed_page": "349",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY25_01570",
+    "score": 6.962276,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 344,
+    "printed_page": "372",
+    "section": "2.26 Segment reporting"
+   },
+   {
+    "id": "Infosys_FY25_01089",
+    "score": 5.848499,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY25_00366",
+    "score": 5.477448,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "Infosys_FY25_00368",
+    "score": 5.130898,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "Cost of sales"
+   },
+   {
+    "id": "Infosys_FY25_01192",
+    "score": 4.667713,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 265,
+    "printed_page": "293",
+    "section": "Opinion"
+   },
+   {
+    "id": "Infosys_FY25_01235",
+    "score": 4.263966,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 285,
+    "printed_page": "313",
+    "section": "1.1 Company overview"
+   },
+   {
+    "id": "Infosys_FY25_00367",
+    "score": 4.244819,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   }
+  ],
+  "retrieval_s": 1.22,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.36,
+  "usage": {
+   "prompt_tokens": 2040,
+   "completion_tokens": 83
+  },
+  "answer": "Infosys's consolidated revenue from operations in FY25 was INR 1,62,990 crore [Infosys FY25, p. 349].",
+  "value": 162990,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "349",
+    "pdf_page": 321,
+    "label": "Infosys FY25, p. 349"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 162990 vs 162990",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.25
+ },
+ {
+  "id": "q10",
+  "type": "lookup",
+  "question": "What was Wipro's consolidated revenue from operations under Ind AS in FY25?",
+  "expected": 890884,
+  "expected_unit": "INR million",
+  "lookups": [
+   {
+    "query": "What was Wipro's consolidated revenue from operations under Ind AS in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_01488",
+    "score": 7.009879,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 347,
+    "printed_page": "361",
+    "section": "35. SEGMENT INFORMATION"
+   },
+   {
+    "id": "Wipro_FY25_01406",
+    "score": 6.32103,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 331,
+    "printed_page": "345",
+    "section": "D. Disaggregation of revenue"
+   },
+   {
+    "id": "Wipro_FY25_01086",
+    "score": 6.227813,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 262,
+    "printed_page": "276",
+    "section": "OPINION"
+   },
+   {
+    "id": "Wipro_FY25_01402",
+    "score": 6.021545,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 330,
+    "printed_page": "344",
+    "section": "B. Reconciliation of revenue"
+   },
+   {
+    "id": "Wipro_FY25_01109",
+    "score": 5.511208,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 268,
+    "printed_page": "282",
+    "section": "ANNEXURE \"A\" TO THE INDEPENDENT AUDITOR'S REPORT"
+   },
+   {
+    "id": "Wipro_FY25_01147",
+    "score": 5.039227,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 278,
+    "printed_page": "292",
+    "section": "(i) \u0007Statement of compliance and basis of preparation"
+   },
+   {
+    "id": "Wipro_FY25_01133_g1",
+    "score": 4.876729,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 275,
+    "printed_page": "289",
+    "section": "Consolidated Statements of Changes in Equity"
+   },
+   {
+    "id": "Wipro_FY25_01427",
+    "score": 4.830754,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 335,
+    "printed_page": "349",
+    "section": "Expected future contribution and estimated future benefit payments from the fund are as follows:"
+   }
+  ],
+  "retrieval_s": 1.13,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.53,
+  "usage": {
+   "prompt_tokens": 2155,
+   "completion_tokens": 93
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.15
+ },
+ {
+  "id": "q11",
+  "type": "lookup",
+  "question": "What was Infosys's total employee headcount (consolidated) as of March 31, 2025?",
+  "expected": 323578,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "What was Infosys's total employee headcount (consolidated) as of March 31, 2025?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_01560",
+    "score": 6.195231,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 338,
+    "printed_page": "366",
+    "section": "Transaction with key management personnel:"
+   },
+   {
+    "id": "Infosys_FY25_01528",
+    "score": 5.689196,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 331,
+    "printed_page": "359",
+    "section": "2.22.3 Superannuation"
+   },
+   {
+    "id": "Infosys_FY25_01530",
+    "score": 4.420652,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 331,
+    "printed_page": "359",
+    "section": "2.22.4 Employee benefit costs include"
+   },
+   {
+    "id": "Infosys_FY25_01391",
+    "score": 4.415693,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 311,
+    "printed_page": "339",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_00354",
+    "score": 4.167663,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 72,
+    "printed_page": "100",
+    "section": "4. Goodwill and other intangible assets"
+   },
+   {
+    "id": "Infosys_FY25_01500",
+    "score": 3.877651,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 328,
+    "printed_page": "356",
+    "section": "2.22.1 Gratuity and pension"
+   },
+   {
+    "id": "Infosys_FY25_01555",
+    "score": 3.804095,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 337,
+    "printed_page": "365",
+    "section": "List of other related party"
+   },
+   {
+    "id": "Infosys_FY25_00928",
+    "score": 3.717884,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 216,
+    "printed_page": "244",
+    "section": "2.5 Investments"
+   }
+  ],
+  "retrieval_s": 1.23,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 46.67,
+  "usage": {
+   "prompt_tokens": 1648,
+   "completion_tokens": 43
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.24
+ },
+ {
+  "id": "q12",
+  "type": "lookup",
+  "question": "What attrition rate did Wipro report for FY25?",
+  "expected": 14.81,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What attrition rate did Wipro report for FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00119",
+    "score": 7.320983,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY25_00981",
+    "score": 6.31812,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "245",
+    "section": "b) Gratuity and foreign pension:"
+   },
+   {
+    "id": "Wipro_FY25_01425",
+    "score": 6.314936,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 334,
+    "printed_page": "348",
+    "section": "b) Gratuity and foreign pension:"
+   },
+   {
+    "id": "Wipro_FY25_01915",
+    "score": 6.049433,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 449,
+    "printed_page": "463",
+    "section": "b) Gratuity and foreign pension"
+   },
+   {
+    "id": "Wipro_FY25_01990",
+    "score": 5.882193,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 468,
+    "printed_page": "482",
+    "section": "23. Turnover rate for permanent employees and workers"
+   },
+   {
+    "id": "Wipro_FY25_00989",
+    "score": 5.492806,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 233,
+    "printed_page": "247",
+    "section": "The details of fund and plan assets are given below:"
+   },
+   {
+    "id": "Wipro_FY25_01921",
+    "score": 5.358665,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 450,
+    "printed_page": "464",
+    "section": "c) Provident fund:"
+   },
+   {
+    "id": "Wipro_FY25_01433",
+    "score": 5.347536,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 336,
+    "printed_page": "350",
+    "section": "c) Provident fund:"
+   }
+  ],
+  "retrieval_s": 1.08,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.52,
+  "usage": {
+   "prompt_tokens": 1606,
+   "completion_tokens": 64
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.1
+ },
+ {
+  "id": "q13",
+  "type": "calculation",
+  "question": "By what percentage did TCS's consolidated revenue from operations grow from FY24 to FY25?",
+  "expected": 5.99,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did TCS's consolidated revenue from operations grow from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did TCS's consolidated revenue from operations grow from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00287",
+    "score": 6.756821,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 8.472495,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY24_00181",
+    "score": 6.199193,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 7.429367,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY24_00231",
+    "score": 5.083041,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "section": "Foreign exchange earnings and outgo:"
+   },
+   {
+    "id": "TCS_FY25_00061",
+    "score": 7.259711,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "TCS Value Creation and Distribution (FY 2021 - 25) 1"
+   },
+   {
+    "id": "TCS_FY24_00948",
+    "score": 4.66504,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 230,
+    "printed_page": "230",
+    "section": "Information about major customers"
+   },
+   {
+    "id": "TCS_FY25_00338",
+    "score": 5.94001,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Financial Performance Overview"
+   },
+   {
+    "id": "TCS_FY24_00049",
+    "score": 4.606214,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 16,
+    "printed_page": "16",
+    "section": "Outcomes"
+   },
+   {
+    "id": "TCS_FY25_00342",
+    "score": 4.769274,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY24_00021",
+    "score": 4.556918,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "section": "Dear Stakeholder,"
+   },
+   {
+    "id": "TCS_FY25_00745_g1",
+    "score": 4.288959,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 182,
+    "printed_page": "179",
+    "section": "Consolidated Statement of Profit and Loss"
+   }
+  ],
+  "retrieval_s": 2.36,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.67,
+  "usage": {
+   "prompt_tokens": 2974,
+   "completion_tokens": 146
+  },
+  "answer": "TCS's consolidated revenue from operations grew by about 6.0% from FY 2024 to FY 2025 [TCS FY25, p. 68; TCS FY25, p. 86].",
+  "value": 6,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "68",
+    "pdf_page": 71,
+    "label": "TCS FY25, p. 68"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "86",
+    "pdf_page": 89,
+    "label": "TCS FY25, p. 86"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 6 vs 5.99",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.37
+ },
+ {
+  "id": "q14",
+  "type": "calculation",
+  "question": "What was TCS's FY25 net profit margin, using profit attributable to shareholders over revenue from operations?",
+  "expected": 19.02,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was TCS's FY25 net profit margin, using profit attributable to shareholders over revenue from operations?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00245",
+    "score": 7.014094,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 5.504598,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 5.044655,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY25_00063",
+    "score": 4.783547,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY25_00986",
+    "score": 4.536637,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "227",
+    "section": "18) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_01299",
+    "score": 4.470583,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 301,
+    "printed_page": "298",
+    "section": "16) Earnings per share"
+   },
+   {
+    "id": "TCS_FY25_00338",
+    "score": 3.651064,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Financial Performance Overview"
+   },
+   {
+    "id": "TCS_FY25_00987",
+    "score": 3.439521,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "227",
+    "section": "18) Earnings per share"
+   }
+  ],
+  "retrieval_s": 1.1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 43.74,
+  "usage": {
+   "prompt_tokens": 1678,
+   "completion_tokens": 169
+  },
+  "answer": "TCS's FY25 net profit margin was 19.0% (48,553 crore profit ÷ 255,324 crore revenue) [TCS FY25, p. 68; TCS FY25, p. 86]",
+  "value": 19.0,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "68",
+    "pdf_page": 71,
+    "label": "TCS FY25, p. 68"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "86",
+    "pdf_page": 89,
+    "label": "TCS FY25, p. 86"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 19 vs 19.02",
+  "cited": 0.0,
+  "in_prompt": 0.5,
+  "wall_s": 1.11
+ },
+ {
+  "id": "q15",
+  "type": "calculation",
+  "question": "What was Infosys's FY25 net profit margin, using profit attributable to owners over revenue from operations?",
+  "expected": 16.39,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was Infosys's FY25 net profit margin, using profit attributable to owners over revenue from operations?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 4.570609,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY25_01224",
+    "score": 3.523768,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 277,
+    "printed_page": "305",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01574_g3",
+    "score": 3.343122,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 346,
+    "printed_page": "374",
+    "section": "2.27 Function-wise classification of Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01066",
+    "score": 3.222896,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 238,
+    "printed_page": "266",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY25_00858_g1",
+    "score": 2.324508,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 196,
+    "printed_page": "224",
+    "section": "Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01223_g1",
+    "score": 2.307558,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 276,
+    "printed_page": "304",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_00116",
+    "score": 2.171892,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Revenue growth"
+   },
+   {
+    "id": "Infosys_FY25_00180_g2",
+    "score": 1.886988,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 30,
+    "printed_page": "58",
+    "section": "1. Results of our operations and state of affairs"
+   }
+  ],
+  "retrieval_s": 1.1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.69,
+  "usage": {
+   "prompt_tokens": 2952,
+   "completion_tokens": 213
+  },
+  "answer": "Infosys's FY25 net profit margin was 16.39% (profit attributable to owners of INR 26,713 crore divided by revenue from operations of INR 162,990 crore) [Infosys FY25, p. 305; Infosys FY25, p. 304].",
+  "value": 16.39,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "305",
+    "pdf_page": 277,
+    "label": "Infosys FY25, p. 305"
+   },
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "304",
+    "pdf_page": 276,
+    "label": "Infosys FY25, p. 304"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 16.39 vs 16.39",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.12
+ },
+ {
+  "id": "q16",
+  "type": "calculation",
+  "question": "What was Wipro's FY25 net profit margin under Ind AS, using profit attributable to equity holders over revenue from operations?",
+  "expected": 14.74,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was Wipro's FY25 net profit margin under Ind AS, using profit attributable to equity holders over revenue from operations?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00119",
+    "score": 4.85561,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY25_01455",
+    "score": 3.367723,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 340,
+    "printed_page": "354",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_01883",
+    "score": 3.353753,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 443,
+    "printed_page": "457",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_01126_g2",
+    "score": 3.335471,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 273,
+    "printed_page": "287",
+    "section": "Consolidated Statements of Profit and Loss"
+   },
+   {
+    "id": "Wipro_FY25_01460",
+    "score": 3.241351,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 341,
+    "printed_page": "355",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00998",
+    "score": 2.994485,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 234,
+    "printed_page": "248",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_01458",
+    "score": 2.978164,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 340,
+    "printed_page": "354",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00996",
+    "score": 2.973943,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 234,
+    "printed_page": "248",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   }
+  ],
+  "retrieval_s": 1.11,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.33,
+  "usage": {
+   "prompt_tokens": 1856,
+   "completion_tokens": 59
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.5,
+  "wall_s": 1.13
+ },
+ {
+  "id": "q17",
+  "type": "cross_year",
+  "question": "By how many employees did TCS's headcount change between March 31, 2024 and March 31, 2025?",
+  "expected": 6433,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "By how many employees did TCS's headcount change between March 31, 2024 and March 31, 2025?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By how many employees did TCS's headcount change between March 31, 2024 and March 31, 2025?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00948",
+    "score": 2.103689,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 230,
+    "printed_page": "230",
+    "section": "Information about major customers"
+   },
+   {
+    "id": "TCS_FY25_00895",
+    "score": 2.525837,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 211,
+    "printed_page": "208",
+    "section": "(b) Goodwill"
+   },
+   {
+    "id": "TCS_FY24_00847",
+    "score": 1.397898,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 209,
+    "printed_page": "209",
+    "section": "Balance at the end of the period"
+   },
+   {
+    "id": "TCS_FY25_00996",
+    "score": 2.455527,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "228",
+    "section": "Information about major customers"
+   },
+   {
+    "id": "TCS_FY24_00020",
+    "score": 1.036386,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 7,
+    "printed_page": "7",
+    "section": "Dear Shareholder,"
+   },
+   {
+    "id": "TCS_FY25_00997",
+    "score": 2.267747,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 232,
+    "printed_page": "229",
+    "section": "Capital commitments"
+   },
+   {
+    "id": "TCS_FY24_00710",
+    "score": 0.799349,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 185,
+    "printed_page": "185",
+    "section": "Consolidated Statement of Cash Flows"
+   },
+   {
+    "id": "TCS_FY25_00759",
+    "score": 1.439006,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 186,
+    "printed_page": "183",
+    "section": "Consolidated Statement of Cash Flows"
+   },
+   {
+    "id": "TCS_FY24_00154",
+    "score": 0.541009,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 45,
+    "printed_page": "45",
+    "section": "Year ended March 31, 2022"
+   },
+   {
+    "id": "TCS_FY25_00817",
+    "score": 1.28543,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 196,
+    "printed_page": "193",
+    "section": "Other financial assets - Current"
+   },
+   {
+    "id": "TCS_FY24_00175",
+    "score": -0.125276,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 55,
+    "printed_page": "55",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY25_00794",
+    "score": 1.20805,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 191,
+    "printed_page": "188",
+    "section": "Investments - Current"
+   }
+  ],
+  "retrieval_s": 2.12,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 46.35,
+  "usage": {
+   "prompt_tokens": 2139,
+   "completion_tokens": 72
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 2.14
+ },
+ {
+  "id": "q18",
+  "type": "cross_year",
+  "question": "By what percentage did TCS's consolidated EPS change from FY24 to FY25?",
+  "expected": 6.6,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did TCS's consolidated EPS change from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did TCS's consolidated EPS change from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00287",
+    "score": 3.791508,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 5.706852,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY24_01351",
+    "score": 2.266792,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 322,
+    "printed_page": "322",
+    "section": "Substantive financial or strategic impact of Risk Assessment:"
+   },
+   {
+    "id": "TCS_FY25_00063",
+    "score": 5.215657,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY24_00015",
+    "score": 2.121275,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 6,
+    "printed_page": "6",
+    "section": "Dear Shareholder,"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 4.845448,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY24_00695_g3",
+    "score": 1.236162,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 181,
+    "printed_page": "181",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00061",
+    "score": 4.323849,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "TCS Value Creation and Distribution (FY 2021 - 25) 1"
+   },
+   {
+    "id": "TCS_FY24_00021",
+    "score": 1.09209,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "section": "Dear Stakeholder,"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 4.190718,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY24_00710",
+    "score": 0.05289,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 185,
+    "printed_page": "185",
+    "section": "Consolidated Statement of Cash Flows"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 3.879639,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   }
+  ],
+  "retrieval_s": 2.37,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.65,
+  "usage": {
+   "prompt_tokens": 3037,
+   "completion_tokens": 70
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 2.39
+ },
+ {
+  "id": "q19",
+  "type": "cross_year",
+  "question": "Did Infosys's headcount rise or fall from FY24 to FY25, and by how many employees?",
+  "expected": 6338,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "Did Infosys's headcount rise or fall from FY24 to FY25, and by how many employees?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "Did Infosys's headcount rise or fall from FY24 to FY25, and by how many employees?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_00211",
+    "score": 2.958866,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 36,
+    "printed_page": "63",
+    "section": "Particulars of employees"
+   },
+   {
+    "id": "Infosys_FY25_00207",
+    "score": 3.763847,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 37,
+    "printed_page": "65",
+    "section": "Particulars of employees"
+   },
+   {
+    "id": "Infosys_FY24_00405",
+    "score": 1.339393,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 75,
+    "printed_page": "102",
+    "section": "Recruitment"
+   },
+   {
+    "id": "Infosys_FY25_00403",
+    "score": 2.818783,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 78,
+    "printed_page": "106",
+    "section": "Recruitment"
+   },
+   {
+    "id": "Infosys_FY24_00542",
+    "score": 0.590628,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 107,
+    "printed_page": "134",
+    "section": "Note:"
+   },
+   {
+    "id": "Infosys_FY25_00033",
+    "score": 2.411732,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 10,
+    "printed_page": "18-19",
+    "section": "About Infosys Corporate overview"
+   },
+   {
+    "id": "Infosys_FY24_00088",
+    "score": -0.470744,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "Infosys_FY25_00087",
+    "score": 2.332062,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "Infosys_FY24_00396",
+    "score": -0.848418,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 74,
+    "printed_page": "101",
+    "section": "Human resources management"
+   },
+   {
+    "id": "Infosys_FY25_00124",
+    "score": 1.896854,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "46-47",
+    "section": "Performance highlights"
+   },
+   {
+    "id": "Infosys_FY24_00333",
+    "score": -1.198993,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 65,
+    "printed_page": "92",
+    "section": "Technology absorption"
+   },
+   {
+    "id": "Infosys_FY25_00536",
+    "score": 1.525724,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 110,
+    "printed_page": "138",
+    "section": "Note:"
+   }
+  ],
+  "retrieval_s": 2.47,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 35.81,
+  "usage": {
+   "prompt_tokens": 3462,
+   "completion_tokens": 142
+  },
+  "answer": "Infosys's consolidated headcount rose from FY24 to FY25 by 6,338 employees (3,17,240 in FY24 to 3,23,578 in FY25) [Infosys FY24, p. 63; Infosys FY25, p. 65].",
+  "value": 6338,
+  "unit": "employees",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "printed_page": "63",
+    "pdf_page": 36,
+    "label": "Infosys FY24, p. 63"
+   },
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "65",
+    "pdf_page": 37,
+    "label": "Infosys FY25, p. 65"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 6338 vs 6338",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.5
+ },
+ {
+  "id": "q20",
+  "type": "cross_year",
+  "question": "By what percentage did Wipro's consolidated revenue from operations (Ind AS) change from FY24 to FY25?",
+  "expected": -0.75,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did Wipro's consolidated revenue from operations (Ind AS) change from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did Wipro's consolidated revenue from operations (Ind AS) change from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY24_00153",
+    "score": 4.818023,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 43,
+    "printed_page": "53",
+    "section": "\u0007IT Products Results of Operations for the Years Ended March 31, 2024 and 2023"
+   },
+   {
+    "id": "Wipro_FY25_00136",
+    "score": 5.726306,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 31,
+    "printed_page": "43",
+    "section": "IT Products Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY24_00135",
+    "score": 4.781801,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 39,
+    "printed_page": "49",
+    "section": "Wipro Limited and Subsidiaries"
+   },
+   {
+    "id": "Wipro_FY25_00124",
+    "score": 5.395559,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 29,
+    "printed_page": "41",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY24_00140",
+    "score": 4.609529,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 40,
+    "printed_page": "50",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2024 and 2023"
+   },
+   {
+    "id": "Wipro_FY25_00112",
+    "score": 5.285725,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 26,
+    "printed_page": "38",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY24_01440",
+    "score": 4.575819,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 318,
+    "printed_page": "328",
+    "section": "35. SEGMENT INFORMATION"
+   },
+   {
+    "id": "Wipro_FY25_01488",
+    "score": 5.267131,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 347,
+    "printed_page": "361",
+    "section": "35. SEGMENT INFORMATION"
+   },
+   {
+    "id": "Wipro_FY24_00137",
+    "score": 4.550898,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 39,
+    "printed_page": "49",
+    "section": "Wipro Limited and Subsidiaries"
+   },
+   {
+    "id": "Wipro_FY25_00117",
+    "score": 5.212164,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY24_00152",
+    "score": 4.521712,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 42,
+    "printed_page": "52",
+    "section": "\u0007IT Products Results of Operations for the Years Ended March 31, 2024 and 2023"
+   },
+   {
+    "id": "Wipro_FY25_00125",
+    "score": 5.174543,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 29,
+    "printed_page": "41",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   }
+  ],
+  "retrieval_s": 2.64,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 25.42,
+  "usage": {
+   "prompt_tokens": 3397,
+   "completion_tokens": 134
+  },
+  "answer": "Wipro's consolidated revenue from operations (Ind AS) fell by 0.78% from FY24 to FY25 [Wipro FY25, p. 38].",
+  "value": -0.78,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "38",
+    "pdf_page": 26,
+    "label": "Wipro FY25, p. 38"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": false,
+  "why": "got -0.78 vs -0.75",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 2.66
+ },
+ {
+  "id": "q21",
+  "type": "cross_company",
+  "question": "Which of Infosys, TCS and Wipro had the highest consolidated revenue from operations in FY25, and what was it?",
+  "expected": "TCS, INR 2,55,324 crore",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Which of Infosys had the highest consolidated revenue from operations in FY25, and what was it?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of TCS had the highest consolidated revenue from operations in FY25, and what was it?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of Wipro had the highest consolidated revenue from operations in FY25, and what was it?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 5.107735,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 6.725103,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_01969",
+    "score": 4.605885,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 463,
+    "printed_page": "477",
+    "section": "33. SEGMENT INFORMATION"
+   },
+   {
+    "id": "Infosys_FY25_01460",
+    "score": 4.778759,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 321,
+    "printed_page": "349",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00995",
+    "score": 4.160776,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "228",
+    "section": "19) Segment information"
+   },
+   {
+    "id": "Wipro_FY25_01124_g1",
+    "score": 3.410892,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 272,
+    "printed_page": "286",
+    "section": "Consolidated Statements of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01089",
+    "score": 3.672624,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 2.522257,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 3.293328,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Infosys_FY25_01570",
+    "score": 3.06423,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 344,
+    "printed_page": "372",
+    "section": "2.26 Segment reporting"
+   },
+   {
+    "id": "TCS_FY25_00240",
+    "score": 2.215158,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 70,
+    "printed_page": "67",
+    "section": "(no heading)"
+   },
+   {
+    "id": "Wipro_FY25_00136",
+    "score": 2.903291,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 31,
+    "printed_page": "43",
+    "section": "IT Products Results of Operations for the Years Ended March 31, 2025 and 2024"
+   }
+  ],
+  "retrieval_s": 3.81,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.7,
+  "usage": {
+   "prompt_tokens": 2434,
+   "completion_tokens": 205
+  },
+  "answer": "TCS reported the highest consolidated revenue from operations in FY 25, amounting to INR 2,55,324 crore [TCS FY25, p. 68].",
+  "value": 255324,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "68",
+    "pdf_page": 71,
+    "label": "TCS FY25, p. 68"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies TCS as the company with the highest revenue and provides the exact figure of INR 2,55,324 crore, matching the reference answer.",
+  "cited": 0.0,
+  "in_prompt": 0.3333333333333333,
+  "wall_s": 3.84
+ },
+ {
+  "id": "q22",
+  "type": "cross_company",
+  "question": "Rank Infosys, TCS and Wipro by FY25 net profit margin.",
+  "expected": "TCS (19.02%) > Infosys (16.39%) > Wipro (14.74%)",
+  "expected_unit": "ranking",
+  "lookups": [
+   {
+    "query": "Rank Infosys by FY25 net profit margin.",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Rank TCS by FY25 net profit margin.",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Rank Wipro by FY25 net profit margin.",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00389",
+    "score": 5.914658,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 76,
+    "printed_page": "104",
+    "section": "Return on net worth"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 7.153639,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00388",
+    "score": 6.11051,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 100,
+    "printed_page": "114",
+    "section": "I. FINANCIAL PERFORMANCE"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 5.197476,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 6.214173,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "Wipro_FY25_00078",
+    "score": 5.280345,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "27",
+    "section": "YEAR AT A GLANCE"
+   },
+   {
+    "id": "Infosys_FY25_00077",
+    "score": 4.811014,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Key trends"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 4.919306,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_00193",
+    "score": 5.213421,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Key Ratios"
+   },
+   {
+    "id": "Infosys_FY25_00859_g1",
+    "score": 3.912205,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 197,
+    "printed_page": "225",
+    "section": "Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 3.761027,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_00194",
+    "score": 5.077191,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Reasons for Significant Changes"
+   }
+  ],
+  "retrieval_s": 3.44,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 38.42,
+  "usage": {
+   "prompt_tokens": 3496,
+   "completion_tokens": 322
+  },
+  "answer": "TCS has the highest FY25 net profit margin at about 19.0%, followed by Infosys at roughly 16.4%, and Wipro at approximately 14.8% [Infosys FY25, pp. 28-29; TCS FY25, p. 68; Wipro FY25, p. 114].",
+  "value": null,
+  "unit": null,
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "68",
+    "pdf_page": 71,
+    "label": "TCS FY25, p. 68"
+   },
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "114",
+    "pdf_page": 100,
+    "label": "Wipro FY25, p. 114"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies the ranking order (TCS > Infosys > Wipro) and provides figures (19.0%, 16.4%, 14.8%) that are within the 1% rounding tolerance of the reference values (19.02%, 16.39%, 14.74%).",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 3.46
+ },
+ {
+  "id": "q23",
+  "type": "cross_company",
+  "question": "Which of the three companies had the largest employee headcount at the end of FY25?",
+  "expected": "TCS (607,979) > Infosys (323,578) > Wipro (233,346)",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Which of Infosys had the largest employee headcount at the end of FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of TCS had the largest employee headcount at the end of FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of Wipro had the largest employee headcount at the end of FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00087",
+    "score": 0.806549,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "TCS_FY25_00665",
+    "score": 0.501008,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 160,
+    "printed_page": "157",
+    "section": "(iii) Water withdrawal, consumption and discharge in the following format:"
+   },
+   {
+    "id": "Wipro_FY25_00131",
+    "score": 2.251367,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 30,
+    "printed_page": "42",
+    "section": "IT Services Clients"
+   },
+   {
+    "id": "Infosys_FY25_01391",
+    "score": -0.007667,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 311,
+    "printed_page": "339",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "TCS_FY25_00760",
+    "score": 0.44892,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 187,
+    "printed_page": "184",
+    "section": "1) Corporate information"
+   },
+   {
+    "id": "Wipro_FY25_00493",
+    "score": 1.15029,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 126,
+    "printed_page": "140",
+    "section": "A) Top 10 employees in terms of salary drawn during the financial year 2024-25"
+   },
+   {
+    "id": "Infosys_FY25_00403",
+    "score": -0.13327,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 78,
+    "printed_page": "106",
+    "section": "Recruitment"
+   },
+   {
+    "id": "TCS_FY25_00320",
+    "score": 0.445818,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 85,
+    "printed_page": "82",
+    "section": "Talent Acquisition"
+   },
+   {
+    "id": "Wipro_FY25_00490",
+    "score": 1.013939,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 124,
+    "printed_page": "138",
+    "section": "A) Top 10 employees in terms of salary drawn during the financial year 2024-25"
+   },
+   {
+    "id": "Infosys_FY25_01019",
+    "score": -0.335619,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "259",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "TCS_FY25_00628",
+    "score": -0.575364,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 152,
+    "printed_page": "149",
+    "section": "1. Details of total energy consumption (in Joules or multiples) and energy intensity, in the following format 73 :"
+   },
+   {
+    "id": "Wipro_FY25_01898",
+    "score": 0.675673,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 446,
+    "printed_page": "460",
+    "section": "Wipro Employee Restricted Stock Unit Option Plans"
+   }
+  ],
+  "retrieval_s": 3.99,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 23.99,
+  "usage": {
+   "prompt_tokens": 3730,
+   "completion_tokens": 177
+  },
+  "answer": "Infosys had the largest employee headcount at the end of FY25 with 3,23,578 employees [Infosys FY25, p. 106].",
+  "value": 323578,
+  "unit": "employees",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "106",
+    "pdf_page": 78,
+    "label": "Infosys FY25, p. 106"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": false,
+  "why": "grader: The candidate incorrectly identifies Infosys as having the largest headcount, whereas the reference states TCS had the largest (607,979).",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 4.02
+ },
+ {
+  "id": "q24",
+  "type": "cross_company",
+  "question": "Compare the attrition rates of Infosys, TCS and Wipro for FY25. Which was lowest?",
+  "expected": "TCS lowest at 13.3%; Infosys 14.1%; Wipro 14.81%",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Compare the attrition rates of Infosys for FY25. Which was lowest?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Compare the attrition rates of TCS for FY25. Which was lowest?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Compare the attrition rates of Wipro for FY25. Which was lowest?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_01245",
+    "score": 0.347418,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "314",
+    "section": "e. Impairment of Goodwill"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 2.254276,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "Wipro_FY25_00119",
+    "score": 2.869129,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Infosys_FY25_01276",
+    "score": -0.563442,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 291,
+    "printed_page": "319",
+    "section": "Impairment"
+   },
+   {
+    "id": "TCS_FY25_00030",
+    "score": 2.088548,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00981",
+    "score": 1.49609,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "245",
+    "section": "b) Gratuity and foreign pension:"
+   },
+   {
+    "id": "Infosys_FY25_01517",
+    "score": -1.125727,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 330,
+    "printed_page": "358",
+    "section": "2.22.2 Provident fund"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 1.254576,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_01425",
+    "score": 1.430027,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 334,
+    "printed_page": "348",
+    "section": "b) Gratuity and foreign pension:"
+   },
+   {
+    "id": "Infosys_FY25_01128",
+    "score": -1.45732,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 248,
+    "printed_page": "276",
+    "section": "c. Provident fund"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 0.879482,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_01915",
+    "score": 1.20991,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 449,
+    "printed_page": "463",
+    "section": "b) Gratuity and foreign pension"
+   }
+  ],
+  "retrieval_s": 3.47,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 26.54,
+  "usage": {
+   "prompt_tokens": 2660,
+   "completion_tokens": 133
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 3.48
+ },
+ {
+  "id": "q25",
+  "type": "not_found",
+  "question": "What was TCS's revenue for the quarter ended June 30, 2025?",
+  "expected": "Not found in the reports",
+  "expected_unit": "text",
+  "lookups": [],
+  "sources": [],
+  "retrieval_s": 0.0,
+  "provider": null,
+  "model": null,
+  "cached": null,
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "no report covers the question",
+  "correct": true,
+  "why": "refused",
+  "cited": null,
+  "in_prompt": null,
+  "wall_s": 0.0
+ },
+ {
+  "id": "q26",
+  "type": "not_found",
+  "question": "What was HCLTech's revenue in FY25?",
+  "expected": "Not found in the reports",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "What was HCLTech's revenue in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "What was HCLTech's revenue in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "What was HCLTech's revenue in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_01460",
+    "score": 0.993789,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 321,
+    "printed_page": "349",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 3.476631,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 1.169723,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Infosys_FY25_00367",
+    "score": 0.947656,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "TCS_FY25_00028",
+    "score": 2.218369,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 1.048403,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Infosys_FY25_00366",
+    "score": 0.923308,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "TCS_FY25_01224",
+    "score": 2.123507,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "283",
+    "section": "10) Revenue recognition"
+   },
+   {
+    "id": "Wipro_FY25_00078",
+    "score": 0.098512,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "27",
+    "section": "YEAR AT A GLANCE"
+   },
+   {
+    "id": "Infosys_FY25_01089",
+    "score": 0.491233,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 1.070126,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_00114",
+    "score": 0.029594,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   }
+  ],
+  "retrieval_s": 3.49,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.37,
+  "usage": {
+   "prompt_tokens": 2996,
+   "completion_tokens": 45
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": true,
+  "why": "refused",
+  "cited": null,
+  "in_prompt": null,
+  "wall_s": 3.51
+ },
+ {
+  "id": "q27",
+  "type": "cross_year",
+  "question": "By what percentage did Wipro's consolidated basic EPS change from FY24 to FY25?",
+  "expected": 20.31,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did Wipro's consolidated basic EPS change from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did Wipro's consolidated basic EPS change from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY24_00165",
+    "score": 3.124089,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 45,
+    "printed_page": "55",
+    "section": "REASONS FOR SIGNIFICANT CHANGES:"
+   },
+   {
+    "id": "Wipro_FY25_01477",
+    "score": 5.510406,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 344,
+    "printed_page": "358",
+    "section": "33. ADDITIONAL CAPITAL DISCLOSURES"
+   },
+   {
+    "id": "Wipro_FY24_01849",
+    "score": 2.979572,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 417,
+    "printed_page": "427",
+    "section": "For the year ended March 31, 2023"
+   },
+   {
+    "id": "Wipro_FY25_00194",
+    "score": 5.157135,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Reasons for Significant Changes"
+   },
+   {
+    "id": "Wipro_FY24_01819",
+    "score": 2.582545,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 412,
+    "printed_page": "422",
+    "section": "29. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00112",
+    "score": 4.728306,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 26,
+    "printed_page": "38",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY24_01412",
+    "score": 2.489095,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 312,
+    "printed_page": "322",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00388",
+    "score": 4.411694,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 100,
+    "printed_page": "114",
+    "section": "I. FINANCIAL PERFORMANCE"
+   },
+   {
+    "id": "Wipro_FY24_01513_g3",
+    "score": 2.46345,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 346,
+    "printed_page": "356",
+    "section": "Consolidated Statement of Income"
+   },
+   {
+    "id": "Wipro_FY25_00120",
+    "score": 4.244225,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Analysis of Revenue and Results by Segment"
+   },
+   {
+    "id": "Wipro_FY24_01385",
+    "score": 2.354324,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 307,
+    "printed_page": "317",
+    "section": "Expected future contribution and estimated future benefit payments from the fund are as follows:"
+   },
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 3.883017,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   }
+  ],
+  "retrieval_s": 2.48,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 38.06,
+  "usage": {
+   "prompt_tokens": 3892,
+   "completion_tokens": 186
+  },
+  "answer": "Wipro's consolidated basic earnings per share fell from INR 20.89 in FY24 to INR 12.56 in FY25, a decline of about 39.9% ((12.56‑20.89)/20.89 × 100) [Wipro FY24, p. 322; Wipro FY25, p. 38].",
+  "value": -39.9,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "printed_page": "322",
+    "pdf_page": 312,
+    "label": "Wipro FY24, p. 322"
+   },
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "38",
+    "pdf_page": 26,
+    "label": "Wipro FY25, p. 38"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": false,
+  "why": "got -39.9 vs 20.31",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 2.5
+ },
+ {
+  "id": "q28",
+  "type": "lookup",
+  "question": "What free cash flow did Infosys report for fiscal 2025?",
+  "expected": 34549,
+  "expected_unit": "INR crore",
+  "lookups": [
+   {
+    "query": "What free cash flow did Infosys report for fiscal 2025?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 8.127358,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "Infosys_FY25_01011",
+    "score": 7.778242,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "258",
+    "section": "Capital allocation policy"
+   },
+   {
+    "id": "Infosys_FY25_00185",
+    "score": 7.565338,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 33,
+    "printed_page": "61",
+    "section": "Capital Allocation Policy"
+   },
+   {
+    "id": "Infosys_FY25_00121",
+    "score": 7.199496,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Distribution of value created through Capital Allocation Policy"
+   },
+   {
+    "id": "Infosys_FY25_01380",
+    "score": 6.839906,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 309,
+    "printed_page": "337",
+    "section": "Capital allocation policy"
+   },
+   {
+    "id": "Infosys_FY25_01016",
+    "score": 6.008173,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "259",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_01388",
+    "score": 5.949991,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 310,
+    "printed_page": "338",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_00192",
+    "score": 5.719128,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 35,
+    "printed_page": "63",
+    "section": "Note:"
+   }
+  ],
+  "retrieval_s": 1.1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.4,
+  "usage": {
+   "prompt_tokens": 2176,
+   "completion_tokens": 100
+  },
+  "answer": "Infosys reported free cash flow of INR 34,549 crore for fiscal 2025 [Infosys FY25, pp. 28-29].",
+  "value": 34549,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 34549 vs 34549",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.11
+ },
+ {
+  "id": "q29",
+  "type": "lookup",
+  "question": "What was Infosys's operating margin for FY25?",
+  "expected": 21.1,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was Infosys's operating margin for FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00086",
+    "score": 7.669775,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 6.343704,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY25_00977",
+    "score": 5.41403,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 226,
+    "printed_page": "254",
+    "section": "Sensitivity analysis between Indian Rupee and US Dollar"
+   },
+   {
+    "id": "Infosys_FY25_01343",
+    "score": 5.203728,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 304,
+    "printed_page": "332",
+    "section": "Sensitivity analysis between Indian rupee and US Dollar"
+   },
+   {
+    "id": "Infosys_FY25_00386",
+    "score": 4.776617,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 76,
+    "printed_page": "104",
+    "section": "9. Key financial ratios"
+   },
+   {
+    "id": "Infosys_FY25_00200",
+    "score": 2.908117,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 36,
+    "printed_page": "64",
+    "section": "Organization"
+   },
+   {
+    "id": "Infosys_FY25_01279",
+    "score": 2.624149,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 292,
+    "printed_page": "320",
+    "section": "Impairment"
+   },
+   {
+    "id": "Infosys_FY25_00635",
+    "score": 1.385328,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 133,
+    "printed_page": "161",
+    "section": "b. What is the contribution of exports as a percentage of the total turnover of the entity?"
+   }
+  ],
+  "retrieval_s": 1.06,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 45.65,
+  "usage": {
+   "prompt_tokens": 2102,
+   "completion_tokens": 98
+  },
+  "answer": "Infosys's operating margin for FY25 was 21.1% [Infosys FY25, p. 104; Infosys FY25, pp. 32-33].",
+  "value": 21.1,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "104",
+    "pdf_page": 76,
+    "label": "Infosys FY25, p. 104"
+   },
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "32-33",
+    "pdf_page": 17,
+    "label": "Infosys FY25, pp. 32-33"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 21.1 vs 21.1",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.07
+ },
+ {
+  "id": "q30",
+  "type": "lookup",
+  "question": "What total dividend per share did Infosys announce for FY25?",
+  "expected": 43,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What total dividend per share did Infosys announce for FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00190",
+    "score": 6.777908,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 35,
+    "printed_page": "63",
+    "section": "Dividend"
+   },
+   {
+    "id": "Infosys_FY25_00119",
+    "score": 6.7651,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Shareholder value creation"
+   },
+   {
+    "id": "Infosys_FY25_00261",
+    "score": 6.559978,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 51,
+    "printed_page": "79",
+    "section": "Notes :"
+   },
+   {
+    "id": "Infosys_FY25_01388",
+    "score": 6.55689,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 310,
+    "printed_page": "338",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_01590",
+    "score": 6.526731,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 350,
+    "printed_page": "4",
+    "section": "Notes"
+   },
+   {
+    "id": "Infosys_FY25_01016",
+    "score": 6.423666,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "259",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 5.484931,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "Infosys_FY25_01018",
+    "score": 5.334072,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "259",
+    "section": "2.12.3 Dividend"
+   }
+  ],
+  "retrieval_s": 1.19,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.28,
+  "usage": {
+   "prompt_tokens": 2217,
+   "completion_tokens": 100
+  },
+  "answer": "Infosys announced a total dividend of ₹43.00 per share for FY25 [Infosys FY25, p. 63].",
+  "value": 43,
+  "unit": "₹ per share",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "63",
+    "pdf_page": 35,
+    "label": "Infosys FY25, p. 63"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 43 vs 43",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.21
+ },
+ {
+  "id": "q31",
+  "type": "lookup",
+  "question": "What was Infosys's large deal TCV in FY25?",
+  "expected": 11.6,
+  "expected_unit": "USD billion",
+  "lookups": [
+   {
+    "query": "What was Infosys's large deal TCV in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 5.807025,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY25_00122",
+    "score": 5.287061,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Delivering value through business strategy"
+   },
+   {
+    "id": "Infosys_FY25_00111",
+    "score": 4.665763,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 21,
+    "printed_page": "40-41",
+    "section": "Energize the core"
+   },
+   {
+    "id": "Infosys_FY25_00202",
+    "score": 2.670577,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 36,
+    "printed_page": "64",
+    "section": "Mergers and Acquisitions (M&A)"
+   },
+   {
+    "id": "Infosys_FY25_00928",
+    "score": 1.527319,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 216,
+    "printed_page": "244",
+    "section": "2.5 Investments"
+   },
+   {
+    "id": "Infosys_FY25_01235",
+    "score": 1.038327,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 285,
+    "printed_page": "313",
+    "section": "1.1 Company overview"
+   },
+   {
+    "id": "Infosys_FY25_00552",
+    "score": 0.747249,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 113,
+    "printed_page": "141",
+    "section": "Commodity price risk or foreign exchange risk and hedging activities"
+   },
+   {
+    "id": "Infosys_FY25_01347_g3",
+    "score": 0.029264,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 305,
+    "printed_page": "333",
+    "section": "Derivative financial instruments"
+   }
+  ],
+  "retrieval_s": 1.18,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.39,
+  "usage": {
+   "prompt_tokens": 2131,
+   "completion_tokens": 113
+  },
+  "answer": "Infosys’s large‑deal total contract value (TCV) in FY 25 was US$ 11.6 billion [Infosys FY25, pp. 28-29].",
+  "value": 11.6,
+  "unit": "US$ billion",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 11.6 vs 11.6",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.19
+ },
+ {
+  "id": "q32",
+  "type": "lookup",
+  "question": "What was Infosys's consolidated basic EPS for FY25?",
+  "expected": 64.5,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What was Infosys's consolidated basic EPS for FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00387",
+    "score": 5.471945,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 76,
+    "printed_page": "104",
+    "section": "9. Key financial ratios"
+   },
+   {
+    "id": "Infosys_FY25_00181",
+    "score": 4.844693,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 30,
+    "printed_page": "58",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY25_01192",
+    "score": 4.602554,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 265,
+    "printed_page": "293",
+    "section": "Opinion"
+   },
+   {
+    "id": "Infosys_FY25_01532",
+    "score": 4.47261,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 332,
+    "printed_page": "360",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY25_01235",
+    "score": 4.279208,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 285,
+    "printed_page": "313",
+    "section": "1.1 Company overview"
+   },
+   {
+    "id": "Infosys_FY25_00020",
+    "score": 4.068202,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 8,
+    "printed_page": "14-15",
+    "section": "Financial statements"
+   },
+   {
+    "id": "Infosys_FY25_00077",
+    "score": 2.857281,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Key trends"
+   },
+   {
+    "id": "Infosys_FY25_00115",
+    "score": 2.80368,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 22,
+    "printed_page": "42-43",
+    "section": "Value creation model"
+   }
+  ],
+  "retrieval_s": 1.1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 44.46,
+  "usage": {
+   "prompt_tokens": 2288,
+   "completion_tokens": 87
+  },
+  "answer": "Infosys's consolidated basic earnings per share for FY25 was ₹64.50 [Infosys FY25, pp. 28-29].",
+  "value": 64.5,
+  "unit": "INR",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 64.5 vs 64.5",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.12
+ },
+ {
+  "id": "q33",
+  "type": "lookup",
+  "question": "What was Infosys's consolidated revenue from operations in FY24?",
+  "expected": 153670,
+  "expected_unit": "INR crore",
+  "lookups": [
+   {
+    "query": "What was Infosys's consolidated revenue from operations in FY24?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_01458",
+    "score": 7.182518,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 316,
+    "printed_page": "343",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY24_01564",
+    "score": 6.925094,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 336,
+    "printed_page": "363",
+    "section": "2.26 Segment reporting"
+   },
+   {
+    "id": "Infosys_FY24_01095",
+    "score": 5.780188,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 239,
+    "printed_page": "266",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY24_00366",
+    "score": 5.210434,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 71,
+    "printed_page": "98",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "Infosys_FY24_01236_g2",
+    "score": 4.921143,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 279,
+    "printed_page": "306",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY24_00077",
+    "score": 4.567559,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Large deal TCV"
+   },
+   {
+    "id": "Infosys_FY24_01194",
+    "score": 4.48699,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 261,
+    "printed_page": "288",
+    "section": "Opinion"
+   },
+   {
+    "id": "Infosys_FY24_00367",
+    "score": 4.316319,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 71,
+    "printed_page": "98",
+    "section": "1. Revenue"
+   }
+  ],
+  "retrieval_s": 1.29,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.67,
+  "usage": {
+   "prompt_tokens": 1975,
+   "completion_tokens": 95
+  },
+  "answer": "Infosys's consolidated revenue from operations in FY24 was INR 153,670 crore [Infosys FY24, p. 343].",
+  "value": 153670,
+  "unit": "INR crore",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "printed_page": "343",
+    "pdf_page": 316,
+    "label": "Infosys FY24, p. 343"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 153670 vs 153670",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.3
+ },
+ {
+  "id": "q34",
+  "type": "lookup",
+  "question": "Who is the CEO and MD of Infosys according to the FY25 report?",
+  "expected": "Salil Parekh",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Who is the CEO and MD of Infosys according to the FY25 report?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00436",
+    "score": 7.660912,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 85,
+    "printed_page": "113",
+    "section": "CEO & MD"
+   },
+   {
+    "id": "Infosys_FY25_00572",
+    "score": 7.577446,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 117,
+    "printed_page": "145",
+    "section": "Regulatory orders"
+   },
+   {
+    "id": "Infosys_FY25_00434",
+    "score": 6.439172,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 85,
+    "printed_page": "113",
+    "section": "Responsibilities of the Board leadership"
+   },
+   {
+    "id": "Infosys_FY25_00045",
+    "score": 6.344767,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 12,
+    "printed_page": "22-23",
+    "section": "(no heading)"
+   },
+   {
+    "id": "Infosys_FY25_00577",
+    "score": 6.126226,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 117,
+    "printed_page": "145",
+    "section": "Compliance with discretionary requirements"
+   },
+   {
+    "id": "Infosys_FY25_00667",
+    "score": 6.04017,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 143,
+    "printed_page": "171",
+    "section": "Essential Indicators"
+   },
+   {
+    "id": "Infosys_FY25_00074",
+    "score": 5.80048,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "26-27",
+    "section": "The Infosys leadership team Corporate overview"
+   },
+   {
+    "id": "Infosys_FY25_00573",
+    "score": 3.758497,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 117,
+    "printed_page": "145",
+    "section": "Code of Conduct and Ethics"
+   }
+  ],
+  "retrieval_s": 1.41,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.41,
+  "usage": {
+   "prompt_tokens": 2048,
+   "completion_tokens": 86
+  },
+  "answer": "The CEO and MD of Infosys is Salil Parekh [Infosys FY25, pp. 22-23].",
+  "value": null,
+  "unit": null,
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "22-23",
+    "pdf_page": 12,
+    "label": "Infosys FY25, pp. 22-23"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies Salil Parekh as the CEO and MD, matching the reference answer.",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.44
+ },
+ {
+  "id": "q35",
+  "type": "lookup",
+  "question": "What share of Infosys's Board of Directors were women as on March 31, 2025?",
+  "expected": 22.2,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What share of Infosys's Board of Directors were women as on March 31, 2025?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00641",
+    "score": 7.081929,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 135,
+    "printed_page": "163",
+    "section": "21. Participation / Inclusion / Representation of women"
+   },
+   {
+    "id": "Infosys_FY25_00217",
+    "score": 5.980607,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 38,
+    "printed_page": "66",
+    "section": "Policy on directors' appointment and remuneration"
+   },
+   {
+    "id": "Infosys_FY25_00046",
+    "score": 5.830027,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 12,
+    "printed_page": "22-23",
+    "section": "Board memberships - Indian listed companies"
+   },
+   {
+    "id": "Infosys_FY25_01016",
+    "score": 4.869622,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "259",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_01388",
+    "score": 4.49428,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 310,
+    "printed_page": "338",
+    "section": "2.12.3 Dividend"
+   },
+   {
+    "id": "Infosys_FY25_00223",
+    "score": 4.422413,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 38,
+    "printed_page": "66",
+    "section": "Committees of the Board"
+   },
+   {
+    "id": "Infosys_FY25_00812",
+    "score": 4.149306,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 180,
+    "printed_page": "208",
+    "section": "Leadership indicators"
+   },
+   {
+    "id": "Infosys_FY25_01381",
+    "score": 3.99223,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 309,
+    "printed_page": "337",
+    "section": "2.12.2 Shareholding of promoter"
+   }
+  ],
+  "retrieval_s": 1.17,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 43.65,
+  "usage": {
+   "prompt_tokens": 1906,
+   "completion_tokens": 125
+  },
+  "answer": "Infosys’s Board of Directors was 22.2% women as on March 31, 2025 [Infosys FY25, p. 163].",
+  "value": 22.2,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "163",
+    "pdf_page": 135,
+    "label": "Infosys FY25, p. 163"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 22.2 vs 22.2",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.19
+ },
+ {
+  "id": "q36",
+  "type": "lookup",
+  "question": "What total dividend per share did TCS declare for FY25?",
+  "expected": 126,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What total dividend per share did TCS declare for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00033",
+    "score": 9.376339,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "12",
+    "section": "The Year Gone By Q4"
+   },
+   {
+    "id": "TCS_FY25_00065",
+    "score": 8.6007,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Shareholder Payouts"
+   },
+   {
+    "id": "TCS_FY25_00242",
+    "score": 7.727538,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 70,
+    "printed_page": "67",
+    "section": "2. Return of surplus funds to Shareholders"
+   },
+   {
+    "id": "TCS_FY25_01023",
+    "score": 7.585793,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 241,
+    "printed_page": "238",
+    "section": "27) Dividends"
+   },
+   {
+    "id": "TCS_FY25_01325",
+    "score": 7.536717,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 308,
+    "printed_page": "305",
+    "section": "26) Dividends"
+   },
+   {
+    "id": "TCS_FY25_00159",
+    "score": 6.87857,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 48,
+    "printed_page": "45",
+    "section": "10. Final Dividend for FY 2024-25:"
+   },
+   {
+    "id": "TCS_FY25_00030",
+    "score": 6.8193,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00747",
+    "score": 4.854241,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 183,
+    "printed_page": "180",
+    "section": "A. EQUITY SHARE CAPITAL"
+   }
+  ],
+  "retrieval_s": 1.14,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.36,
+  "usage": {
+   "prompt_tokens": 2343,
+   "completion_tokens": 67
+  },
+  "answer": "TCS declared a total dividend of ₹126 per share for FY 2025 [TCS FY25, p. 12].",
+  "value": 126,
+  "unit": "₹ per share",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "12",
+    "pdf_page": 15,
+    "label": "TCS FY25, p. 12"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 126 vs 126",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.15
+ },
+ {
+  "id": "q37",
+  "type": "lookup",
+  "question": "What operating margin did TCS report for FY25?",
+  "expected": 24.3,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What operating margin did TCS report for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00062",
+    "score": 9.185798,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 7.854761,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00025",
+    "score": 7.79933,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 12,
+    "printed_page": "9",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00060",
+    "score": 6.475308,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Key outcomes include:"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 6.211445,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY25_00064",
+    "score": 6.08762,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Operating Cash Flow and Cash Conversion"
+   },
+   {
+    "id": "TCS_FY25_00341",
+    "score": 5.174928,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY25_00340",
+    "score": 4.964175,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   }
+  ],
+  "retrieval_s": 1.24,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.4,
+  "usage": {
+   "prompt_tokens": 1747,
+   "completion_tokens": 75
+  },
+  "answer": "TCS reported an operating margin of 24.3% for FY 2025 [TCS FY25, p. 20].",
+  "value": 24.3,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "20",
+    "pdf_page": 23,
+    "label": "TCS FY25, p. 20"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 24.3 vs 24.3",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.26
+ },
+ {
+  "id": "q38",
+  "type": "lookup",
+  "question": "What was TCS's shareholder payout ratio for FY25?",
+  "expected": 94,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was TCS's shareholder payout ratio for FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00065",
+    "score": 8.659742,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Shareholder Payouts"
+   },
+   {
+    "id": "TCS_FY25_00033",
+    "score": 7.407024,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "12",
+    "section": "The Year Gone By Q4"
+   },
+   {
+    "id": "TCS_FY25_00030",
+    "score": 6.905549,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00242",
+    "score": 6.213276,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 70,
+    "printed_page": "67",
+    "section": "2. Return of surplus funds to Shareholders"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 5.324677,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 4.628411,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_00064",
+    "score": 4.247115,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Operating Cash Flow and Cash Conversion"
+   },
+   {
+    "id": "TCS_FY25_00057",
+    "score": 3.493988,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 22,
+    "printed_page": "19",
+    "section": "Value Creation using the Five Capitals"
+   }
+  ],
+  "retrieval_s": 1.21,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 39.8,
+  "usage": {
+   "prompt_tokens": 1912,
+   "completion_tokens": 80
+  },
+  "answer": "TCS's shareholder payout ratio for FY 25 was 94% [TCS FY25, p. 11].",
+  "value": 94,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "11",
+    "pdf_page": 14,
+    "label": "TCS FY25, p. 11"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 94 vs 94",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.22
+ },
+ {
+  "id": "q39",
+  "type": "lookup",
+  "question": "What was TCS's IT services LTM attrition rate in FY24?",
+  "expected": 12.5,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was TCS's IT services LTM attrition rate in FY24?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00028",
+    "score": 6.01467,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 9,
+    "printed_page": "9",
+    "section": "Building a Skilled Workforce"
+   },
+   {
+    "id": "TCS_FY24_01294_g2",
+    "score": 2.691792,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 308,
+    "printed_page": "308",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY24_00280",
+    "score": 2.374047,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 74,
+    "printed_page": "74",
+    "section": "Employee Retention"
+   },
+   {
+    "id": "TCS_FY24_00001",
+    "score": 2.120583,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 2,
+    "printed_page": "",
+    "section": "About TCS"
+   },
+   {
+    "id": "TCS_FY24_00287",
+    "score": 1.689124,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY24_00254",
+    "score": 1.66056,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "section": "Overview of the Industry"
+   },
+   {
+    "id": "TCS_FY24_00256",
+    "score": 1.11027,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "section": "An Overview"
+   },
+   {
+    "id": "TCS_FY24_00037",
+    "score": 1.020008,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 11,
+    "printed_page": "11",
+    "section": "(no heading)"
+   }
+  ],
+  "retrieval_s": 1.3,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.56,
+  "usage": {
+   "prompt_tokens": 2394,
+   "completion_tokens": 78
+  },
+  "answer": "TCS's IT services LTM attrition rate in FY 24 was 12.5% [TCS FY24, p. 9; TCS FY24, p. 74].",
+  "value": 12.5,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "9",
+    "pdf_page": 9,
+    "label": "TCS FY24, p. 9"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "74",
+    "pdf_page": 74,
+    "label": "TCS FY24, p. 74"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 12.5 vs 12.5",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.32
+ },
+ {
+  "id": "q40",
+  "type": "lookup",
+  "question": "What total dividend per share did TCS declare for FY24?",
+  "expected": 73,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What total dividend per share did TCS declare for FY24?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00177",
+    "score": 8.477009,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 55,
+    "printed_page": "55",
+    "section": "2. Return of surplus funds to Shareholders"
+   },
+   {
+    "id": "TCS_FY24_00023",
+    "score": 8.430653,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "section": "Dear Stakeholder,"
+   },
+   {
+    "id": "TCS_FY24_01287",
+    "score": 7.634556,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 303,
+    "printed_page": "303",
+    "section": "26) Dividends"
+   },
+   {
+    "id": "TCS_FY24_00975",
+    "score": 7.615401,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 240,
+    "printed_page": "240",
+    "section": "30) Dividends"
+   },
+   {
+    "id": "TCS_FY24_00179",
+    "score": 7.502241,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "section": "2. Return of surplus funds to Shareholders"
+   },
+   {
+    "id": "TCS_FY24_00036",
+    "score": 7.434247,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 11,
+    "printed_page": "11",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY24_00119",
+    "score": 7.13357,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 38,
+    "printed_page": "38",
+    "section": "7. Final Dividend for FY 2023-24:"
+   },
+   {
+    "id": "TCS_FY24_00957",
+    "score": 3.932514,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 235,
+    "printed_page": "235",
+    "section": "· Letter of comfort"
+   }
+  ],
+  "retrieval_s": 1.15,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 32.46,
+  "usage": {
+   "prompt_tokens": 2614,
+   "completion_tokens": 84
+  },
+  "answer": "TCS declared a total dividend of ₹73 per equity share for FY 2024 [TCS FY24, p. 55; TCS FY24, p. 8; TCS FY24, p. 11].",
+  "value": 73,
+  "unit": "₹ per share",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "55",
+    "pdf_page": 55,
+    "label": "TCS FY24, p. 55"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "8",
+    "pdf_page": 8,
+    "label": "TCS FY24, p. 8"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "11",
+    "pdf_page": 11,
+    "label": "TCS FY24, p. 11"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 73 vs 73",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.16
+ },
+ {
+  "id": "q41",
+  "type": "lookup",
+  "question": "What was Wipro's IT services operating margin in FY25?",
+  "expected": 17.1,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was Wipro's IT services operating margin in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 7.021009,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Wipro_FY25_00078",
+    "score": 6.955947,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "27",
+    "section": "YEAR AT A GLANCE"
+   },
+   {
+    "id": "Wipro_FY25_00193",
+    "score": 6.727736,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Key Ratios"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 6.653506,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Wipro_FY25_00123",
+    "score": 5.632986,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY25_00125",
+    "score": 5.325597,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 29,
+    "printed_page": "41",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY25_00135",
+    "score": 5.200467,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 31,
+    "printed_page": "43",
+    "section": "IT Products Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY25_00400",
+    "score": 4.727726,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 102,
+    "printed_page": "116",
+    "section": "II. BUSINESS AND OPERATIONS"
+   }
+  ],
+  "retrieval_s": 1.09,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.44,
+  "usage": {
+   "prompt_tokens": 2816,
+   "completion_tokens": 87
+  },
+  "answer": "Wipro's IT Services operating margin in FY25 was 17.1% [Wipro FY25, p. 27].",
+  "value": 17.1,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "27",
+    "pdf_page": 15,
+    "label": "Wipro FY25, p. 27"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 17.1 vs 17.1",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.11
+ },
+ {
+  "id": "q42",
+  "type": "lookup",
+  "question": "Who signed Wipro's FY25 CEO letter to stakeholders?",
+  "expected": "Srinivas Pallia",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Who signed Wipro's FY25 CEO letter to stakeholders?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 5.708076,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Wipro_FY25_00002",
+    "score": 4.474943,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 2,
+    "printed_page": "",
+    "section": "Sustainability at Wipro"
+   },
+   {
+    "id": "Wipro_FY25_00086",
+    "score": 3.496407,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Wipro_FY25_00500",
+    "score": 3.194593,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 128,
+    "printed_page": "142",
+    "section": "We further report that:"
+   },
+   {
+    "id": "Wipro_FY25_02059",
+    "score": 2.871392,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 488,
+    "printed_page": "502",
+    "section": "LEADERSHIP INDICATORS"
+   },
+   {
+    "id": "Wipro_FY25_02152",
+    "score": 2.866675,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 512,
+    "printed_page": "526",
+    "section": "TO THE BOARD OF DIRECTORS OF WIPRO LIMITED"
+   },
+   {
+    "id": "Wipro_FY25_00146",
+    "score": 2.546624,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 34,
+    "printed_page": "46",
+    "section": "Governance"
+   },
+   {
+    "id": "Wipro_FY25_00150",
+    "score": 2.431354,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 36,
+    "printed_page": "48",
+    "section": "STAKEHOLDER ENGAGEMENT"
+   }
+  ],
+  "retrieval_s": 1.23,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 39.04,
+  "usage": {
+   "prompt_tokens": 2074,
+   "completion_tokens": 97
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.25
+ },
+ {
+  "id": "q43",
+  "type": "lookup",
+  "question": "How many large deals did Wipro close in FY25, and what was their total value?",
+  "expected": "63 large deals worth USD 5.4 billion",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "How many large deals did Wipro close in FY25, and what was their total value?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00088",
+    "score": 7.95433,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Strategic Priorities in Action"
+   },
+   {
+    "id": "Wipro_FY25_00103",
+    "score": 5.022078,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "35",
+    "section": "Sourcing, Shaping and Winning Large Deals 2"
+   },
+   {
+    "id": "Wipro_FY25_01309",
+    "score": 3.167841,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 310,
+    "printed_page": "324",
+    "section": "Fair value hierarchy"
+   },
+   {
+    "id": "Wipro_FY25_01275",
+    "score": 3.079968,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 302,
+    "printed_page": "316",
+    "section": "Summary of acquisitions during the year ended March 31, 2025:"
+   },
+   {
+    "id": "Wipro_FY25_01739",
+    "score": 2.941807,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 413,
+    "printed_page": "427",
+    "section": "Summary of acquisitions during the year ended March 31, 2025:"
+   },
+   {
+    "id": "Wipro_FY25_01731_g2",
+    "score": 2.90414,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 411,
+    "printed_page": "425",
+    "section": "Summary of acquisitions during the year ended March 31, 2023:"
+   },
+   {
+    "id": "Wipro_FY25_01279_g2",
+    "score": 2.463055,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 303,
+    "printed_page": "317",
+    "section": "Summary of acquisition during the year ended March 31, 2024:"
+   },
+   {
+    "id": "Wipro_FY25_01735_g2",
+    "score": 2.333477,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 412,
+    "printed_page": "426",
+    "section": "Summary of acquisitions during the year ended March 31, 2024:"
+   }
+  ],
+  "retrieval_s": 1.17,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.5,
+  "usage": {
+   "prompt_tokens": 1914,
+   "completion_tokens": 103
+  },
+  "answer": "Wipro closed 63 large deals in FY25 with a total value of $5.4 billion [Wipro FY25, p. 30].",
+  "value": 63,
+  "unit": "deals",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "30",
+    "pdf_page": 18,
+    "label": "Wipro FY25, p. 30"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly states the number of large deals (63) and their total value ($5.4 billion), matching the reference answer.",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.19
+ },
+ {
+  "id": "q44",
+  "type": "lookup",
+  "question": "What dividend per share did Wipro declare for FY25?",
+  "expected": 6,
+  "expected_unit": "INR",
+  "lookups": [
+   {
+    "query": "What dividend per share did Wipro declare for FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00610",
+    "score": 8.728266,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 153,
+    "printed_page": "167",
+    "section": "Dividend for FY 2024-25"
+   },
+   {
+    "id": "Wipro_FY25_00192",
+    "score": 8.050783,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Shareholder Returns"
+   },
+   {
+    "id": "Wipro_FY25_01361",
+    "score": 7.645816,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 322,
+    "printed_page": "336",
+    "section": "Terms and rights attached to equity shares"
+   },
+   {
+    "id": "Wipro_FY25_00855",
+    "score": 7.630293,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 206,
+    "printed_page": "220",
+    "section": "Terms and rights attached to equity shares"
+   },
+   {
+    "id": "Wipro_FY25_01861",
+    "score": 7.579377,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 438,
+    "printed_page": "452",
+    "section": "22. DIVIDENDS, BONUS ISSUE AND BUYBACK OF EQUITY SHARES"
+   },
+   {
+    "id": "Wipro_FY25_01473",
+    "score": 7.133361,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 343,
+    "printed_page": "357",
+    "section": "32. DIVIDENDS, BONUS ISSUE AND BUYBACK OF EQUITY SHARES"
+   },
+   {
+    "id": "Wipro_FY25_01000",
+    "score": 7.119705,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 234,
+    "printed_page": "248",
+    "section": "29. DIVIDENDS, BONUS ISSUE AND BUYBACK OF EQUITY SHARES"
+   },
+   {
+    "id": "Wipro_FY25_00409",
+    "score": 6.698781,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 104,
+    "printed_page": "118",
+    "section": "Dividend"
+   }
+  ],
+  "retrieval_s": 1.19,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.31,
+  "usage": {
+   "prompt_tokens": 2295,
+   "completion_tokens": 107
+  },
+  "answer": "Wipro declared an interim dividend of H 6 per equity share for FY 2024‑25, which the Board recommended to be adopted as the final dividend for the year ended March 31 2025 [Wipro FY25, p. 167; Wipro FY25, p. 61; Wipro FY25, p. 452].",
+  "value": 6,
+  "unit": "H per equity share",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "167",
+    "pdf_page": 153,
+    "label": "Wipro FY25, p. 167"
+   },
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "61",
+    "pdf_page": 47,
+    "label": "Wipro FY25, p. 61"
+   },
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "452",
+    "pdf_page": 438,
+    "label": "Wipro FY25, p. 452"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 6 vs 6",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.21
+ },
+ {
+  "id": "q45",
+  "type": "lookup",
+  "question": "How many permanent employees did Wipro have as of March 31, 2024?",
+  "expected": 234054,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "How many permanent employees did Wipro have as of March 31, 2024?",
+    "company": "Wipro",
+    "fiscal_year": "FY24"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY24_00457",
+    "score": 6.935409,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 105,
+    "printed_page": "115",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY24_01854",
+    "score": 5.018412,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 418,
+    "printed_page": "428",
+    "section": "d) Defined contribution plans:"
+   },
+   {
+    "id": "Wipro_FY24_01852",
+    "score": 4.367469,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 418,
+    "printed_page": "428",
+    "section": "c) Provident fund:"
+   },
+   {
+    "id": "Wipro_FY24_01038",
+    "score": 3.55026,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 235,
+    "printed_page": "245",
+    "section": "35. CORPORATE SOCIAL RESPONSIBILITY"
+   },
+   {
+    "id": "Wipro_FY24_01973",
+    "score": 2.422017,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 449,
+    "printed_page": "459",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY24_01988",
+    "score": 2.381728,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 453,
+    "printed_page": "463",
+    "section": "ESSENTIAL INDICATORS"
+   },
+   {
+    "id": "Wipro_FY24_01964",
+    "score": 2.372196,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 447,
+    "printed_page": "457",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY24_01953",
+    "score": 2.230719,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 446,
+    "printed_page": "456",
+    "section": "Essential Indicators"
+   }
+  ],
+  "retrieval_s": 1.2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 44.67,
+  "usage": {
+   "prompt_tokens": 2255,
+   "completion_tokens": 126
+  },
+  "answer": "Wipro had 234,054 permanent employees as of March 31, 2024 [Wipro FY24, p. 115].",
+  "value": 234054,
+  "unit": "employees",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "printed_page": "115",
+    "pdf_page": 105,
+    "label": "Wipro FY24, p. 115"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 234054 vs 234054",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.22
+ },
+ {
+  "id": "q46",
+  "type": "lookup",
+  "question": "What is the name of Infosys's AI offering highlighted in the FY25 report?",
+  "expected": "Infosys Topaz",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "What is the name of Infosys's AI offering highlighted in the FY25 report?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00349",
+    "score": 5.195275,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "99",
+    "section": "Our competition"
+   },
+   {
+    "id": "Infosys_FY25_00007",
+    "score": 4.930203,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 4,
+    "printed_page": "6-7",
+    "section": "Building enterprises in the age of AI"
+   },
+   {
+    "id": "Infosys_FY25_00093",
+    "score": 4.819853,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "34-35",
+    "section": "Business"
+   },
+   {
+    "id": "Infosys_FY25_00032",
+    "score": 4.802948,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 10,
+    "printed_page": "18-19",
+    "section": "About Infosys Corporate overview"
+   },
+   {
+    "id": "Infosys_FY25_01090",
+    "score": 4.650269,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Products & platforms"
+   },
+   {
+    "id": "Infosys_FY25_00086",
+    "score": 4.569506,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "Infosys_FY25_00008",
+    "score": 4.550756,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 4,
+    "printed_page": "6-7",
+    "section": "Building enterprises in the age of AI"
+   },
+   {
+    "id": "Infosys_FY25_00014",
+    "score": 4.420091,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 7,
+    "printed_page": "12-13",
+    "section": "Building enterprises in the age of AI"
+   }
+  ],
+  "retrieval_s": 1.2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.53,
+  "usage": {
+   "prompt_tokens": 2299,
+   "completion_tokens": 83
+  },
+  "answer": "The AI offering highlighted is Infosys Topaz [Infosys FY25, p. 99; Infosys FY25, pp. 32-33].",
+  "value": null,
+  "unit": null,
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "99",
+    "pdf_page": 71,
+    "label": "Infosys FY25, p. 99"
+   },
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "32-33",
+    "pdf_page": 17,
+    "label": "Infosys FY25, pp. 32-33"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies 'Infosys Topaz' as the AI offering, matching the reference answer.",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 1.24
+ },
+ {
+  "id": "q47",
+  "type": "lookup",
+  "question": "What is the name of Wipro's AI strategy described in the FY25 report?",
+  "expected": "ai360",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "What is the name of Wipro's AI strategy described in the FY25 report?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY25_00008",
+    "score": 6.937593,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 3,
+    "printed_page": "3",
+    "section": "Igniting Transformation POWERING OUR CLIENTS' SUCCESS WITH AI"
+   },
+   {
+    "id": "Wipro_FY25_00061",
+    "score": 6.875873,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 9,
+    "printed_page": "15",
+    "section": "Sovereign AI"
+   },
+   {
+    "id": "Wipro_FY25_00205",
+    "score": 6.850122,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 50,
+    "printed_page": "64",
+    "section": "Innovation"
+   },
+   {
+    "id": "Wipro_FY25_00057",
+    "score": 6.822114,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 9,
+    "printed_page": "15",
+    "section": "Wipro Gen AI ALL SET TO REALIZE THE PROMISE OF AGENTIC AI"
+   },
+   {
+    "id": "Wipro_FY25_00018",
+    "score": 6.507488,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 4,
+    "printed_page": "5",
+    "section": "Consulting"
+   },
+   {
+    "id": "Wipro_FY25_00022",
+    "score": 6.42232,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 5,
+    "printed_page": "7",
+    "section": "01 CONSULTING"
+   },
+   {
+    "id": "Wipro_FY25_00201",
+    "score": 6.208179,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 49,
+    "printed_page": "63",
+    "section": "Responsible AI"
+   },
+   {
+    "id": "Wipro_FY25_00066",
+    "score": 6.19997,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 10,
+    "printed_page": "17",
+    "section": "Wipro Selected by Phoenix Group to Deliver Life and Pension Business Administration"
+   }
+  ],
+  "retrieval_s": 1.28,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 33.58,
+  "usage": {
+   "prompt_tokens": 1843,
+   "completion_tokens": 123
+  },
+  "answer": "Wipro’s AI strategy in the FY25 report is described as an “AI‑first” approach [Wipro FY25, p. 3]",
+  "value": null,
+  "unit": null,
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "3",
+    "pdf_page": 3,
+    "label": "Wipro FY25, p. 3"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": false,
+  "why": "grader: The candidate states the strategy is an 'AI-first' approach, whereas the reference answer identifies the specific name of the strategy as 'ai360'.",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 1.58
+ },
+ {
+  "id": "q48",
+  "type": "calculation",
+  "question": "By what percentage did Infosys's consolidated revenue from operations grow from FY24 to FY25?",
+  "expected": 6.06,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did Infosys's consolidated revenue from operations grow from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did Infosys's consolidated revenue from operations grow from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_00369",
+    "score": 5.646211,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 71,
+    "printed_page": "98",
+    "section": "Selling and marketing expenses"
+   },
+   {
+    "id": "Infosys_FY25_01464",
+    "score": 6.061708,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 322,
+    "printed_page": "350",
+    "section": "Disaggregated revenue information"
+   },
+   {
+    "id": "Infosys_FY24_00377",
+    "score": 5.630461,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 72,
+    "printed_page": "99",
+    "section": "Business segments - Consolidated"
+   },
+   {
+    "id": "Infosys_FY25_00380",
+    "score": 5.607009,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 75,
+    "printed_page": "103",
+    "section": "Business segments - Consolidated"
+   },
+   {
+    "id": "Infosys_FY24_00118",
+    "score": 5.626579,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 22,
+    "printed_page": "42-43",
+    "section": "Performance highlights"
+   },
+   {
+    "id": "Infosys_FY25_00368",
+    "score": 5.480612,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "Cost of sales"
+   },
+   {
+    "id": "Infosys_FY24_01462",
+    "score": 5.452009,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 317,
+    "printed_page": "344",
+    "section": "Disaggregated revenue information"
+   },
+   {
+    "id": "Infosys_FY25_01460",
+    "score": 5.397965,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 321,
+    "printed_page": "349",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY24_00370",
+    "score": 5.268012,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 71,
+    "printed_page": "98",
+    "section": "General and administration expenses"
+   },
+   {
+    "id": "Infosys_FY25_01090",
+    "score": 5.355628,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Products & platforms"
+   },
+   {
+    "id": "Infosys_FY24_01096",
+    "score": 4.99996,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 239,
+    "printed_page": "266",
+    "section": "Products and platforms"
+   },
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 4.901712,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   }
+  ],
+  "retrieval_s": 2.92,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.66,
+  "usage": {
+   "prompt_tokens": 2007,
+   "completion_tokens": 227
+  },
+  "answer": "Infosys's consolidated revenue from operations grew by about 6.1% from FY24 (₹1,53,670 cr) to FY25 (₹1,62,990 cr) [Infosys FY25, p. 349].",
+  "value": 6.1,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "349",
+    "pdf_page": 321,
+    "label": "Infosys FY25, p. 349"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 6.1 vs 6.06",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 2.94
+ },
+ {
+  "id": "q49",
+  "type": "calculation",
+  "question": "By what percentage did Infosys's profit attributable to owners grow from FY24 to FY25?",
+  "expected": 1.83,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did Infosys's profit attributable to owners grow from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did Infosys's profit attributable to owners grow from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_01227",
+    "score": 4.250887,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 273,
+    "printed_page": "300",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 6.171318,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY24_00076",
+    "score": 3.435053,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Business highlights"
+   },
+   {
+    "id": "Infosys_FY25_01224",
+    "score": 5.198277,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 277,
+    "printed_page": "305",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY24_00118",
+    "score": 3.395997,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 22,
+    "printed_page": "42-43",
+    "section": "Performance highlights"
+   },
+   {
+    "id": "Infosys_FY25_01574_g3",
+    "score": 4.117498,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 346,
+    "printed_page": "374",
+    "section": "2.27 Function-wise classification of Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY24_01569_g3",
+    "score": 3.114575,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 338,
+    "printed_page": "365",
+    "section": "2.27 Function-wise classification of Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01090",
+    "score": 4.054493,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Products & platforms"
+   },
+   {
+    "id": "Infosys_FY24_00377",
+    "score": 2.804361,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 72,
+    "printed_page": "99",
+    "section": "Business segments - Consolidated"
+   },
+   {
+    "id": "Infosys_FY25_01532",
+    "score": 3.650268,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 332,
+    "printed_page": "360",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "Infosys_FY24_00077",
+    "score": 1.170141,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Large deal TCV"
+   },
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 2.398683,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   }
+  ],
+  "retrieval_s": 2.93,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.68,
+  "usage": {
+   "prompt_tokens": 2914,
+   "completion_tokens": 191
+  },
+  "answer": "Infosys's profit attributable to owners increased from INR 26,233 crore in FY24 to INR 26,713 crore in FY25, a growth of about 1.83% ((26,713‑26,233)/26,233 × 100) [Infosys FY24, p. 365; Infosys FY25, p. 305].",
+  "value": 1.83,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "printed_page": "365",
+    "pdf_page": 338,
+    "label": "Infosys FY24, p. 365"
+   },
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "305",
+    "pdf_page": 277,
+    "label": "Infosys FY25, p. 305"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 1.83 vs 1.83",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.95
+ },
+ {
+  "id": "q50",
+  "type": "calculation",
+  "question": "By what percentage did Wipro's profit attributable to equity holders grow from FY24 to FY25?",
+  "expected": 18.92,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "By what percentage did Wipro's profit attributable to equity holders grow from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By what percentage did Wipro's profit attributable to equity holders grow from FY24 to FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY24_00138",
+    "score": 7.704212,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 39,
+    "printed_page": "49",
+    "section": "Wipro Limited and Subsidiaries"
+   },
+   {
+    "id": "Wipro_FY25_00119",
+    "score": 7.863838,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY24_01081",
+    "score": 4.59181,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 248,
+    "printed_page": "258",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "Wipro_FY25_01126_g2",
+    "score": 5.208681,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 273,
+    "printed_page": "287",
+    "section": "Consolidated Statements of Profit and Loss"
+   },
+   {
+    "id": "Wipro_FY24_01412",
+    "score": 4.541781,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 312,
+    "printed_page": "322",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00998",
+    "score": 4.945825,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 234,
+    "printed_page": "248",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY24_01414",
+    "score": 4.481259,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 312,
+    "printed_page": "322",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_00996",
+    "score": 4.932523,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 234,
+    "printed_page": "248",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY24_01819",
+    "score": 4.296721,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 412,
+    "printed_page": "422",
+    "section": "29. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_01458",
+    "score": 4.819864,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 340,
+    "printed_page": "354",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY24_00974",
+    "score": 4.269844,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 218,
+    "printed_page": "228",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Wipro_FY25_01456",
+    "score": 4.815931,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 340,
+    "printed_page": "354",
+    "section": "30. EARNINGS PER EQUITY SHARE"
+   }
+  ],
+  "retrieval_s": 2.41,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 45.77,
+  "usage": {
+   "prompt_tokens": 2852,
+   "completion_tokens": 123
+  },
+  "answer": "Wipro's profit attributable to equity holders grew by 18.92% from FY24 to FY25 [Wipro FY25, p. 40].",
+  "value": 18.92,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "40",
+    "pdf_page": 28,
+    "label": "Wipro FY25, p. 40"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 18.92 vs 18.92",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.43
+ },
+ {
+  "id": "q51",
+  "type": "calculation",
+  "question": "What was TCS's FY25 revenue per employee, using consolidated revenue and year-end headcount?",
+  "expected": 42.0,
+  "expected_unit": "INR lakh",
+  "lookups": [
+   {
+    "query": "What was TCS's FY25 revenue per employee, using consolidated revenue and year-end headcount?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY25_00245",
+    "score": 5.195069,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "TCS_FY25_00996",
+    "score": 4.048909,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 231,
+    "printed_page": "228",
+    "section": "Information about major customers"
+   },
+   {
+    "id": "TCS_FY25_00745_g1",
+    "score": 3.646892,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 182,
+    "printed_page": "179",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 3.230562,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY25_00922",
+    "score": 3.042634,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 217,
+    "printed_page": "214",
+    "section": "12) Revenue recognition"
+   },
+   {
+    "id": "TCS_FY25_00921",
+    "score": 2.992429,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 217,
+    "printed_page": "214",
+    "section": "12) Revenue recognition"
+   },
+   {
+    "id": "TCS_FY25_00061",
+    "score": 2.903179,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "TCS Value Creation and Distribution (FY 2021 - 25) 1"
+   },
+   {
+    "id": "TCS_FY25_00912",
+    "score": 2.744348,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 215,
+    "printed_page": "212",
+    "section": "12) Revenue recognition"
+   }
+  ],
+  "retrieval_s": 1.36,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.33,
+  "usage": {
+   "prompt_tokens": 2033,
+   "completion_tokens": 43
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.5,
+  "wall_s": 1.37
+ },
+ {
+  "id": "q52",
+  "type": "calculation",
+  "question": "What was Infosys's FY25 free cash flow as a percentage of net profit?",
+  "expected": 129.2,
+  "expected_unit": "%",
+  "lookups": [
+   {
+    "query": "What was Infosys's FY25 free cash flow as a percentage of net profit?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00116",
+    "score": 6.31595,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Revenue growth"
+   },
+   {
+    "id": "Infosys_FY25_00192",
+    "score": 6.126995,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 35,
+    "printed_page": "63",
+    "section": "Note:"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 6.099764,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "Infosys_FY25_01380",
+    "score": 5.799206,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 309,
+    "printed_page": "337",
+    "section": "Capital allocation policy"
+   },
+   {
+    "id": "Infosys_FY25_00185",
+    "score": 5.796757,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 33,
+    "printed_page": "61",
+    "section": "Capital Allocation Policy"
+   },
+   {
+    "id": "Infosys_FY25_01011",
+    "score": 5.764203,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 230,
+    "printed_page": "258",
+    "section": "Capital allocation policy"
+   },
+   {
+    "id": "Infosys_FY25_00121",
+    "score": 5.38318,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "44-45",
+    "section": "Distribution of value created through Capital Allocation Policy"
+   },
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 5.185932,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   }
+  ],
+  "retrieval_s": 1.18,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 35.36,
+  "usage": {
+   "prompt_tokens": 2387,
+   "completion_tokens": 97
+  },
+  "answer": "Infosys's FY25 free cash flow conversion was 129.2% of net profit [Infosys FY25, pp. 28-29].",
+  "value": 129.2,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 129.2 vs 129.2",
+  "cited": 0.5,
+  "in_prompt": 0.5,
+  "wall_s": 1.2
+ },
+ {
+  "id": "q53",
+  "type": "cross_year",
+  "question": "By how many percentage points did TCS's IT services attrition change from FY24 to FY25?",
+  "expected": 0.8,
+  "expected_unit": "percentage points",
+  "lookups": [
+   {
+    "query": "By how many percentage points did TCS's IT services attrition change from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By how many percentage points did TCS's IT services attrition change from FY24 to FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "TCS_FY24_00028",
+    "score": 3.591416,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 9,
+    "printed_page": "9",
+    "section": "Building a Skilled Workforce"
+   },
+   {
+    "id": "TCS_FY25_00030",
+    "score": 3.994294,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 14,
+    "printed_page": "11",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "TCS_FY24_00015",
+    "score": 0.712452,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 6,
+    "printed_page": "6",
+    "section": "Dear Shareholder,"
+   },
+   {
+    "id": "TCS_FY25_00324",
+    "score": 3.794189,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 86,
+    "printed_page": "83",
+    "section": "Employee Retention"
+   },
+   {
+    "id": "TCS_FY24_01353",
+    "score": 0.428385,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 322,
+    "printed_page": "322",
+    "section": "Substantive financial or strategic impact of Risk Assessment:"
+   },
+   {
+    "id": "TCS_FY25_00066",
+    "score": 3.714287,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 25,
+    "printed_page": "22",
+    "section": "Fresher Hiring"
+   },
+   {
+    "id": "TCS_FY24_00037",
+    "score": -0.280494,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 11,
+    "printed_page": "11",
+    "section": "(no heading)"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 3.610012,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "TCS_FY24_00449",
+    "score": -0.351951,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 128,
+    "printed_page": "128",
+    "section": "II. Products/services 5"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 2.565852,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "TCS_FY24_00001",
+    "score": -0.601866,
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "pdf_page": 2,
+    "printed_page": "",
+    "section": "About TCS"
+   },
+   {
+    "id": "TCS_FY25_00036",
+    "score": 1.07257,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "12",
+    "section": "TCS has become the second global IT services brand to surpass US$20 billion"
+   }
+  ],
+  "retrieval_s": 2.39,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.34,
+  "usage": {
+   "prompt_tokens": 3007,
+   "completion_tokens": 131
+  },
+  "answer": "TCS's IT services attrition increased by 0.8 percentage points from FY24 (12.5%) to FY25 (13.3%) [TCS FY24, p. 9; TCS FY25, p. 11].",
+  "value": 0.8,
+  "unit": "percentage points",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY24",
+    "printed_page": "9",
+    "pdf_page": 9,
+    "label": "TCS FY24, p. 9"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "11",
+    "pdf_page": 14,
+    "label": "TCS FY25, p. 11"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got 0.8 vs 0.8",
+  "cited": 0.5,
+  "in_prompt": 1.0,
+  "wall_s": 2.41
+ },
+ {
+  "id": "q54",
+  "type": "cross_year",
+  "question": "By how many percentage points did Infosys's voluntary attrition change from FY24 to FY25?",
+  "expected": 1.5,
+  "expected_unit": "percentage points",
+  "lookups": [
+   {
+    "query": "By how many percentage points did Infosys's voluntary attrition change from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By how many percentage points did Infosys's voluntary attrition change from FY24 to FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY24_00649",
+    "score": 0.679265,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 133,
+    "printed_page": "160",
+    "section": "22. Turnover rate* for permanent employees and workers (Disclose trends for the past 3 years)"
+   },
+   {
+    "id": "Infosys_FY25_00643",
+    "score": 1.227426,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 135,
+    "printed_page": "163",
+    "section": "22. Turnover rate* for permanent employees and workers (Disclose trends for the past 3 years)"
+   },
+   {
+    "id": "Infosys_FY24_00377",
+    "score": 0.399698,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 72,
+    "printed_page": "99",
+    "section": "Business segments - Consolidated"
+   },
+   {
+    "id": "Infosys_FY25_00789",
+    "score": 1.014279,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 174,
+    "printed_page": "202",
+    "section": "4. Percentage of input material (inputs to total inputs by value) sourced from suppliers"
+   },
+   {
+    "id": "Infosys_FY24_00389",
+    "score": 0.14888,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 73,
+    "printed_page": "100",
+    "section": "Ratios where there has been a significant change from fiscal 2023 to fiscal 2024"
+   },
+   {
+    "id": "Infosys_FY25_00787",
+    "score": 0.751657,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 173,
+    "printed_page": "201",
+    "section": "4. Percentage of input material (inputs to total inputs by value) sourced from suppliers"
+   },
+   {
+    "id": "Infosys_FY24_00080",
+    "score": -1.028843,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Carbon neutral for 5 years in a row"
+   },
+   {
+    "id": "Infosys_FY25_01279",
+    "score": -0.021633,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 292,
+    "printed_page": "320",
+    "section": "Impairment"
+   },
+   {
+    "id": "Infosys_FY24_00390",
+    "score": -1.622559,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 73,
+    "printed_page": "100",
+    "section": "Ratios where there has been a significant change from fiscal 2023 to fiscal 2024"
+   },
+   {
+    "id": "Infosys_FY25_00368",
+    "score": -0.382516,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "Cost of sales"
+   },
+   {
+    "id": "Infosys_FY24_00542",
+    "score": -2.374475,
+    "company": "Infosys",
+    "fiscal_year": "FY24",
+    "pdf_page": 107,
+    "printed_page": "134",
+    "section": "Note:"
+   },
+   {
+    "id": "Infosys_FY25_01440",
+    "score": -1.250936,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 318,
+    "printed_page": "346",
+    "section": "Accounting policy"
+   }
+  ],
+  "retrieval_s": 2.43,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 37.21,
+  "usage": {
+   "prompt_tokens": 2140,
+   "completion_tokens": 96
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.44
+ },
+ {
+  "id": "q55",
+  "type": "cross_year",
+  "question": "By how many employees did Wipro's permanent headcount change from March 31, 2024 to March 31, 2025?",
+  "expected": -708,
+  "expected_unit": "employees",
+  "lookups": [
+   {
+    "query": "By how many employees did Wipro's permanent headcount change from March 31, 2024 to March 31, 2025?",
+    "company": "Wipro",
+    "fiscal_year": "FY24"
+   },
+   {
+    "query": "By how many employees did Wipro's permanent headcount change from March 31, 2024 to March 31, 2025?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Wipro_FY24_00457",
+    "score": 5.821829,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 105,
+    "printed_page": "115",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY25_00125",
+    "score": 6.656283,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 29,
+    "printed_page": "41",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY24_01416",
+    "score": 5.09996,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 313,
+    "printed_page": "323",
+    "section": "31. EMPLOYEE STOCK INCENTIVE PLAN"
+   },
+   {
+    "id": "Wipro_FY25_00123",
+    "score": 6.249351,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY24_00141",
+    "score": 4.862301,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 40,
+    "printed_page": "50",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2024 and 2023"
+   },
+   {
+    "id": "Wipro_FY25_00124",
+    "score": 6.235816,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 29,
+    "printed_page": "41",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   },
+   {
+    "id": "Wipro_FY24_01899",
+    "score": 4.075094,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 431,
+    "printed_page": "441",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY25_00478",
+    "score": 5.701756,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 117,
+    "printed_page": "131",
+    "section": "Notes:"
+   },
+   {
+    "id": "Wipro_FY24_00961",
+    "score": 4.055206,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 216,
+    "printed_page": "226",
+    "section": "For the year ended March 31, 2024"
+   },
+   {
+    "id": "Wipro_FY25_00116",
+    "score": 5.181963,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Wipro_FY24_00153",
+    "score": 3.878479,
+    "company": "Wipro",
+    "fiscal_year": "FY24",
+    "pdf_page": 43,
+    "printed_page": "53",
+    "section": "\u0007IT Products Results of Operations for the Years Ended March 31, 2024 and 2023"
+   },
+   {
+    "id": "Wipro_FY25_00115",
+    "score": 4.777378,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   }
+  ],
+  "retrieval_s": 2.21,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 0.55,
+  "usage": {
+   "prompt_tokens": 3489,
+   "completion_tokens": 120
+  },
+  "answer": "Wipro's permanent headcount decreased by 708 employees from March 31, 2024 to March 31, 2025 [Wipro FY25, p. 131].",
+  "value": -708,
+  "unit": "employees",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "131",
+    "pdf_page": 117,
+    "label": "Wipro FY25, p. 131"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "got -708 vs -708",
+  "cited": 1.0,
+  "in_prompt": 1.0,
+  "wall_s": 2.23
+ },
+ {
+  "id": "q56",
+  "type": "cross_company",
+  "question": "Which of Infosys, TCS and Wipro had the highest consolidated revenue growth in FY25?",
+  "expected": "Infosys (6.06%) > TCS (5.99%) > Wipro (-0.75%)",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Which of Infosys had the highest consolidated revenue growth in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of TCS had the highest consolidated revenue growth in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of Wipro had the highest consolidated revenue growth in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 6.724594,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 5.664715,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_01969",
+    "score": 4.52637,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 463,
+    "printed_page": "477",
+    "section": "33. SEGMENT INFORMATION"
+   },
+   {
+    "id": "Infosys_FY25_00380",
+    "score": 4.019912,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 75,
+    "printed_page": "103",
+    "section": "Business segments - Consolidated"
+   },
+   {
+    "id": "TCS_FY25_00061",
+    "score": 4.590838,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "TCS Value Creation and Distribution (FY 2021 - 25) 1"
+   },
+   {
+    "id": "Wipro_FY25_00097",
+    "score": 3.952056,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 21,
+    "printed_page": "33",
+    "section": "IT Products"
+   },
+   {
+    "id": "Infosys_FY25_00086",
+    "score": 3.872288,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 4.30358,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 3.607032,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 3.036101,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "TCS_FY25_00028",
+    "score": 3.510074,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 2.962784,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   }
+  ],
+  "retrieval_s": 3.58,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 37.69,
+  "usage": {
+   "prompt_tokens": 3102,
+   "completion_tokens": 146
+  },
+  "answer": "Infosys recorded the highest consolidated revenue growth in FY 25 at 6.1% YoY, compared with TCS’s 6.0% and Wipro’s 2.3% decline [Infosys FY25, pp. 28-29; TCS FY25, p. 68; Wipro FY25, p. 30].",
+  "value": 6.1,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "printed_page": "28-29",
+    "pdf_page": 15,
+    "label": "Infosys FY25, pp. 28-29"
+   },
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "68",
+    "pdf_page": 71,
+    "label": "TCS FY25, p. 68"
+   },
+   {
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "printed_page": "30",
+    "pdf_page": 18,
+    "label": "Wipro FY25, p. 30"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": false,
+  "why": "grader: The candidate incorrectly states Wipro's revenue growth as a 2.3% decline, whereas the reference answer indicates a -0.75% decline.",
+  "cited": 0.0,
+  "in_prompt": 0.0,
+  "wall_s": 3.6
+ },
+ {
+  "id": "q57",
+  "type": "cross_company",
+  "question": "Rank Infosys, TCS and Wipro by FY25 revenue per employee.",
+  "expected": "Infosys (INR 50.4 lakh) > TCS (INR 42.0 lakh) > Wipro (INR 38.2 lakh)",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Rank Infosys by FY25 revenue per employee.",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Rank TCS by FY25 revenue per employee.",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Rank Wipro by FY25 revenue per employee.",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00368",
+    "score": 4.301391,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "Cost of sales"
+   },
+   {
+    "id": "TCS_FY25_01224",
+    "score": 3.598299,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "283",
+    "section": "10) Revenue recognition"
+   },
+   {
+    "id": "Wipro_FY25_00078",
+    "score": 6.295448,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "27",
+    "section": "YEAR AT A GLANCE"
+   },
+   {
+    "id": "Infosys_FY25_00114",
+    "score": 3.960105,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 22,
+    "printed_page": "42-43",
+    "section": "Value creation model"
+   },
+   {
+    "id": "TCS_FY25_00345",
+    "score": 3.504966,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 90,
+    "printed_page": "87",
+    "section": "Revenue by Geography"
+   },
+   {
+    "id": "Wipro_FY25_00115",
+    "score": 4.876929,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Infosys_FY25_01530",
+    "score": 3.820109,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 331,
+    "printed_page": "359",
+    "section": "2.22.4 Employee benefit costs include"
+   },
+   {
+    "id": "TCS_FY25_00338",
+    "score": 3.365418,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Financial Performance Overview"
+   },
+   {
+    "id": "Wipro_FY25_00484",
+    "score": 4.489748,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 119,
+    "printed_page": "133",
+    "section": "A) Top 10 employees in terms of salary drawn during the financial year 2024-25"
+   },
+   {
+    "id": "Infosys_FY25_01223_g1",
+    "score": 3.802763,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 276,
+    "printed_page": "304",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00388_g1",
+    "score": 3.343407,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 97,
+    "printed_page": "94",
+    "section": "Ratio Analysis - 10 years"
+   },
+   {
+    "id": "Wipro_FY25_00123",
+    "score": 4.417537,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
+   }
+  ],
+  "retrieval_s": 3.65,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 22.25,
+  "usage": {
+   "prompt_tokens": 4868,
+   "completion_tokens": 295
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.16666666666666666,
+  "wall_s": 3.66
+ },
+ {
+  "id": "q58",
+  "type": "cross_company",
+  "question": "Which of the three companies had the highest growth in profit attributable to shareholders in FY25?",
+  "expected": "Wipro (18.92%) > TCS (5.76%) > Infosys (1.83%)",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Which of Infosys had the highest growth in profit attributable to shareholders in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of TCS had the highest growth in profit attributable to shareholders in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which of Wipro had the highest growth in profit attributable to shareholders in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 4.296671,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 6.255466,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_00119",
+    "score": 3.943483,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 28,
+    "printed_page": "40",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 4.17463,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "TCS_FY25_00063",
+    "score": 4.184522,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 24,
+    "printed_page": "21",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "Wipro_FY25_01126_g2",
+    "score": 2.191362,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 273,
+    "printed_page": "287",
+    "section": "Consolidated Statements of Profit and Loss"
+   },
+   {
+    "id": "Infosys_FY25_01224",
+    "score": 2.34003,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 277,
+    "printed_page": "305",
+    "section": "Consolidated Statement of Profit and Loss"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 3.457552,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_01883",
+    "score": 1.73202,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 443,
+    "printed_page": "457",
+    "section": "28. EARNINGS PER EQUITY SHARE"
+   },
+   {
+    "id": "Infosys_FY25_01532",
+    "score": 2.086301,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 332,
+    "printed_page": "360",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00338",
+    "score": 2.959237,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Financial Performance Overview"
+   },
+   {
+    "id": "Wipro_FY25_00194",
+    "score": 1.7276,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Reasons for Significant Changes"
+   }
+  ],
+  "retrieval_s": 3.66,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 36.31,
+  "usage": {
+   "prompt_tokens": 3001,
+   "completion_tokens": 66
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": false,
+  "why": "false refusal: model found no answer in the sources",
+  "cited": 0.0,
+  "in_prompt": 0.6666666666666666,
+  "wall_s": 3.68
+ },
+ {
+  "id": "q59",
+  "type": "cross_company",
+  "question": "Which company reported the highest operating margin in FY25?",
+  "expected": "TCS (24.3%); Infosys 21.1%; Wipro IT services 17.1%",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "Which Infosys reported the highest operating margin in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which TCS reported the highest operating margin in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "Which Wipro reported the highest operating margin in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00086",
+    "score": 5.4755,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 17,
+    "printed_page": "32-33",
+    "section": "Letter to the Shareholder Performance overview"
+   },
+   {
+    "id": "TCS_FY25_00062",
+    "score": 6.339752,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 23,
+    "printed_page": "20",
+    "section": "Operating Profit Trend"
+   },
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 4.527287,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Infosys_FY25_00078",
+    "score": 4.467248,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Notes:"
+   },
+   {
+    "id": "TCS_FY25_00025",
+    "score": 5.381769,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 12,
+    "printed_page": "9",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 4.38437,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Infosys_FY25_00076",
+    "score": 4.268363,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "28-29",
+    "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
+   },
+   {
+    "id": "TCS_FY25_00029",
+    "score": 4.920602,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 13,
+    "printed_page": "10",
+    "section": "Dear Shareholders,"
+   },
+   {
+    "id": "Wipro_FY25_00193",
+    "score": 3.865802,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 47,
+    "printed_page": "61",
+    "section": "Key Ratios"
+   },
+   {
+    "id": "Infosys_FY25_00159",
+    "score": 2.827946,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "52-53",
+    "section": "Pushing the boundaries of energy efficiency"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 3.978974,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_00134",
+    "score": 2.916803,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 31,
+    "printed_page": "43",
+    "section": "Operating Results of the IT Products Segment are as follows:"
+   }
+  ],
+  "retrieval_s": 3.68,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 21.36,
+  "usage": {
+   "prompt_tokens": 3498,
+   "completion_tokens": 109
+  },
+  "answer": "TCS reported the highest operating margin in FY25 at 24.3% [TCS FY25, p. 20].",
+  "value": 24.3,
+  "unit": "%",
+  "not_found": false,
+  "citations": [
+   {
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "printed_page": "20",
+    "pdf_page": 23,
+    "label": "TCS FY25, p. 20"
+   }
+  ],
+  "invalid_markers": [],
+  "uncited": false,
+  "correct": true,
+  "why": "grader: The candidate correctly identifies TCS as the company with the highest operating margin and provides the accurate figure of 24.3%, matching the key facts in the reference answer.",
+  "cited": 0.3333333333333333,
+  "in_prompt": 1.0,
+  "wall_s": 3.71
+ },
+ {
+  "id": "q60",
+  "type": "not_found",
+  "question": "What was Accenture's revenue in FY25?",
+  "expected": "Not found in the reports",
+  "expected_unit": "text",
+  "lookups": [
+   {
+    "query": "What was Accenture's revenue in FY25?",
+    "company": "Infosys",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "What was Accenture's revenue in FY25?",
+    "company": "TCS",
+    "fiscal_year": "FY25"
+   },
+   {
+    "query": "What was Accenture's revenue in FY25?",
+    "company": "Wipro",
+    "fiscal_year": "FY25"
+   }
+  ],
+  "sources": [
+   {
+    "id": "Infosys_FY25_00367",
+    "score": 0.503623,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "TCS_FY25_00245",
+    "score": 2.559693,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 71,
+    "printed_page": "68",
+    "section": "4. Company's performance"
+   },
+   {
+    "id": "Wipro_FY25_00087",
+    "score": 0.7336,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 18,
+    "printed_page": "30",
+    "section": "Navigating a Shifting Environment"
+   },
+   {
+    "id": "Infosys_FY25_00366",
+    "score": 0.192611,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 73,
+    "printed_page": "101",
+    "section": "1. Revenue"
+   },
+   {
+    "id": "TCS_FY25_01224",
+    "score": 1.551538,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 286,
+    "printed_page": "283",
+    "section": "10) Revenue recognition"
+   },
+   {
+    "id": "Wipro_FY25_00080",
+    "score": 0.506729,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 16,
+    "printed_page": "28",
+    "section": "Dear Stakeholders,"
+   },
+   {
+    "id": "Infosys_FY25_01460",
+    "score": -0.079399,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 321,
+    "printed_page": "349",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_01234",
+    "score": 1.265403,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 288,
+    "printed_page": "285",
+    "section": "10) Revenue recognition"
+   },
+   {
+    "id": "Wipro_FY25_00114",
+    "score": -0.12862,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 27,
+    "printed_page": "39",
+    "section": "Financial Performance"
+   },
+   {
+    "id": "Infosys_FY25_01089",
+    "score": -0.290766,
+    "company": "Infosys",
+    "fiscal_year": "FY25",
+    "pdf_page": 242,
+    "printed_page": "270",
+    "section": "Accounting policy"
+   },
+   {
+    "id": "TCS_FY25_00339",
+    "score": 1.118421,
+    "company": "TCS",
+    "fiscal_year": "FY25",
+    "pdf_page": 89,
+    "printed_page": "86",
+    "section": "Analysis of revenue growth and margin performance"
+   },
+   {
+    "id": "Wipro_FY25_00078",
+    "score": -0.695112,
+    "company": "Wipro",
+    "fiscal_year": "FY25",
+    "pdf_page": 15,
+    "printed_page": "27",
+    "section": "YEAR AT A GLANCE"
+   }
+  ],
+  "retrieval_s": 3.58,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cached": true,
+  "llm_s": 24.91,
+  "usage": {
+   "prompt_tokens": 2865,
+   "completion_tokens": 43
+  },
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "model found no answer in the sources",
+  "correct": true,
+  "why": "refused",
+  "cited": null,
+  "in_prompt": null,
+  "wall_s": 3.59
+ },
+ {
+  "id": "q61",
+  "type": "not_found",
+  "question": "What revenue did Wipro report for the quarter ended December 31, 2025?",
+  "expected": "Not found in the reports",
+  "expected_unit": "text",
+  "lookups": [],
+  "sources": [],
+  "retrieval_s": 0.0,
+  "provider": null,
+  "model": null,
+  "cached": null,
+  "answer": "Not found in the reports",
+  "value": null,
+  "unit": null,
+  "not_found": true,
+  "citations": [],
+  "invalid_markers": [],
+  "uncited": false,
+  "reason": "no report covers the question",
+  "correct": true,
+  "why": "refused",
+  "cited": null,
+  "in_prompt": null,
+  "wall_s": 0.0
+ }
+]
