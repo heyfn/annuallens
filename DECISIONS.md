@@ -1136,7 +1136,7 @@ Each entry: what was chosen, the alternatives, and why.
   inserted chunk shifts every later id in that report. The incremental index update (29),
   keyed on id, then re-embeds nearly all documents: about 45 minutes here for a 0.7%
   change in chunks. Content-based ids (a hash of page and text) would re-embed only the
-  300 changed ones. Not done now, because it changes every id the eval results refer to.
+  300 changed ones. Done next, in 48.
 - **Retrieval after the rebuild** (61-question set, agent-style, filtered; 84 sources, so one
   source is 1.2 points):
 
@@ -1158,6 +1158,52 @@ Each entry: what was chosen, the alternatives, and why.
 - **Effect on the LLM evals:** the cached Phase 3 and Phase 4 answers were made against the
   old index. Questions whose retrieved passages change will miss the cache and need new
   requests. For a fair comparison, both systems must be rerun on the new index.
+
+### 48. Content-based chunk ids
+- **Chosen:** `<Company>_<FY>_p<pdf page>_<10 hex chars of SHA-1 of type + text>`, e.g.
+  `TCS_FY25_p0014_…`.
+  - Identical text on the same page gets `_2`, `_3` in reading order: 7 chunks across the
+    six reports.
+  - Row groups keep `<chunk id>_g<n>`.
+- **Why:** with positional ids (`TCS_FY25_00123`), one chunk inserted early in a report
+  renumbered every later chunk.
+  - The index update (29) is keyed on id, so the picture-text fix (47) re-embedded 10,918
+    documents (33 minutes) for 300 changed chunks.
+  - Now a chunk keeps its id unless its own text changes, so a future ingestion fix
+    re-embeds only what it changed.
+  - The page is in the id for readability: an id says where to look.
+- **Not in the hash:** section, document_part and printed page. A change to those keeps the
+  id but changes the index text, whose hash (29) triggers a re-embed of that document
+  alone, or a metadata-only update.
+- **LLM cache unaffected:**
+  - Chunk ids never reach a prompt. Phase 3's passage header is company, year and page
+    label plus the index text; the agent's adds `table_id`. The index text (27) holds no
+    ids.
+  - So the cached answers stay valid as long as retrieval returns the same passages in
+    the same order.
+- **Checked:** after the rebuild, every report's chunks (apart from the id) and tables are
+  identical to before. A second index build is a no-op (0 embedded, 11,245 unchanged).
+- **But retrieval did not come back identical, and the id change is not the cause.**
+  - Agent-style hit@10 moved: hybrid 60% → 61%, MiniLM rerank 60% → 58%, +BM25 top 1
+    60% → 60%. About 19 summary lines differ, each by 1–3 sources.
+  - The cause is Chroma's HNSW index, which is approximate.
+  - Measured on 20 eval questions, over the same stored embeddings: Chroma's top 50 shares
+    49.0 of 50 documents with exact cosine search on average, and 44 for q10.
+  - Which documents it misses depends on how the graph was built. The previous index grew
+    by inserts and deletes; this one was built fresh in a new order.
+  - So rebuilding the index changes retrieval a little, and with it the LLM prompts, even
+    when no text changes. The fix (exact search) is in 49.
+- **Table ids stay positional** (`<Company>_<FY>_T0042`). They do appear in the agent's
+  prompts (`| table_id: …`, so the extract step can ask for `get_table`).
+  - Changing them now would change those prompts and lose the cached agent answers.
+  - The picture fix left every table unchanged, so they have not shifted.
+  - Risk: a future fix that adds or removes a table shifts later table ids. That changes
+    agent prompts (cache misses), but not embeddings: table_id is metadata only.
+  - If that happens, make table ids content-based in the same change.
+- **One-off cost:** every id changed once, so the index was re-embedded in full once.
+- **Alternatives:** a hash of text only (the same boilerplate on many pages would collide
+  far more often); UUIDs stored on first ingest (stable, but a rebuild from the Docling
+  cache would have to look up the old ones).
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so

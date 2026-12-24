@@ -30,8 +30,25 @@ def test_chunks_follow_headings_and_pages():
     ]
     assert "section_category" not in chunks[1]  # dropped: see DECISIONS.md
     assert all(c["type"] == "text" and c["company"] == "Wipro" for c in chunks)
-    assert [c["id"] for c in chunks] == ["Wipro_FY24_00000", "Wipro_FY24_00001", "Wipro_FY24_00002"]
+    assert [c["id"][:16] for c in chunks] == ["Wipro_FY24_p0001", "Wipro_FY24_p0002", "Wipro_FY24_p0003"]
     assert tables == []
+
+
+def test_chunk_ids_depend_on_content_not_position():
+    page2 = [{"kind": "heading", "page": 2, "text": "Risk Management"},
+             {"kind": "text", "page": 2, "text": "Currency risk is hedged with forward contracts."}]
+    before, _ = make(page2)
+    after, _ = make([{"kind": "text", "page": 1, "text": "A new chunk inserted earlier in the report."}] + page2)
+    assert after[1]["id"] == before[0]["id"]  # unchanged by the insertion before it
+    changed, _ = make([page2[0], {**page2[1], "text": "Currency risk is hedged with options."}])
+    assert changed[0]["id"] != before[0]["id"]
+
+
+def test_identical_text_on_a_page_gets_distinct_ids():
+    same = "Notes form an integral part of these financial statements."
+    chunks, _ = make([{"kind": "heading", "page": 7, "text": "A"}, {"kind": "text", "page": 7, "text": same},
+                      {"kind": "heading", "page": 7, "text": "B"}, {"kind": "text", "page": 7, "text": same}])
+    assert len({c["id"] for c in chunks}) == 2 and chunks[1]["id"] == chunks[0]["id"] + "_2"
 
 
 def test_long_text_is_split_under_limit():

@@ -1,4 +1,5 @@
 """Elements -> chunks. Chunks follow section headings and never cross a page boundary."""
+import hashlib
 import re
 from collections import Counter
 
@@ -330,6 +331,19 @@ def build_chunks(elements: list[dict], *, company: str, fiscal_year: str,
     flush()
 
     chunks = merge_short_chunks(chunks, min_chars)
-    for i, chunk in enumerate(chunks):  # ids assigned last so they stay sequential after merging
-        chunks[i] = {"id": f"{company}_{fiscal_year}_{i:05d}".replace(" ", ""), **chunk}
+    seen: dict[str, int] = {}
+    for i, chunk in enumerate(chunks):  # ids assigned last, after merging
+        base = chunk_id(company, fiscal_year, chunk)
+        seen[base] = seen.get(base, 0) + 1
+        chunks[i] = {"id": base if seen[base] == 1 else f"{base}_{seen[base]}", **chunk}
     return chunks, tables
+
+
+def chunk_id(company: str, fiscal_year: str, chunk: dict) -> str:
+    """'TCS_FY25_p0014_3f9a1c02be': report, PDF page, and a hash of the chunk's type and text.
+
+    Content-based, so a chunk keeps its id when chunks are added or removed elsewhere in the
+    report, and the vector index re-embeds only chunks whose text changed (DECISIONS 48).
+    Identical text on the same page gets _2, _3 ... in reading order."""
+    digest = hashlib.sha1(f"{chunk['type']}\n{chunk['text']}".encode("utf-8")).hexdigest()[:10]
+    return f"{company}_{fiscal_year}_p{chunk['pdf_page']:04d}_{digest}".replace(" ", "")
