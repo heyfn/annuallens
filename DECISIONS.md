@@ -846,6 +846,59 @@ Each entry: what was chosen, the alternatives, and why.
   `tenacity` for retries (installed, but the policy differs by error type, so it would save
   little).
 
+### 42. Answers: per-report lookups, numbered sources, citations resolved in code
+- **Lookups without an LLM** (`answer/query.py`):
+  - Company names (with aliases) and fiscal years ("FY25", "2024-25", "fiscal 2025",
+    "March 31, 2025", reusing the Phase 2 year parser) are read from the question.
+  - One filtered retrieval runs per (company, year) report: the same shape the retrieval
+    eval measured (33), with the default hybrid + MiniLM config.
+  - With several companies, the question is rewritten per company (37). That rewrite moved
+    from `eval/` to `retrieval/rewrite.py`, so the product and the eval share it.
+  - No company named means all three. That covers "which of the three companies", and
+    questions about unknown companies, which the model should refuse.
+  - A year with no report of its own uses the next year's report, which prints it as the
+    comparative column (FY23 → FY24). A year after the corpus (FY26) gives no lookup.
+  - The Phase 4 agent replaces this with LLM-planned sub-queries. This is the
+    deterministic baseline.
+- **Source budget:** 12 passages in total (~3k prompt tokens, under Groq's 8k tokens a
+  minute). That is 8 for one report, 6 each for two, and 4 each for three.
+  - Passages are interleaved by rank across reports, so a cap never drops one report's
+    best passage.
+  - Passages are the index text (27), so each starts with company, year, part, section
+    and, for tables, units and columns.
+- **The model never writes a page number:**
+  - Sources are numbered `[S1]…[Sn]`, and the model cites markers.
+  - `answer/citations.py` maps each marker to `Company FY, p. N` (`pp. 42-43` for a
+    spread, `PDF p. N` when printed_page is null), plus `pdf_page` for the link.
+  - Markers naming no source are dropped from the text and counted.
+  - Effect: a wrong page can only come from citing the wrong passage, never from a made-up
+    number. That is checkable, because the eval scores cited pages against the source
+    pages.
+- **JSON output:** `answer`, `value`, `unit`, `not_found`. The headline number comes as its
+  own field, so the eval grades the number itself, not a regex over prose. JSON mode is on
+  in both providers.
+- **"Not found in the reports"** comes from two places, and the text is always exactly that:
+  1. No lookup at all, i.e. the question asks about a year the corpus doesn't cover (q25,
+     q61). No LLM call.
+  2. The model sets `not_found` when the sources don't hold the answer.
+- **No reranker-score floor (measured):**
+  - Top MiniLM scores for the not-found questions that reach retrieval: 3.48 (HCLTech) and
+    2.56 (Accenture).
+  - Answerable questions go as low as 1.23 (q54), 2.25 (q23) and 2.53 (q17); the median is
+    6.66.
+  - A floor that refused the not-found two would also refuse 2–3 answerable ones, so the
+    refusal is left to the model.
+- **Prompt rules found on real output:**
+  - TCS's font prints ₹ as a backtick, and the model copied "`2,55,324". The prompt now
+    says to write INR.
+  - Consolidated is preferred unless standalone is asked.
+  - Check the year column: tables show the previous year beside the current one.
+- **Arithmetic is the LLM's in Phase 3,** on purpose. This is the "basic RAG" baseline that
+  the Phase 4 calculate tool must beat.
+- **Alternatives:** an unfiltered single retrieval (10–21 points worse hit@10, 39); letting
+  the model write citations as text (unverifiable, and it can invent pages); a score floor
+  (above).
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

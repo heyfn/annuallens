@@ -20,7 +20,6 @@ Usage:
 """
 import argparse
 import json
-import re
 import statistics
 import time
 from collections import defaultdict
@@ -28,6 +27,7 @@ from pathlib import Path
 
 from retrieval.config import BGE_RERANKER, MINILM_RERANKER, RetrievalConfig
 from retrieval.retriever import Retriever
+from retrieval.rewrite import per_company_query  # noqa: F401  (also imported by the tests from here)
 
 EVAL_DIR = Path(__file__).resolve().parent
 QUESTIONS = EVAL_DIR / "questions.json"
@@ -66,21 +66,6 @@ with the tables above; kept for the latency. Agent-style, filtered.
 | rerank minilm top30/256 | 39% | 47% | 0.26 | 2.9 s | 3.4 s |
 | rerank minilm top15/256 | 37% | 50% | 0.27 | 1.4 s | 1.5 s |
 """
-
-COMPANY = r"(?:Infosys|TCS|Wipro)"
-COMPANY_LIST = re.compile(rf"\b{COMPANY}(?:\s*,\s*{COMPANY})*,?\s+and\s+{COMPANY}\b"
-                          r"|\bthe three companies\b|(?<=[Ww]hich )company\b")
-
-
-def per_company_query(question: str, company: str) -> str:
-    """'Compare the attrition rates of Infosys, TCS and Wipro for FY25.' ->
-    'Compare the attrition rates of TCS for FY25.'
-    'Which company reported the highest operating margin?' -> 'Which TCS reported ...'"""
-    rewritten = COMPANY_LIST.sub(company, question)
-    if rewritten == question:
-        raise ValueError(f"no list of companies to replace in: {question!r}")
-    return rewritten
-
 
 def source_key(s: dict) -> tuple:
     return (s["company"], s["fiscal_year"], s["pdf_page"])
