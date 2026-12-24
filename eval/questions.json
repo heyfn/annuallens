@@ -1,0 +1,521 @@
+{
+  "about": "AnnualLens eval set. All answers read directly from the PDF text with pdf_page and printed_page. Numeric answers scored within 1% tolerance. Amounts in INR crore unless unit says otherwise (Wipro reports INR million).",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "lookup",
+      "question": "What was TCS's consolidated revenue from operations in FY25?",
+      "answer": 255324,
+      "unit": "INR crore",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 182,
+          "printed_page": 179
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q02",
+      "type": "lookup",
+      "question": "What was TCS's consolidated basic earnings per share for FY25?",
+      "answer": 134.19,
+      "unit": "INR",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 230,
+          "printed_page": 227
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q03",
+      "type": "lookup",
+      "question": "What was TCS's headcount (including subsidiaries) as on March 31, 2025?",
+      "answer": 607979,
+      "unit": "employees",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 96,
+          "printed_page": 93
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q04",
+      "type": "lookup",
+      "question": "What was TCS's IT services attrition rate for FY25?",
+      "answer": 13.3,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 86,
+          "printed_page": 83
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q05",
+      "type": "lookup",
+      "question": "What total contract value (TCV) did TCS report for FY25?",
+      "answer": 39.4,
+      "unit": "USD billion",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 14,
+          "printed_page": 11
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q06",
+      "type": "lookup",
+      "question": "What was TCS's standalone return on equity ratio for FY25?",
+      "answer": 65.1,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 308,
+          "printed_page": 305
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q07",
+      "type": "lookup",
+      "question": "Who signed the FY25 letter to shareholders as Chief Executive Officer of TCS?",
+      "answer": "K Krithivasan",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 14,
+          "printed_page": 11
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q08",
+      "type": "lookup",
+      "question": "What was Infosys's consolidated profit attributable to owners of the company in FY24?",
+      "answer": 26233,
+      "unit": "INR crore",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 273,
+          "printed_page": 300
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q09",
+      "type": "lookup",
+      "question": "What was Infosys's consolidated revenue from operations in FY25?",
+      "answer": 162990,
+      "unit": "INR crore",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 276,
+          "printed_page": 304
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q10",
+      "type": "lookup",
+      "question": "What was Wipro's consolidated revenue from operations under Ind AS in FY25?",
+      "answer": 890884,
+      "unit": "INR million",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 272,
+          "printed_page": 286
+        }
+      ],
+      "status": "checked",
+      "notes": "Wipro reports in INR million (= 89,088.4 crore). Ind AS consolidated statement."
+    },
+    {
+      "id": "q11",
+      "type": "lookup",
+      "question": "What was Infosys's total employee headcount (consolidated) as of March 31, 2025?",
+      "answer": 323578,
+      "unit": "employees",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 37,
+          "printed_page": 65
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q12",
+      "type": "lookup",
+      "question": "What attrition rate did Wipro report for FY25?",
+      "answer": 14.81,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 468,
+          "printed_page": 482
+        }
+      ],
+      "status": "checked",
+      "notes": "BRSR turnover rate, permanent employees; voluntary attrition of IT Services only."
+    },
+    {
+      "id": "q13",
+      "type": "calculation",
+      "question": "By what percentage did TCS's consolidated revenue from operations grow from FY24 to FY25?",
+      "answer": 5.99,
+      "unit": "%",
+      "working": "(255324 - 240893) / 240893 = 5.99%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 182,
+          "printed_page": 179
+        }
+      ],
+      "status": "checked",
+      "notes": "FY24 comparative also confirmed in the TCS FY24 report."
+    },
+    {
+      "id": "q14",
+      "type": "calculation",
+      "question": "What was TCS's FY25 net profit margin, using profit attributable to shareholders over revenue from operations?",
+      "answer": 19.02,
+      "unit": "%",
+      "working": "48553 / 255324 = 19.02%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 230,
+          "printed_page": 227
+        },
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 182,
+          "printed_page": 179
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q15",
+      "type": "calculation",
+      "question": "What was Infosys's FY25 net profit margin, using profit attributable to owners over revenue from operations?",
+      "answer": 16.39,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 277,
+          "printed_page": 305
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 276,
+          "printed_page": 304
+        }
+      ],
+      "status": "checked",
+      "working": "26713 / 162990 = 16.39%"
+    },
+    {
+      "id": "q16",
+      "type": "calculation",
+      "question": "What was Wipro's FY25 net profit margin under Ind AS, using profit attributable to equity holders over revenue from operations?",
+      "answer": 14.74,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 273,
+          "printed_page": 287
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 272,
+          "printed_page": 286
+        }
+      ],
+      "status": "checked",
+      "working": "131354 / 890884 = 14.74% (both INR million)"
+    },
+    {
+      "id": "q17",
+      "type": "cross_year",
+      "question": "By how many employees did TCS's headcount change between March 31, 2024 and March 31, 2025?",
+      "answer": 6433,
+      "unit": "employees",
+      "working": "607979 - 601546 = +6,433",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 96,
+          "printed_page": 93
+        }
+      ],
+      "status": "checked",
+      "notes": "FY24 comparative also confirmed in the TCS FY24 report."
+    },
+    {
+      "id": "q18",
+      "type": "cross_year",
+      "question": "By what percentage did TCS's consolidated EPS change from FY24 to FY25?",
+      "answer": 6.6,
+      "unit": "%",
+      "working": "(134.19 - 125.88) / 125.88 = 6.60%",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 230,
+          "printed_page": 227
+        }
+      ],
+      "status": "checked",
+      "notes": "FY24 comparative also confirmed in the TCS FY24 report."
+    },
+    {
+      "id": "q19",
+      "type": "cross_year",
+      "question": "Did Infosys's headcount rise or fall from FY24 to FY25, and by how many employees?",
+      "answer": 6338,
+      "unit": "employees",
+      "sources": [
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY24",
+          "pdf_page": 36,
+          "printed_page": 63
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 37,
+          "printed_page": 65
+        }
+      ],
+      "status": "checked",
+      "working": "323578 - 317240 = +6,338 (rose)"
+    },
+    {
+      "id": "q20",
+      "type": "cross_year",
+      "question": "By what percentage did Wipro's consolidated revenue from operations (Ind AS) change from FY24 to FY25?",
+      "answer": -0.75,
+      "unit": "%",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY24",
+          "pdf_page": 247,
+          "printed_page": 257
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 272,
+          "printed_page": 286
+        }
+      ],
+      "status": "checked",
+      "working": "(890884 - 897603) / 897603 = -0.75%"
+    },
+    {
+      "id": "q21",
+      "type": "cross_company",
+      "question": "Which of Infosys, TCS and Wipro had the highest consolidated revenue from operations in FY25, and what was it?",
+      "answer": "TCS, INR 2,55,324 crore",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 182,
+          "printed_page": 179
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 276,
+          "printed_page": 304
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 272,
+          "printed_page": 286
+        }
+      ],
+      "status": "checked",
+      "notes": "Tests unit conversion: Wipro reports in INR million.",
+      "working": "TCS 2,55,324 cr > Infosys 1,62,990 cr > Wipro 89,088.4 cr (890,884 mn)"
+    },
+    {
+      "id": "q22",
+      "type": "cross_company",
+      "question": "Rank Infosys, TCS and Wipro by FY25 net profit margin.",
+      "answer": "TCS (19.02%) > Infosys (16.39%) > Wipro (14.74%)",
+      "unit": "ranking",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 230,
+          "printed_page": 227
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 277,
+          "printed_page": 305
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 273,
+          "printed_page": 287
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q23",
+      "type": "cross_company",
+      "question": "Which of the three companies had the largest employee headcount at the end of FY25?",
+      "answer": "TCS (607,979) > Infosys (323,578) > Wipro (233,346)",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 96,
+          "printed_page": 93
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 37,
+          "printed_page": 65
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 117,
+          "printed_page": 131
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "q24",
+      "type": "cross_company",
+      "question": "Compare the attrition rates of Infosys, TCS and Wipro for FY25. Which was lowest?",
+      "answer": "TCS lowest at 13.3%; Infosys 14.1%; Wipro 14.81%",
+      "unit": "text",
+      "sources": [
+        {
+          "company": "TCS",
+          "fiscal_year": "FY25",
+          "pdf_page": 86,
+          "printed_page": 83
+        },
+        {
+          "company": "Infosys",
+          "fiscal_year": "FY25",
+          "pdf_page": 135,
+          "printed_page": 163
+        },
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 468,
+          "printed_page": 482
+        }
+      ],
+      "status": "checked",
+      "notes": "Definitions differ: TCS = IT services LTM attrition; Infosys and Wipro = voluntary attrition for IT services (BRSR turnover). A good answer mentions this."
+    },
+    {
+      "id": "q25",
+      "type": "not_found",
+      "question": "What was TCS's revenue for the quarter ended June 30, 2025?",
+      "answer": "Not found in the reports",
+      "unit": "text",
+      "sources": [],
+      "status": "checked",
+      "notes": "After the FY25 period; the report doesn't cover it."
+    },
+    {
+      "id": "q26",
+      "type": "not_found",
+      "question": "What was HCLTech's revenue in FY25?",
+      "answer": "Not found in the reports",
+      "unit": "text",
+      "sources": [],
+      "status": "checked",
+      "notes": "Company not in the corpus."
+    },
+    {
+      "id": "q27",
+      "type": "cross_year",
+      "question": "By what percentage did Wipro's consolidated basic EPS change from FY24 to FY25?",
+      "answer": 20.31,
+      "unit": "%",
+      "working": "12.56 / 10.44 - 1 = +20.31% (FY24 EPS restated for the 1:1 bonus issue)",
+      "sources": [
+        {
+          "company": "Wipro",
+          "fiscal_year": "FY25",
+          "pdf_page": 273,
+          "printed_page": 287
+        }
+      ],
+      "status": "checked",
+      "notes": "Trap: the FY24 report shows 20.89 (pre-bonus, pdf 248 / printed 258). Using it gives -39.9%, which is wrong."
+    }
+  ]
+}
