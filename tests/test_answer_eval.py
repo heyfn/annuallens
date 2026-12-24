@@ -65,3 +65,13 @@ def test_source_hits():
                         {"company": "TCS", "fiscal_year": "FY25", "pdf_page": 96}])
     assert source_hits(q, r) == {"cited": 0.5, "in_prompt": 1.0}
     assert source_hits({"sources": []}, r) == {"cited": None, "in_prompt": None}
+
+
+def test_output_paths_and_comparison():
+    from eval.answer_eval import QUESTIONS, compare, output_paths
+    assert output_paths(QUESTIONS, "agent")[0].name == "agent_results.md"
+    assert output_paths(QUESTIONS.parent / "heldout.json", "answer")[1].name == "heldout_answer_results.json"
+    row = {"id": "q1", "type": "lookup", "expected": 1.0, "correct": False, "not_found": True, "in_prompt": 0.0,
+           "cited": 0.0, "llm_calls": 1, "retrieval_s": 1.0, "llm_s": 0.5, "why": "false refusal"}
+    text = compare([row], [{**row, "correct": True, "not_found": False, "llm_calls": 3, "why": "got 1 vs 1"}], "T")
+    assert "| **Overall** | **0/1 (0%)** | **1/1 (100%)** |" in text and "| q1 lookup | no | yes |" in text

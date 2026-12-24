@@ -1,6 +1,6 @@
 # Answer eval (61 questions)
 
-Answerer: groq openai/gpt-oss-120b, temperature 0, one provider for the whole run. Retrieval: hybrid + MiniLM reranker, one filtered lookup per report the question names, 12 passages at most. Arithmetic by the LLM (Phase 3 baseline; no calculator yet). Numeric answers correct within 1%; text answers graded by Groq qwen3.8-27b with a fixed rubric; not-found questions correct only when refused. With 61 questions one question is 1.6 points.
+Phase 3 answerer: one filtered lookup per report the question names, hybrid + MiniLM reranker, 12 passages at most, one LLM call, arithmetic by the LLM. LLM: groq openai/gpt-oss-120b, temperature 0, one provider for the whole run. Numeric answers correct within 1%; text answers graded by Groq qwen3.8-27b with a fixed rubric; not-found questions correct only when refused. With 61 questions one question is 1.6 points.
 
 | Metric | Result |
 |---|---|
@@ -13,8 +13,9 @@ Answerer: groq openai/gpt-oss-120b, temperature 0, one provider for the whole ru
 | Source page in the prompt (retrieval) | 60% of sources |
 | Answers with no citation | 0 |
 | Markers naming no source (dropped) | 0 |
-| Median latency (retrieval + LLM) | 3.6 s |
-| Median retrieval / LLM time | 1.2 s / 0.7 s |
+| Median latency (retrieval + LLM) | 3.8 s |
+| Median retrieval / LLM time | 1.4 s / 0.7 s |
+| LLM requests per question (mean) | 1.0 |
 
 ## By question type
 

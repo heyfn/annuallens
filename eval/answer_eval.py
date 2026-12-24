@@ -14,7 +14,10 @@ One provider end to end, never a fallback: when its daily quota runs out, the ru
 writes nothing; run it again the next day and the cache supplies every answer already paid for.
 
 Usage:
-    python -m eval.answer_eval                      # Groq gpt-oss-120b, writes eval/answer_results.md
+    python -m eval.answer_eval                      # Phase 3 answerer -> eval/answer_results.md
+    python -m eval.answer_eval --system agent       # Phase 4 agent -> eval/agent_results.md,
+                                                    # plus eval/phase4_comparison.md
+    python -m eval.answer_eval --system agent --questions eval/heldout.json   # held-out set
     python -m eval.answer_eval --ids q01 q13 q25    # a few questions, no results file
 """
 import argparse
@@ -27,14 +30,13 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from agent.agent import Agent
 from agent.calculator import parse_unit
 from answer.generate import Answerer
-from llm.client import LLM, RateLimitExhausted
+from llm.client import LLM, LLMError, RateLimitExhausted
 
 EVAL_DIR = Path(__file__).resolve().parent
 QUESTIONS = EVAL_DIR / "questions.json"
-RESULTS_MD = EVAL_DIR / "answer_results.md"
-RESULTS_JSON = EVAL_DIR / "answer_results.json"
 TOLERANCE = 0.01
 GRADER = "qwen"
 TYPES = ["lookup", "calculation", "cross_year", "cross_company", "not_found"]
@@ -115,14 +117,47 @@ def source_hits(question: dict, result: dict) -> dict:
             "in_prompt": sum(k in prompt for k in keys) / len(keys)}
 
 
-def run(questions: list[dict], provider: str) -> list[dict]:
-    answerer = Answerer(llm=LLM(providers=(provider,)))
+SYSTEMS = {
+    "answer": ("Phase 3 answerer: one filtered lookup per report the question names, hybrid + MiniLM "
+               "reranker, 12 passages at most, one LLM call, arithmetic by the LLM."),
+    "agent": ("Phase 4 agent: LLM plan, one lookup per variable and report (hybrid + MiniLM + BM25 top 1), "
+              "values extracted and checked against their passages, basis and restated rules and all "
+              "arithmetic in code, answer composed from the computed values."),
+}
+
+
+def build(system: str, provider: str):
+    """The system under test and a function that warms up its models."""
+    llm = LLM(providers=(provider,))
+    if system == "agent":
+        agent = Agent(llm=llm)
+        return agent, lambda: agent.tools.retrieve("warm up", "TCS", "FY25")
+    answerer = Answerer(llm=llm)
+    return answerer, lambda: answerer.retriever.retrieve("warm up", {"company": "TCS", "fiscal_year": "FY25"})
+
+
+def failed(question: str, error: Exception) -> dict:
+    """A question whose LLM call failed for a reason other than the quota (e.g. invalid JSON)."""
+    return {"question": question, "answer": "Not found in the reports", "value": None, "unit": None,
+            "not_found": True, "citations": [], "invalid_markers": [], "uncited": False, "sources": [],
+            "retrieval_s": 0.0, "llm_s": None, "provider": None, "model": None, "cached": None,
+            "reason": f"LLM error: {error}"}
+
+
+def run(questions: list[dict], provider: str, system: str = "answer") -> list[dict]:
+    target, warm_up = build(system, provider)
     grader = LLM(providers=(GRADER,))
-    answerer.retriever.retrieve("warm up", {"company": "TCS", "fiscal_year": "FY25"})  # load models
+    warm_up()  # load models outside the timing
     rows = []
     for i, q in enumerate(questions, start=1):
         started = time.perf_counter()
-        result = answerer.answer(q["question"])
+        try:
+            result = target.answer(q["question"])
+        except RateLimitExhausted:
+            raise
+        except LLMError as error:
+            result = failed(q["question"], error)
+        result.setdefault("llm_calls", 1 if result.get("provider") else 0)
         row = {"id": q["id"], "type": q["type"], "question": q["question"], "expected": q["answer"],
                "expected_unit": q["unit"], **result, **grade(q, result, grader), **source_hits(q, result),
                "wall_s": round(time.perf_counter() - started, 2)}
@@ -137,7 +172,7 @@ def pct(x: float) -> str:
     return f"{x:.0%}"
 
 
-def report(rows: list[dict], provider_model: str) -> str:
+def report(rows: list[dict], provider_model: str, system: str = "answer") -> str:
     answerable = [r for r in rows if r["type"] != "not_found"]
     not_found = [r for r in rows if r["type"] == "not_found"]
     numeric = [r for r in answerable if isinstance(r["expected"], (int, float))]
@@ -148,10 +183,8 @@ def report(rows: list[dict], provider_model: str) -> str:
     n_correct = sum(r["correct"] for r in rows)
 
     lines = [f"# Answer eval ({len(rows)} questions)", "",
-             f"Answerer: {provider_model}, temperature 0, one provider for the whole run. Retrieval: "
-             "hybrid + MiniLM reranker, one filtered lookup per report the question names, 12 passages "
-             "at most. Arithmetic by the LLM (Phase 3 baseline; no calculator yet). Numeric answers "
-             "correct within 1%; text answers graded by Groq qwen3.8-27b with a fixed rubric; not-found "
+             f"{SYSTEMS[system]} LLM: {provider_model}, temperature 0, one provider for the whole run. "
+             "Numeric answers correct within 1%; text answers graded by Groq qwen3.8-27b with a fixed rubric; not-found "
              f"questions correct only when refused. With {len(rows)} questions one question is "
              f"{100 / len(rows):.1f} points.", "",
              "| Metric | Result |", "|---|---|",
@@ -168,6 +201,7 @@ def report(rows: list[dict], provider_model: str) -> str:
              f"| Median latency (retrieval + LLM) | {statistics.median(fresh):.1f} s |",
              f"| Median retrieval / LLM time | {statistics.median(r['retrieval_s'] for r in rows):.1f} s / "
              f"{statistics.median(r['llm_s'] for r in rows if r.get('llm_s') is not None):.1f} s |",
+             f"| LLM requests per question (mean) | {statistics.mean(r['llm_calls'] for r in rows):.1f} |",
              "", "## By question type", "",
              "| Type | Questions | Correct | Source cited | Source in prompt |", "|---|---|---|---|---|"]
     by_type = defaultdict(list)
@@ -194,19 +228,71 @@ def report(rows: list[dict], provider_model: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def compare(base: list[dict], agent: list[dict], title: str) -> str:
+    """Phase 3 vs Phase 4 on the same questions."""
+    def share(rows, keep=lambda r: True):
+        rs = [r for r in rows if keep(r)]
+        return f"{sum(r['correct'] for r in rs)}/{len(rs)} ({pct(sum(r['correct'] for r in rs) / len(rs))})" if rs else "-"
+
+    def mean_of(rows, key):
+        vals = [r[key] for r in rows if r["type"] != "not_found" and r.get(key) is not None]
+        return pct(statistics.mean(vals)) if vals else "-"
+
+    def numeric(r):
+        return isinstance(r["expected"], (int, float))
+
+    lines = [f"# {title}", "", "Same questions, same grader, same LLM (Groq gpt-oss-120b, temperature 0).", "",
+             "| Metric | Phase 3 answerer | Phase 4 agent |", "|---|---|---|",
+             f"| **Overall** | **{share(base)}** | **{share(agent)}** |",
+             f"| Numeric within 1% | {share(base, lambda r: numeric(r) and r['type'] != 'not_found')} | "
+             f"{share(agent, lambda r: numeric(r) and r['type'] != 'not_found')} |",
+             f"| Text (LLM-graded) | {share(base, lambda r: not numeric(r) and r['type'] != 'not_found')} | "
+             f"{share(agent, lambda r: not numeric(r) and r['type'] != 'not_found')} |",
+             f"| Not-found refused | {share(base, lambda r: r['type'] == 'not_found')} | "
+             f"{share(agent, lambda r: r['type'] == 'not_found')} |",
+             f"| False refusals | {sum(r['not_found'] for r in base if r['type'] != 'not_found')} | "
+             f"{sum(r['not_found'] for r in agent if r['type'] != 'not_found')} |",
+             f"| Source page in prompt | {mean_of(base, 'in_prompt')} | {mean_of(agent, 'in_prompt')} |",
+             f"| Source page cited | {mean_of(base, 'cited')} | {mean_of(agent, 'cited')} |",
+             f"| LLM requests per question | {statistics.mean(r['llm_calls'] for r in base):.1f} | "
+             f"{statistics.mean(r['llm_calls'] for r in agent):.1f} |",
+             f"| Median latency (retrieval + LLM) | "
+             f"{statistics.median(r['retrieval_s'] + (r.get('llm_s') or 0) for r in base):.1f} s | "
+             f"{statistics.median(r['retrieval_s'] + (r.get('llm_s') or 0) for r in agent):.1f} s |"]
+    for t in TYPES:
+        lines.append(f"| {t} | {share(base, lambda r: r['type'] == t)} | {share(agent, lambda r: r['type'] == t)} |")
+    by_id = {r["id"]: r for r in base}
+    changed = [(by_id[r["id"]], r) for r in agent if r["id"] in by_id and by_id[r["id"]]["correct"] != r["correct"]]
+    lines += ["", "## Questions whose result changed", "", "| Question | Phase 3 | Phase 4 | Phase 4 why |",
+              "|---|---|---|---|"]
+    for b, a in changed:
+        lines.append(f"| {a['id']} {a['type']} | {'yes' if b['correct'] else 'no'} | {'yes' if a['correct'] else 'no'} | "
+                     f"{a['why'].replace('|', '/')[:110]} |")
+    return "\n".join(lines) + "\n"
+
+
+def output_paths(questions_path: Path, system: str) -> tuple[Path, Path]:
+    """eval/answer_results.* and eval/agent_results.* for the main set; eval/<set>_<system>_results.*
+    for another question file (the held-out set)."""
+    stem = f"{system}_results" if questions_path == QUESTIONS else f"{questions_path.stem}_{system}_results"
+    return EVAL_DIR / f"{stem}.md", EVAL_DIR / f"{stem}.json"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--system", choices=list(SYSTEMS), default="answer")
+    parser.add_argument("--questions", type=Path, default=QUESTIONS, help="question file (default eval/questions.json)")
     parser.add_argument("--provider", default="groq", help="the one provider for the whole run")
     parser.add_argument("--ids", nargs="+", help="only these questions; no results file is written")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     sys.stdout.reconfigure(encoding="utf-8")
 
-    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))["questions"]
+    questions = json.loads(args.questions.read_text(encoding="utf-8"))["questions"]
     if args.ids:
         questions = [q for q in questions if q["id"] in args.ids]
     try:
-        rows = run(questions, args.provider)
+        rows = run(questions, args.provider, args.system)
     except RateLimitExhausted as error:
         wait = f" (retry in about {error.retry_after / 3600:.1f} h)" if error.retry_after else ""
         print(f"\nSTOPPED: {error}{wait}. Answers so far are cached; run the same command again "
@@ -214,10 +300,21 @@ def main() -> None:
         sys.exit(2)
     if args.ids:
         return
+    md, js = output_paths(args.questions.resolve(), args.system)
     model = next((r["model"] for r in rows if r["model"]), args.provider)
-    RESULTS_MD.write_text(report(rows, f"{args.provider} {model}"), encoding="utf-8")
-    RESULTS_JSON.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\nWrote {RESULTS_MD.name} and {RESULTS_JSON.name}")
+    md.write_text(report(rows, f"{args.provider} {model}", args.system), encoding="utf-8")
+    js.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\nWrote {md.name} and {js.name}")
+
+    base_js, agent_js = output_paths(args.questions.resolve(), "answer")[1], output_paths(args.questions.resolve(), "agent")[1]
+    if base_js.exists() and agent_js.exists():
+        name = "phase4_comparison.md" if args.questions.resolve() == QUESTIONS else f"{args.questions.stem}_comparison.md"
+        title = ("Phase 3 vs Phase 4 on eval/questions.json" if name == "phase4_comparison.md"
+                 else f"Phase 3 vs Phase 4 on {args.questions.name} (held out: not used during development)")
+        (EVAL_DIR / name).write_text(compare(json.loads(base_js.read_text(encoding="utf-8")),
+                                             json.loads(agent_js.read_text(encoding="utf-8")), title),
+                                     encoding="utf-8")
+        print(f"Wrote {name}")
 
 
 if __name__ == "__main__":

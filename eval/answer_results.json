@@ -86,7 +86,7 @@
     "section": "10) Revenue recognition"
    }
   ],
-  "retrieval_s": 1.06,
+  "retrieval_s": 1.6,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -110,11 +110,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 255324 vs 255324",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.06
+  "wall_s": 1.61
  },
  {
   "id": "q02",
@@ -203,7 +204,7 @@
     "section": "The Year Gone By Q4"
    }
   ],
-  "retrieval_s": 1.04,
+  "retrieval_s": 1.37,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -227,11 +228,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 134.19 vs 134.19",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.08
+  "wall_s": 1.37
  },
  {
   "id": "q03",
@@ -320,7 +322,7 @@
     "section": "1) Corporate information"
    }
   ],
-  "retrieval_s": 1.17,
+  "retrieval_s": 1.31,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -337,11 +339,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.19
+  "wall_s": 1.31
  },
  {
   "id": "q04",
@@ -430,7 +433,7 @@
     "section": "II. Products/services 5"
    }
   ],
-  "retrieval_s": 1.12,
+  "retrieval_s": 1.27,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -454,11 +457,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 13.3 vs 13.3",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 1.13
+  "wall_s": 1.27
  },
  {
   "id": "q05",
@@ -547,7 +551,7 @@
     "section": "Other assets - Current"
    }
   ],
-  "retrieval_s": 1.05,
+  "retrieval_s": 1.24,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -571,11 +575,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 39.4 vs 39.4",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.07
+  "wall_s": 1.24
  },
  {
   "id": "q06",
@@ -664,7 +669,7 @@
     "section": "16) Earnings per share"
    }
   ],
-  "retrieval_s": 1.08,
+  "retrieval_s": 1.29,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -688,11 +693,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 65.1 vs 65.1",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.1
+  "wall_s": 1.29
  },
  {
   "id": "q07",
@@ -781,7 +787,7 @@
     "section": "Corporate"
    }
   ],
-  "retrieval_s": 1.13,
+  "retrieval_s": 1.32,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -805,11 +811,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies K Krithivasan as the signatory, matching the reference answer.",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 1.13
+  "wall_s": 1.32
  },
  {
   "id": "q08",
@@ -898,7 +905,7 @@
     "section": "Accounting policy"
    }
   ],
-  "retrieval_s": 1.31,
+  "retrieval_s": 1.57,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -922,11 +929,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 26233 vs 26233",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.34
+  "wall_s": 1.57
  },
  {
   "id": "q09",
@@ -1015,7 +1023,7 @@
     "section": "1. Revenue"
    }
   ],
-  "retrieval_s": 1.22,
+  "retrieval_s": 1.43,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1039,11 +1047,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 162990 vs 162990",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.25
+  "wall_s": 1.43
  },
  {
   "id": "q10",
@@ -1132,7 +1141,7 @@
     "section": "Expected future contribution and estimated future benefit payments from the fund are as follows:"
    }
   ],
-  "retrieval_s": 1.13,
+  "retrieval_s": 1.29,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1149,11 +1158,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.15
+  "wall_s": 1.29
  },
  {
   "id": "q11",
@@ -1242,7 +1252,7 @@
     "section": "2.5 Investments"
    }
   ],
-  "retrieval_s": 1.23,
+  "retrieval_s": 1.38,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1259,11 +1269,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.24
+  "wall_s": 1.38
  },
  {
   "id": "q12",
@@ -1352,7 +1363,7 @@
     "section": "c) Provident fund:"
    }
   ],
-  "retrieval_s": 1.08,
+  "retrieval_s": 1.4,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1369,11 +1380,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 1.1
+  "wall_s": 1.4
  },
  {
   "id": "q13",
@@ -1503,7 +1515,7 @@
     "section": "Consolidated Statement of Profit and Loss"
    }
   ],
-  "retrieval_s": 2.36,
+  "retrieval_s": 2.82,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1534,11 +1546,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 6 vs 5.99",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 2.37
+  "wall_s": 2.82
  },
  {
   "id": "q14",
@@ -1627,7 +1640,7 @@
     "section": "18) Earnings per share"
    }
   ],
-  "retrieval_s": 1.1,
+  "retrieval_s": 1.41,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1658,11 +1671,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 19 vs 19.02",
   "cited": 0.0,
   "in_prompt": 0.5,
-  "wall_s": 1.11
+  "wall_s": 1.41
  },
  {
   "id": "q15",
@@ -1751,7 +1765,7 @@
     "section": "1. Results of our operations and state of affairs"
    }
   ],
-  "retrieval_s": 1.1,
+  "retrieval_s": 1.42,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1782,11 +1796,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 16.39 vs 16.39",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.12
+  "wall_s": 1.42
  },
  {
   "id": "q16",
@@ -1875,7 +1890,7 @@
     "section": "28. EARNINGS PER EQUITY SHARE"
    }
   ],
-  "retrieval_s": 1.11,
+  "retrieval_s": 1.32,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -1892,11 +1907,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.5,
-  "wall_s": 1.13
+  "wall_s": 1.32
  },
  {
   "id": "q17",
@@ -2026,7 +2042,7 @@
     "section": "Investments - Current"
    }
   ],
-  "retrieval_s": 2.12,
+  "retrieval_s": 3.03,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2043,11 +2059,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 2.14
+  "wall_s": 3.03
  },
  {
   "id": "q18",
@@ -2177,7 +2194,7 @@
     "section": "Dear Shareholders,"
    }
   ],
-  "retrieval_s": 2.37,
+  "retrieval_s": 2.62,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2194,11 +2211,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 2.39
+  "wall_s": 2.63
  },
  {
   "id": "q19",
@@ -2328,7 +2346,7 @@
     "section": "Note:"
    }
   ],
-  "retrieval_s": 2.47,
+  "retrieval_s": 2.75,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2359,11 +2377,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 6338 vs 6338",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 2.5
+  "wall_s": 2.76
  },
  {
   "id": "q20",
@@ -2493,7 +2512,7 @@
     "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
    }
   ],
-  "retrieval_s": 2.64,
+  "retrieval_s": 3.04,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2517,11 +2536,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": false,
   "why": "got -0.78 vs -0.75",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 2.66
+  "wall_s": 3.05
  },
  {
   "id": "q21",
@@ -2656,7 +2676,7 @@
     "section": "IT Products Results of Operations for the Years Ended March 31, 2025 and 2024"
    }
   ],
-  "retrieval_s": 3.81,
+  "retrieval_s": 4.69,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2680,11 +2700,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies TCS as the company with the highest revenue and provides the exact figure of INR 2,55,324 crore, matching the reference answer.",
   "cited": 0.0,
   "in_prompt": 0.3333333333333333,
-  "wall_s": 3.84
+  "wall_s": 4.69
  },
  {
   "id": "q22",
@@ -2819,7 +2840,7 @@
     "section": "Reasons for Significant Changes"
    }
   ],
-  "retrieval_s": 3.44,
+  "retrieval_s": 4.05,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -2857,11 +2878,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies the ranking order (TCS > Infosys > Wipro) and provides figures (19.0%, 16.4%, 14.8%) that are within the 1% rounding tolerance of the reference values (19.02%, 16.39%, 14.74%).",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 3.46
+  "wall_s": 4.25
  },
  {
   "id": "q23",
@@ -2996,7 +3018,7 @@
     "section": "Wipro Employee Restricted Stock Unit Option Plans"
    }
   ],
-  "retrieval_s": 3.99,
+  "retrieval_s": 4.21,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3020,11 +3042,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": false,
   "why": "grader: The candidate incorrectly identifies Infosys as having the largest headcount, whereas the reference states TCS had the largest (607,979).",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 4.02
+  "wall_s": 4.22
  },
  {
   "id": "q24",
@@ -3159,7 +3182,7 @@
     "section": "b) Gratuity and foreign pension"
    }
   ],
-  "retrieval_s": 3.47,
+  "retrieval_s": 4.21,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3176,11 +3199,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 3.48
+  "wall_s": 4.21
  },
  {
   "id": "q25",
@@ -3202,6 +3226,7 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "no report covers the question",
+  "llm_calls": 0,
   "correct": true,
   "why": "refused",
   "cited": null,
@@ -3341,7 +3366,7 @@
     "section": "Financial Performance"
    }
   ],
-  "retrieval_s": 3.49,
+  "retrieval_s": 4.31,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3358,11 +3383,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": true,
   "why": "refused",
   "cited": null,
   "in_prompt": null,
-  "wall_s": 3.51
+  "wall_s": 4.32
  },
  {
   "id": "q27",
@@ -3492,7 +3518,7 @@
     "section": "Dear Stakeholders,"
    }
   ],
-  "retrieval_s": 2.48,
+  "retrieval_s": 2.91,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3523,11 +3549,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": false,
   "why": "got -39.9 vs 20.31",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 2.5
+  "wall_s": 2.91
  },
  {
   "id": "q28",
@@ -3616,7 +3643,7 @@
     "section": "Note:"
    }
   ],
-  "retrieval_s": 1.1,
+  "retrieval_s": 1.67,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3640,11 +3667,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 34549 vs 34549",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.11
+  "wall_s": 1.67
  },
  {
   "id": "q29",
@@ -3733,7 +3761,7 @@
     "section": "b. What is the contribution of exports as a percentage of the total turnover of the entity?"
    }
   ],
-  "retrieval_s": 1.06,
+  "retrieval_s": 1.58,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3764,11 +3792,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 21.1 vs 21.1",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.07
+  "wall_s": 1.58
  },
  {
   "id": "q30",
@@ -3857,7 +3886,7 @@
     "section": "2.12.3 Dividend"
    }
   ],
-  "retrieval_s": 1.19,
+  "retrieval_s": 1.4,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3881,11 +3910,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 43 vs 43",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.21
+  "wall_s": 1.4
  },
  {
   "id": "q31",
@@ -3974,7 +4004,7 @@
     "section": "Derivative financial instruments"
    }
   ],
-  "retrieval_s": 1.18,
+  "retrieval_s": 1.36,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -3998,11 +4028,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 11.6 vs 11.6",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.19
+  "wall_s": 1.36
  },
  {
   "id": "q32",
@@ -4091,7 +4122,7 @@
     "section": "Value creation model"
    }
   ],
-  "retrieval_s": 1.1,
+  "retrieval_s": 1.38,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4115,11 +4146,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 64.5 vs 64.5",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.12
+  "wall_s": 1.39
  },
  {
   "id": "q33",
@@ -4208,7 +4240,7 @@
     "section": "1. Revenue"
    }
   ],
-  "retrieval_s": 1.29,
+  "retrieval_s": 1.42,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4232,11 +4264,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 153670 vs 153670",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.3
+  "wall_s": 1.42
  },
  {
   "id": "q34",
@@ -4325,7 +4358,7 @@
     "section": "Code of Conduct and Ethics"
    }
   ],
-  "retrieval_s": 1.41,
+  "retrieval_s": 1.46,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4349,11 +4382,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies Salil Parekh as the CEO and MD, matching the reference answer.",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.44
+  "wall_s": 1.47
  },
  {
   "id": "q35",
@@ -4442,7 +4476,7 @@
     "section": "2.12.2 Shareholding of promoter"
    }
   ],
-  "retrieval_s": 1.17,
+  "retrieval_s": 1.38,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4466,11 +4500,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 22.2 vs 22.2",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.19
+  "wall_s": 1.39
  },
  {
   "id": "q36",
@@ -4559,7 +4594,7 @@
     "section": "A. EQUITY SHARE CAPITAL"
    }
   ],
-  "retrieval_s": 1.14,
+  "retrieval_s": 1.36,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4583,11 +4618,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 126 vs 126",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 1.15
+  "wall_s": 1.36
  },
  {
   "id": "q37",
@@ -4676,7 +4712,7 @@
     "section": "Analysis of revenue growth and margin performance"
    }
   ],
-  "retrieval_s": 1.24,
+  "retrieval_s": 1.33,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4700,11 +4736,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 24.3 vs 24.3",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.26
+  "wall_s": 1.33
  },
  {
   "id": "q38",
@@ -4793,7 +4830,7 @@
     "section": "Value Creation using the Five Capitals"
    }
   ],
-  "retrieval_s": 1.21,
+  "retrieval_s": 1.43,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4817,11 +4854,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 94 vs 94",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.22
+  "wall_s": 1.43
  },
  {
   "id": "q39",
@@ -4910,7 +4948,7 @@
     "section": "(no heading)"
    }
   ],
-  "retrieval_s": 1.3,
+  "retrieval_s": 1.43,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -4941,11 +4979,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 12.5 vs 12.5",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.32
+  "wall_s": 1.43
  },
  {
   "id": "q40",
@@ -5034,7 +5073,7 @@
     "section": "· Letter of comfort"
    }
   ],
-  "retrieval_s": 1.15,
+  "retrieval_s": 1.39,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5072,11 +5111,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 73 vs 73",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.16
+  "wall_s": 1.39
  },
  {
   "id": "q41",
@@ -5165,7 +5205,7 @@
     "section": "II. BUSINESS AND OPERATIONS"
    }
   ],
-  "retrieval_s": 1.09,
+  "retrieval_s": 1.58,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5189,11 +5229,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 17.1 vs 17.1",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 1.11
+  "wall_s": 1.58
  },
  {
   "id": "q42",
@@ -5282,7 +5323,7 @@
     "section": "STAKEHOLDER ENGAGEMENT"
    }
   ],
-  "retrieval_s": 1.23,
+  "retrieval_s": 1.38,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5299,11 +5340,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.25
+  "wall_s": 1.38
  },
  {
   "id": "q43",
@@ -5392,7 +5434,7 @@
     "section": "Summary of acquisitions during the year ended March 31, 2024:"
    }
   ],
-  "retrieval_s": 1.17,
+  "retrieval_s": 1.41,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5416,11 +5458,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly states the number of large deals (63) and their total value ($5.4 billion), matching the reference answer.",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.19
+  "wall_s": 1.41
  },
  {
   "id": "q44",
@@ -5509,7 +5552,7 @@
     "section": "Dividend"
    }
   ],
-  "retrieval_s": 1.19,
+  "retrieval_s": 1.41,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5547,11 +5590,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 6 vs 6",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.21
+  "wall_s": 1.42
  },
  {
   "id": "q45",
@@ -5640,7 +5684,7 @@
     "section": "Essential Indicators"
    }
   ],
-  "retrieval_s": 1.2,
+  "retrieval_s": 1.45,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5664,11 +5708,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 234054 vs 234054",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.22
+  "wall_s": 1.46
  },
  {
   "id": "q46",
@@ -5757,7 +5802,7 @@
     "section": "Building enterprises in the age of AI"
    }
   ],
-  "retrieval_s": 1.2,
+  "retrieval_s": 1.36,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5788,11 +5833,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies 'Infosys Topaz' as the AI offering, matching the reference answer.",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 1.24
+  "wall_s": 1.36
  },
  {
   "id": "q47",
@@ -5881,7 +5927,7 @@
     "section": "Wipro Selected by Phoenix Group to Deliver Life and Pension Business Administration"
    }
   ],
-  "retrieval_s": 1.28,
+  "retrieval_s": 1.69,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -5905,11 +5951,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": false,
   "why": "grader: The candidate states the strategy is an 'AI-first' approach, whereas the reference answer identifies the specific name of the strategy as 'ai360'.",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 1.58
+  "wall_s": 1.74
  },
  {
   "id": "q48",
@@ -6039,7 +6086,7 @@
     "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
    }
   ],
-  "retrieval_s": 2.92,
+  "retrieval_s": 3.35,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6063,11 +6110,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 6.1 vs 6.06",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 2.94
+  "wall_s": 3.35
  },
  {
   "id": "q49",
@@ -6197,7 +6245,7 @@
     "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
    }
   ],
-  "retrieval_s": 2.93,
+  "retrieval_s": 2.96,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6228,11 +6276,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 1.83 vs 1.83",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 2.95
+  "wall_s": 2.97
  },
  {
   "id": "q50",
@@ -6362,7 +6411,7 @@
     "section": "30. EARNINGS PER EQUITY SHARE"
    }
   ],
-  "retrieval_s": 2.41,
+  "retrieval_s": 2.98,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6386,11 +6435,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 18.92 vs 18.92",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 2.43
+  "wall_s": 2.98
  },
  {
   "id": "q51",
@@ -6479,7 +6529,7 @@
     "section": "12) Revenue recognition"
    }
   ],
-  "retrieval_s": 1.36,
+  "retrieval_s": 1.46,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6496,11 +6546,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.5,
-  "wall_s": 1.37
+  "wall_s": 1.46
  },
  {
   "id": "q52",
@@ -6589,7 +6640,7 @@
     "section": "Highest ever free cash flow of `34,549 cr for fiscal 2025"
    }
   ],
-  "retrieval_s": 1.18,
+  "retrieval_s": 1.41,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6613,11 +6664,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 129.2 vs 129.2",
   "cited": 0.5,
   "in_prompt": 0.5,
-  "wall_s": 1.2
+  "wall_s": 1.42
  },
  {
   "id": "q53",
@@ -6747,7 +6799,7 @@
     "section": "TCS has become the second global IT services brand to surpass US$20 billion"
    }
   ],
-  "retrieval_s": 2.39,
+  "retrieval_s": 2.66,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6778,11 +6830,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got 0.8 vs 0.8",
   "cited": 0.5,
   "in_prompt": 1.0,
-  "wall_s": 2.41
+  "wall_s": 2.67
  },
  {
   "id": "q54",
@@ -6912,7 +6965,7 @@
     "section": "Accounting policy"
    }
   ],
-  "retrieval_s": 2.43,
+  "retrieval_s": 2.94,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -6929,11 +6982,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 1.0,
-  "wall_s": 2.44
+  "wall_s": 2.94
  },
  {
   "id": "q55",
@@ -7063,7 +7117,7 @@
     "section": "Financial Performance"
    }
   ],
-  "retrieval_s": 2.21,
+  "retrieval_s": 3.25,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7087,11 +7141,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "got -708 vs -708",
   "cited": 1.0,
   "in_prompt": 1.0,
-  "wall_s": 2.23
+  "wall_s": 3.25
  },
  {
   "id": "q56",
@@ -7226,7 +7281,7 @@
     "section": "Dear Stakeholders,"
    }
   ],
-  "retrieval_s": 3.58,
+  "retrieval_s": 4.21,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7264,11 +7319,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": false,
   "why": "grader: The candidate incorrectly states Wipro's revenue growth as a 2.3% decline, whereas the reference answer indicates a -0.75% decline.",
   "cited": 0.0,
   "in_prompt": 0.0,
-  "wall_s": 3.6
+  "wall_s": 4.22
  },
  {
   "id": "q57",
@@ -7403,7 +7459,7 @@
     "section": "IT Services Results of Operations for the Years Ended March 31, 2025 and 2024"
    }
   ],
-  "retrieval_s": 3.65,
+  "retrieval_s": 4.18,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7420,11 +7476,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.16666666666666666,
-  "wall_s": 3.66
+  "wall_s": 4.19
  },
  {
   "id": "q58",
@@ -7559,7 +7616,7 @@
     "section": "Reasons for Significant Changes"
    }
   ],
-  "retrieval_s": 3.66,
+  "retrieval_s": 4.45,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7576,11 +7633,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": false,
   "why": "false refusal: model found no answer in the sources",
   "cited": 0.0,
   "in_prompt": 0.6666666666666666,
-  "wall_s": 3.68
+  "wall_s": 4.46
  },
  {
   "id": "q59",
@@ -7715,7 +7773,7 @@
     "section": "Operating Results of the IT Products Segment are as follows:"
    }
   ],
-  "retrieval_s": 3.68,
+  "retrieval_s": 4.22,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7739,11 +7797,12 @@
   ],
   "invalid_markers": [],
   "uncited": false,
+  "llm_calls": 1,
   "correct": true,
   "why": "grader: The candidate correctly identifies TCS as the company with the highest operating margin and provides the accurate figure of 24.3%, matching the key facts in the reference answer.",
   "cited": 0.3333333333333333,
   "in_prompt": 1.0,
-  "wall_s": 3.71
+  "wall_s": 4.22
  },
  {
   "id": "q60",
@@ -7878,7 +7937,7 @@
     "section": "YEAR AT A GLANCE"
    }
   ],
-  "retrieval_s": 3.58,
+  "retrieval_s": 4.54,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "cached": true,
@@ -7895,11 +7954,12 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "model found no answer in the sources",
+  "llm_calls": 1,
   "correct": true,
   "why": "refused",
   "cited": null,
   "in_prompt": null,
-  "wall_s": 3.59
+  "wall_s": 4.54
  },
  {
   "id": "q61",
@@ -7921,6 +7981,7 @@
   "invalid_markers": [],
   "uncited": false,
   "reason": "no report covers the question",
+  "llm_calls": 0,
   "correct": true,
   "why": "refused",
   "cited": null,
