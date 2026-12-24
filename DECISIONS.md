@@ -503,8 +503,101 @@ Each entry: what was chosen, the alternatives, and why.
     "Table from … page 179" adds noise.
   - Put metadata only in filters, not in the text: filters can't help an unfiltered
     query, and BM25 can't see them.
-  - LLM-written contextual descriptions per chunk: costs money and time for 10.7k chunks,
+  - LLM-written contextual descriptions per chunk: costs money and time for 10.3k chunks,
     and is not deterministic. A Phase 5 experiment candidate.
+
+### 28. BM25: one in-memory index, filters as a mask, numbers without commas
+- **Chosen:** `rank_bm25.BM25Okapi` over the index text of all reports, rebuilt in memory
+  when the retriever loads (a few seconds for 10.3k documents). Filters are applied after
+  scoring.
+  - Tokens are lowercase words and numbers. Commas between digits are dropped, so Indian
+    grouping "2,55,324" and "255324" match; decimals stay whole ("13.3").
+  - No stopword list and no stemming.
+- **Alternatives:**
+  - One index per report: IDF would then shift with the filter, so the same query would
+    score differently in each report.
+  - Persist the index: not worth it at this size.
+  - A search engine (Elasticsearch, Tantivy): another service to run on a laptop with no
+    Docker.
+- **Why:** numbers are often the query ("headcount 607,979"), and Indian digit grouping
+  differs from the grouping a user types. Stopwords and stemming were left out on purpose,
+  to be tried if BM25's misses show they matter, rather than added up front.
+
+### 29. Chroma, embeddings computed outside it, re-embedding only what changed
+- **Chosen:** a persistent Chroma collection in `data/index/chroma` (gitignored), with
+  cosine distance.
+  - Embeddings come from sentence-transformers (`BAAI/bge-small-en-v1.5`, normalised) and
+    are passed to Chroma explicitly.
+  - Queries get BGE's retrieval instruction ("Represent this sentence for searching
+    relevant passages: "); passages don't, as the model card specifies.
+  - Each document stores a hash of its index text, so a rebuild embeds only new or changed
+    documents and deletes removed ones.
+  - Chroma's anonymous telemetry is turned off.
+- **Alternatives:** Qdrant (needs Docker, which this laptop doesn't have); FAISS (no
+  metadata filtering or persistence built in); Chroma's own embedding function (hides
+  which model and settings are used).
+- **Why:**
+  - Chroma runs in-process and stores metadata with each vector, and its `where` clause
+    does the company/year filter inside the search. Filtering after the search could
+    leave fewer than k results.
+  - Keeping the embedder outside the store makes swapping models a one-line change.
+  - Hash-based updates matter because ingestion changes usually touch few chunks, while
+    embedding the whole corpus is slow. Measured: 10,342 documents in 48 minutes on the
+    i3-1005G1 (about 3.6 per second; documents are 600–860 chars). A rebuild with nothing
+    changed takes 0 s.
+
+### 30. Hybrid search: reciprocal rank fusion (k = 60) over the top 50 of each
+- **Chosen:** BM25 and vector each return their top 50 within the filter, merged with RRF:
+  score = Σ 1/(60 + rank).
+- **Alternatives:** a weighted sum of normalised scores (needs a weight tuned on the eval
+  set, and min-max normalisation is unstable on small result lists); vector only.
+- **Why:** BM25 scores and cosine similarities are on unrelated scales, and RRF uses only
+  ranks, so there is nothing to tune. The usual k = 60 (Cormack et al., 2009) keeps one
+  retriever's first place from outvoting agreement between both.
+  - BM25 finds exact figures and terms ("TCV", "attrition 13.3"); vectors find paraphrases
+    ("employee strength" for "headcount").
+  - 50 candidates per side leave the reranker's 30 a wide enough pool.
+
+### 31. Cross-encoder reranker over the fused top 30
+- **Chosen:** `BAAI/bge-reranker-base` (sentence-transformers `CrossEncoder`, max 512
+  tokens) rescores the top 30 fused results. The default returns the top 8.
+- **Why:** a cross-encoder reads query and passage together, so it can weigh "FY25" or
+  "consolidated" in the passage against the question. Two separately computed embeddings
+  can't. It is far too slow to run over the corpus, hence the top 30 only.
+  - The rescored text is the index text, which includes the context header (27), so the
+    reranker also sees company, year, part and units.
+- **Alternatives:** no reranker; bge-reranker-large (about 3x slower on CPU); an LLM
+  reranker (API cost on every query).
+
+### 32. One config object switches the mode
+- **Chosen:** `RetrievalConfig(mode=...)` with `bm25`, `vector`, `hybrid` and
+  `hybrid_rerank`, plus candidates, rrf_k, rerank_top and top_k, behind one
+  `Retriever.retrieve(query, filters, config)`.
+  - Models and indexes load on first use, so a BM25-only run never loads a model.
+  - Every part can be passed in, so the tests run with fakes and no downloads.
+- **Why:** the eval runs every mode on the same questions with nothing else changed, and
+  Phase 4's agent calls the same function.
+
+### 33. Early retrieval eval: one filtered retrieval per (question, report)
+- **Chosen:** `eval/retrieval_eval.py`, run over the 25 answerable questions of
+  `eval/questions.json`.
+  - Each question's sources are grouped by report, and the question is retrieved once per
+    report with `{company, fiscal_year}` as the filter. q21 (three companies) therefore
+    makes three retrievals. This mirrors the sub-lookups the Phase 4 agent will make.
+  - A source is a hit at k when any chunk from its `pdf_page` is in the top k. A question
+    is a hit when all its sources are. MRR@10 and median latency per call are also
+    reported.
+  - A second, unfiltered run over all six reports measures what the filters are worth.
+  - The 2 not-found questions have no correct page; they belong to the answer eval.
+- **Alternatives:**
+  - Unfiltered only: unfair to cross-company questions, since three reports compete for
+    10 slots, and that is not how the system will query.
+  - Scoring on printed_page: not unique (spreads), and sometimes null.
+  - Rewriting questions per report ("TCS revenue FY25" for q21): that is the agent's job.
+    Using the raw question here gives a lower bound.
+- **Why:** hit rate on the right page is the thing Phase 3 needs: if the page isn't
+  retrieved, the answer can't cite it. 38 sources is a small sample, so one source moves
+  source hit rate by 2.6 points; differences smaller than that are noise.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
