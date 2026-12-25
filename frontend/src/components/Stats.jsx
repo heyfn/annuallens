@@ -31,11 +31,11 @@ export default function Stats({ info }) {
   const { stats, eval: ev } = info
   const total = ev.agent?.total ?? ev.answer?.total
   return (
-    <section aria-label="System overview" className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+    <section aria-label="System overview" className="grid grid-cols-3 gap-2 @3xl:grid-cols-4">
       <Tile value={stats.reports} label="annual reports" />
       <Tile value={num(stats.pages)} label="pages parsed" />
       <Tile value={num(stats.passages)} label="passages indexed" />
-      <div className="col-span-3 space-y-1 rounded-lg bg-surface-2 px-3.5 py-2.5 sm:col-span-1">
+      <div className="col-span-3 space-y-1 rounded-lg bg-surface-2 px-3.5 py-2.5 @3xl:col-span-1">
         <div className="text-xs text-muted">Accuracy{total ? ` on ${total} test questions` : ''}</div>
         <Accuracy name="Agent" result={ev.agent} />
         <Accuracy name="Basic RAG" result={ev.answer} />

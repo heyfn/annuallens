@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ask, getInfo, getReports } from './api.js'
 import AnswerCard from './components/AnswerCard.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
+import PdfPanel from './components/PdfPanel.jsx'
 import { MoonIcon, SunIcon } from './components/icons.jsx'
 import Stats from './components/Stats.jsx'
 import ReportPills, { reportKey } from './components/ReportPills.jsx'
@@ -9,7 +10,7 @@ import Steps from './components/Steps.jsx'
 import { answerAsText, readShareParams, shareUrl } from './share.js'
 
 const MODE_BANNER = {
-  fake: 'Demo mode: every question gets the same canned answer, with made-up figures and pages.',
+  fake: 'Demo mode: every question gets the same canned answer; nothing is retrieved or generated.',
   offline: 'Offline mode: only answers already in the cache are shown.',
 }
 
@@ -49,6 +50,8 @@ export default function App() {
   const [answer, setAnswer] = useState(null)
   const [error, setError] = useState('')
   const [ready, setReady] = useState(false)
+  const [viewer, setViewer] = useState(null) // the citation shown in the PDF panel
+  const closeViewer = useCallback(() => setViewer(null), [])
   const abort = useRef(null)
   const shared = useRef(readShareParams(window.location.search))
 
@@ -116,7 +119,9 @@ export default function App() {
       )}
 
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div
+          className={`mx-auto flex items-center justify-between gap-4 px-4 py-4 sm:px-6 ${viewer ? 'max-w-[112rem]' : 'max-w-5xl'}`}
+        >
           <div className="min-w-0">
             <h1 className="text-xl font-bold tracking-tight">
               Annual<span className="text-accent">Lens</span>
@@ -127,7 +132,12 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <div
+        className={`mx-auto px-4 sm:px-6 ${
+          viewer ? 'max-w-[112rem] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-6' : 'max-w-5xl'
+        }`}
+      >
+      <main className="@container min-w-0 space-y-6 py-6 sm:py-8">
         <div className="space-y-3">
           <Stats info={info} />
           <HowItWorks />
@@ -208,10 +218,13 @@ export default function App() {
             answer={answer}
             copyText={() => answerAsText(asked, answer)}
             shareLink={() => shareUrl(window.location.href, asked, chosenReports())}
+            onCite={setViewer}
           />
         )}
         <Steps steps={steps} sources={answer?.sources ?? []} running={running} />
       </main>
+      {viewer && <PdfPanel doc={viewer} onClose={closeViewer} />}
+      </div>
     </div>
   )
 }

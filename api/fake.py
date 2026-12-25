@@ -1,7 +1,7 @@
 """ANNUALLENS_LLM=fake: the real agent code with canned passages and canned LLM replies, so
 the frontend can be developed with no models loaded and no LLM requests. Whatever is asked,
-it answers one demo question (Wipro's EPS change); the figures, passages and pages are made
-up, and the frontend shows a banner saying so.
+it answers one demo question (Wipro's EPS change) from canned passages and replies, and the
+frontend shows a banner saying so.
 """
 import json
 import os
@@ -40,7 +40,7 @@ REPLIES = {
         {"name": "eps_24", "value": 10.44, "unit": "INR", "basis": "consolidated", "source": 1},
         {"name": "eps_24", "value": 20.89, "unit": "INR", "basis": "consolidated", "source": 2}], "missing": []},
     "compose": {"answer": "Wipro's consolidated basic EPS rose 20.31%, from INR 10.44 in FY24 to INR 12.56 in FY25 "
-                          "[S1]. (Demo answer: fake LLM, made-up figures.)", "not_found": False},
+                          "[S1]. (Canned demo answer.)", "not_found": False},
 }
 
 
