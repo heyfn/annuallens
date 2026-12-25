@@ -88,3 +88,16 @@ def test_vector_index_build_search_filter_and_incremental_update(tmp_path):
     assert stats == {**stats, "embedded": 0, "metadata_updated": 1, "unchanged": 2}
     assert calls == []
     assert index.collection.get(ids=["a"])["metadatas"][0]["row_group"] == "1/2"
+
+
+def test_vector_search_is_exact_ties_by_id_and_sees_rebuilds(tmp_path):
+    same = "TCS attrition in IT services was 13.3%"
+    docs = [doc("z", same, page=1), doc("m", same, page=2), doc("a", "TCS revenue", page=3)]
+    index = VectorIndex(tmp_path / "chroma", embedder=fake_embed, query_prefix="")
+    index.build(docs, log=lambda m: None)
+    hits = index.search("attrition", {"company": "TCS"}, k=3)
+    assert [d["id"] for d, _ in hits][:2] == ["m", "z"]  # equal scores: id order, whatever the build order
+    assert hits[0][1] == hits[1][1] and hits[0][1] > hits[2][1]
+    assert index.search("attrition", {"company": "Wipro"}) == []
+    index.build(docs + [doc("w", "Wipro attrition", company="Wipro", page=4)], log=lambda m: None)
+    assert [d["id"] for d, _ in index.search("attrition", {"company": "Wipro"})] == ["w"]  # cache reloaded

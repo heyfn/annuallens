@@ -4,12 +4,19 @@ Embeddings are computed here (sentence-transformers, normalised) and handed to C
 the model is explicit and can be swapped without touching the store. Documents are stored
 with a hash of their index text: rebuilding re-embeds only what changed, and removes
 documents that no longer exist.
+
+Search is exact, not Chroma's HNSW (DECISIONS 49): on first search every stored vector is
+loaded into one numpy matrix (11k x 384 floats, ~17 MB), and a query is scored against all
+documents passing the filter. Ties are broken by id. So results depend only on the stored
+vectors, not on how the HNSW graph happened to be built, and are identical across rebuilds.
 """
 import hashlib
 import time
 from pathlib import Path
 
-from retrieval.filters import chroma_where
+import numpy as np
+
+from retrieval.filters import matches
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_DIR = ROOT / "data" / "index" / "chroma"
@@ -50,6 +57,8 @@ class VectorIndex:
             COLLECTION, configuration={"hnsw": {"space": "cosine"}})
         self.embed = embedder or SentenceTransformerEmbedder()
         self.query_prefix = query_prefix
+        self._store = None  # (ids, texts, metadatas, unit-length matrix), loaded on first search
+        self._masks: dict = {}
 
     def build(self, docs: list[dict], log=print) -> dict:
         """Embed new or changed documents, update metadata that changed on its own (no
@@ -80,18 +89,44 @@ class VectorIndex:
             elapsed = time.perf_counter() - start
             log(f"embedded {done}/{len(todo)} in {elapsed:.0f}s "
                 f"(~{elapsed / done * (len(todo) - done) / 60:.0f} min left)")
+        self._store, self._masks = None, {}  # reload on next search
         return {"embedded": len(todo), "metadata_updated": len(meta_only), "removed": len(removed),
                 "unchanged": len(docs) - len(todo) - len(meta_only),
                 "seconds": round(time.perf_counter() - start, 1)}
 
+    def _load(self):
+        """All stored vectors as one matrix, rows in id order (not storage order, which can
+        differ between builds)."""
+        if self._store is None:
+            got = self.collection.get(include=["embeddings", "documents", "metadatas"])
+            order = sorted(range(len(got["ids"])), key=lambda i: got["ids"][i])
+            ids = [got["ids"][i] for i in order]
+            texts = [got["documents"][i] for i in order]
+            metas = [{k: v for k, v in got["metadatas"][i].items() if k != "text_hash"} for i in order]
+            matrix = np.asarray([got["embeddings"][i] for i in order], dtype=np.float32).reshape(len(ids), -1)
+            norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+            matrix /= np.where(norms == 0, 1, norms)
+            self._store = (ids, texts, metas, matrix)
+        return self._store
+
+    def _rows(self, filters: dict | None) -> np.ndarray:
+        """Row numbers of the documents passing the filters, cached per filter."""
+        key = repr(sorted((filters or {}).items()))
+        if key not in self._masks:
+            _, _, metas, _ = self._load()
+            self._masks[key] = np.array([i for i, m in enumerate(metas) if matches(m, filters)], dtype=np.int64)
+        return self._masks[key]
+
     def search(self, query: str, filters: dict | None = None, k: int = 50) -> list[tuple[dict, float]]:
-        """Top k (document, cosine similarity) pairs among documents passing the filters."""
-        result = self.collection.query(
-            query_embeddings=self.embed([self.query_prefix + query]), n_results=k,
-            where=chroma_where(filters), include=["documents", "metadatas", "distances"])
-        hits = []
-        for i, text, meta, dist in zip(result["ids"][0], result["documents"][0],
-                                       result["metadatas"][0], result["distances"][0]):
-            meta = {key: v for key, v in meta.items() if key != "text_hash"}
-            hits.append(({"id": i, "text": text, "metadata": meta}, 1.0 - dist))
-        return hits
+        """Top k (document, cosine similarity) pairs among documents passing the filters,
+        by exact search; equal scores are ordered by id."""
+        ids, texts, metas, matrix = self._load()
+        rows = self._rows(filters)
+        if len(rows) == 0:
+            return []
+        q = np.asarray(self.embed([self.query_prefix + query])[0], dtype=np.float32)
+        q /= np.linalg.norm(q) or 1.0
+        scores = matrix[rows] @ q
+        best = np.lexsort((rows, -scores))[:k]  # by score, then by row (= id order)
+        return [({"id": ids[rows[j]], "text": texts[rows[j]], "metadata": metas[rows[j]]}, float(scores[j]))
+                for j in best]

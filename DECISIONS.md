@@ -1192,9 +1192,7 @@ Each entry: what was chosen, the alternatives, and why.
   - Which documents it misses depends on how the graph was built. The previous index grew
     by inserts and deletes; this one was built fresh in a new order.
   - So rebuilding the index changes retrieval a little, and with it the LLM prompts, even
-    when no text changes. Proposed fix, not yet made: exact cosine search in numpy over the
-    stored embeddings (about 2,000 vectors per report filter, so the cost is negligible),
-    keeping Chroma for storage only.
+    when no text changes. Fixed in 49: exact search.
 - **Table ids stay positional** (`<Company>_<FY>_T0042`). They do appear in the agent's
   prompts (`| table_id: …`, so the extract step can ask for `get_table`).
   - Changing them now would change those prompts and lose the cached agent answers.
@@ -1206,6 +1204,54 @@ Each entry: what was chosen, the alternatives, and why.
 - **Alternatives:** a hash of text only (the same boilerplate on many pages would collide
   far more often); UUIDs stored on first ingest (stable, but a rebuild from the Docling
   cache would have to look up the old ones).
+
+### 49. Exact vector search in numpy; Chroma only stores
+- **Chosen:** `VectorIndex.search` no longer queries Chroma's HNSW graph.
+  - On first search it loads every stored vector into one float32 matrix (11,245 × 384,
+    about 17 MB), with rows in id order.
+  - It scores the query against every row passing the filter (cached per filter) and
+    returns the top k, with equal scores ordered by id.
+  - Chroma still stores vectors, text and metadata, and still drives the incremental
+    build (29, 48). The matrix is reloaded after a build.
+- **Why:**
+  - HNSW is approximate, and its misses depend on how the graph was built (48). Its top 50
+    shared 49.0 of 50 documents with exact search on average, and 44 for q10.
+  - So a rebuild with no text change moved hit@10 by 1–3 sources and would have changed
+    LLM prompts, invalidating cached answers and making runs on different builds
+    incomparable.
+  - At about 2,000 vectors per report filter, exact search costs a few milliseconds.
+- **Measured** (61-question set, agent-style, filtered; one source = 1.2 points):
+
+  | Config | HNSW (same embeddings) hit@5 / hit@10 | Exact hit@5 / hit@10 | Exact MRR@10 | Exact median latency |
+  |---|---|---|---|---|
+  | vector | – | 32% / 46% | 0.22 | 37 ms (HNSW: ~90 ms) |
+  | hybrid | 49% / 61% | 51% / 63% | 0.38 | 100 ms |
+  | hybrid + MiniLM rerank (default) | 45% / 58% | 46% / 61% | 0.35 | 1.25 s |
+  | + BM25 top 1 (agent) | 45% / 60% | 46% / 62% | 0.35 | 1.35 s |
+
+  - Raw questions, hit@10: vector 49%, hybrid 61%, rerank 57%, +BM25 58%.
+  - Cross-company per-company hit@10: rerank 41%. Unfiltered hit@10: hybrid and rerank 43%.
+  - Exact search is 1–3 sources better than HNSW on the same embeddings, and faster at this
+    size.
+- **Reproducibility check:**
+  1. Eval on the current index (build A).
+  2. Index directory moved aside, and a fresh index built from scratch (build B: all
+     11,245 documents re-embedded, 32 min).
+  3. Eval again.
+
+  With latency removed, the two result files are identical line for line: every summary
+  table and all 84 per-source rank rows for the 4 configs. Retrieval now depends only on
+  the stored text and the embedding model.
+- **These are the current retrieval numbers** for Phases 3 and 4. The LLM reruns use this
+  index. `eval/retrieval_results.md` stays the Phase 2 record on the old index.
+- **Alternatives:**
+  - Raise HNSW's `search_ef`: closer to exact, but still build-dependent.
+  - FAISS `IndexFlatIP`: exact, but a new dependency for what numpy does in 30 lines.
+  - Drop Chroma entirely: it still earns its place as a persistent store with
+    incremental updates.
+- **Scale note:** exact search is linear in the corpus. At 6 reports it is faster than HNSW.
+  At hundreds of reports an approximate index would come back, with a fixed build seed and
+  high `search_ef`, and the eval would have to be rerun after each rebuild.
 
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
