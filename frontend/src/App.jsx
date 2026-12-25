@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ask, getInfo, getReports } from './api.js'
 import AnswerCard from './components/AnswerCard.jsx'
+import HowItWorks from './components/HowItWorks.jsx'
 import { MoonIcon, SunIcon } from './components/icons.jsx'
+import Stats from './components/Stats.jsx'
 import ReportPills, { reportKey } from './components/ReportPills.jsx'
 import Steps from './components/Steps.jsx'
 import { answerAsText, readShareParams, shareUrl } from './share.js'
@@ -126,6 +128,10 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        <div className="space-y-3">
+          <Stats info={info} />
+          <HowItWorks />
+        </div>
         <form
           onSubmit={(e) => {
             e.preventDefault()
