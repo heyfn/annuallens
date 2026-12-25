@@ -1242,6 +1242,17 @@ Each entry: what was chosen, the alternatives, and why.
   With latency removed, the two result files are identical line for line: every summary
   table and all 84 per-source rank rows for the 4 configs. Retrieval now depends only on
   the stored text and the embedding model.
+- **Phase 3 answer eval rerun on this index** (Groq gpt-oss-120b; the run spanned the daily
+  quota and resumed from the cache):
+  - Overall still 43/61, and no question changed between right and wrong.
+  - Reference page in the prompt: 60% → 58%. q10 and q24 now get it; q13, q46 and q57 lose
+    it, and q13 is still answered correctly from another page.
+  - Reference page cited: 39% → 31%. On six lookups that are still correct (q28, q29, q35,
+    q38, q40, q46), the model cites a different page printing the same figure, or fewer
+    pages. Reports print key figures on several pages (highlights, MD&A, statements), and
+    this metric only credits the reference page. q07 and q58 moved the other way.
+  - So "cited" is a strict lower bound on correct citation. Answer accuracy and "in prompt"
+    are the numbers to compare.
 - **These are the current retrieval numbers** for Phases 3 and 4. The LLM reruns use this
   index. `eval/retrieval_results.md` stays the Phase 2 record on the old index.
 - **Alternatives:**
