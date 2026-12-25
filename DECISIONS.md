@@ -1371,6 +1371,48 @@ Each entry: what was chosen, the alternatives, and why.
 - **Examples come from `eval/questions.json` by id** (q27, q56, q13) through `/api/info`, so
   their wording matches the eval's exactly. In offline mode they are answered from the
   cache, because the cache key includes the prompt.
+  - Checked on 2026-12-25: q13 is answered offline, from the cache (5.99%, TCS FY25
+    p. 179).
+  - q27 and q56 aren't cached yet on the exact-search index. The agent eval caches them when
+    it reaches them.
+- **PDF side panel:**
+  - A citation click opens the report in an iframe at `#page=<pdf_page>`. On wide screens it
+    sits beside the answer, sticky; below 1024 px it is full screen. It has close (also Esc)
+    and open-in-new-tab.
+  - Ctrl/Cmd/middle-click still opens a new tab, because citations stay real links.
+  - The iframe is keyed on the URL, because some viewers ignore a change to `#page` alone.
+  - Phone browsers often won't render a PDF inside a page, and that can't be detected. So on
+    narrow screens the panel says so and points to the new-tab link, rather than showing an
+    unexplained grey box.
+  - Alternative: render pages with pdf.js. That gives full control and works on phones, but
+    adds a large dependency and a worker for a portfolio demo. The browser's viewer is free
+    and opens at the right page.
+- **"How the answer was worked out" card,** built in the browser from the streamed steps by a
+  tested pure function (`work.js`):
+  - The plan.
+  - Each resolved value with company, year, amount, basis and a clickable source page.
+    "From the FY25 report (comparative column)" appears when a figure came from the
+    following year's report.
+  - The restated and standalone-vs-consolidated notes, with their pages as chips.
+  - Each calculation with the values substituted in. `pct_change(a, b)` is expanded to
+    `(a − b) / b × 100`; a negative input after an operator is bracketed, as in
+    `6.06 − (−0.75)`.
+  - The raw step timeline stays, collapsed once the answer is in.
+  - Why in the browser: the API already streams everything the card needs, and a second
+    server-side summary would duplicate it.
+- **Stats strip and "How it works":**
+  - Pages and chunk counts come from `data/processed`. "Passages indexed" counts the index's
+    documents (11,245), which exceeds the chunk count (10,411) because large tables are split
+    into row groups.
+  - Accuracy comes from `eval/answer_results.json` and `eval/agent_results.json`, re-read when
+    a file appears or changes, so the agent's number shows up without a restart. Until then
+    the strip says "evaluation in progress".
+  - Held-out results are never read by the API.
+  - The pipeline diagram is plain HTML: one row per stage, marked LLM or code.
+- **Offline cache miss:** a question whose answer isn't cached gets a plain message ("isn't
+  cached yet; offline mode makes no LLM requests") instead of a provider error.
+  - Found while testing: the dummy key had been the word "offline", which the client's key
+    redaction then scrubbed out of the error text.
 - **Screenshots:** a small Node script drives headless Edge over the DevTools protocol. It
   sets a phone viewport (Edge won't open a window narrower than ~500 px, so window-size
   alone can't do 390 px), the colour scheme, and waits for the answer.

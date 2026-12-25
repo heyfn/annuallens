@@ -165,7 +165,7 @@ export default function App() {
             }}
             rows={2}
             maxLength={500}
-            placeholder="e.g. How did TCS's operating margin change from FY24 to FY25?"
+            placeholder="Ask about revenue, margins, EPS, headcount, risks…"
             className="max-h-48 min-h-14 w-full resize-none rounded-lg border border-line bg-bg px-4 py-3 [field-sizing:content] text-base outline-none placeholder:text-muted focus:border-accent"
           />
           <ReportPills reports={reports} selected={selected} onChange={setSelected} disabled={running} />

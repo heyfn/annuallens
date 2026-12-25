@@ -123,3 +123,16 @@ def test_info_reads_eval_files_and_notices_the_agent_result_appearing(tmp_path, 
 def test_examples_exist_in_the_main_question_set():
     from api.app import EXAMPLE_IDS, example_questions
     assert [e["id"] for e in example_questions()] == list(EXAMPLE_IDS)
+
+
+def test_offline_cache_miss_gets_a_plain_message():
+    from api.app import OFFLINE_MISS
+    from llm.client import LLMError
+
+    class Miss:
+        def answer(self, question, on_step=None):
+            raise LLMError(f"groq HTTP 403: {OFFLINE_MISS}")
+
+    client = TestClient(create_app(lambda reports: Miss(), reports=REPORTS, mode="offline"))
+    evs = events(client.post("/api/ask", json={"question": "Something new?"}))
+    assert evs[0]["type"] == "error" and evs[0]["message"].startswith("Offline mode: this question's answer isn't cached")

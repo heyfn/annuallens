@@ -36,6 +36,7 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 EVAL_DIR = ROOT / "eval"
 MODES = ("live", "offline", "fake")
+OFFLINE_MISS = "offline mode: this answer is not in the cache"
 # Main-set questions the agent answers correctly; their text is read from eval/questions.json,
 # so it matches the eval's exactly and offline mode finds the cached answers.
 EXAMPLE_IDS = ("q27", "q56", "q13")
@@ -149,11 +150,11 @@ def default_agent_factory(mode: str):
 
     if mode == "offline":
         # Groq only, so the cache keys match the eval's; every network call is refused.
-        refuse = httpx.MockTransport(lambda request: httpx.Response(
-            403, text="offline mode: this answer is not in the cache"))
-        llm = LLM(providers=("groq",), transport=refuse, env={"GROQ_API_KEY": "offline"})
+        # (The dummy key must not be a word of the message: the client redacts the key from errors.)
+        refuse = httpx.MockTransport(lambda request: httpx.Response(403, text=OFFLINE_MISS))
+        llm = LLM(providers=("groq",), transport=refuse, env={"GROQ_API_KEY": "dummy-key-never-sent"})
     else:
-        llm = LLM()  # interactive use may fall back from Groq to Gemini (CLAUDE.md)
+        llm = LLM()  # interactive use may fall back from Groq to Gemini (project rules)
     tools = Tools()
     return lambda reports: Agent(tools, llm, reports)
 
@@ -211,7 +212,10 @@ def create_app(agent_factory=None, reports: set | None = None, mode: str | None 
                 except RateLimitExhausted:
                     events.put({"type": "error", "message": "The free LLM quota is used up for now. Try again later."})
                 except LLMError as error:
-                    events.put({"type": "error", "message": f"LLM error: {error}"})
+                    message = (f"Offline mode: this question's answer isn't cached yet, and offline mode makes no "
+                               f"LLM requests. Try one of the example questions." if OFFLINE_MISS in str(error)
+                               else f"LLM error: {error}")
+                    events.put({"type": "error", "message": message})
                 except Exception as error:  # shown to the user rather than a broken stream
                     events.put({"type": "error", "message": f"{type(error).__name__}: {error}"})
                 finally:
