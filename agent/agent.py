@@ -191,6 +191,20 @@ def add_notes(answer: str, variables: list[dict], resolved: dict) -> str:
     return " ".join([answer.strip(), *("Note: " + s for s in sentences)]).strip()
 
 
+class StepLog(list):
+    """result["steps"], which also hands each step to a callback as it is appended, so a caller
+    (the API) can show steps live while the agent is still working."""
+
+    def __init__(self, on_step=None):
+        super().__init__()
+        self.on_step = on_step
+
+    def append(self, step: dict) -> None:
+        super().append(step)
+        if self.on_step:
+            self.on_step(step)
+
+
 class Agent:
     def __init__(self, tools: Tools | None = None, llm: LLM | None = None, reports: set | None = None):
         self.tools = tools or Tools()
@@ -243,8 +257,9 @@ class Agent:
         return added
 
     # ---------- main ----------
-    def answer(self, question: str) -> dict:
-        result = {"question": question, "steps": [], "sources": [], "llm_calls": 0, "llm_s": 0.0,
+    def answer(self, question: str, on_step=None) -> dict:
+        """on_step(step) is called with each step as it happens (optional)."""
+        result = {"question": question, "steps": StepLog(on_step), "sources": [], "llm_calls": 0, "llm_s": 0.0,
                   "retrieval_s": 0.0, "provider": None, "model": None, "cached": None}
         try:
             return self._answer(question, result)

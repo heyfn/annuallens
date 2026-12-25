@@ -1,0 +1,98 @@
+"""API with the fake agent (real agent code, canned LLM and passages) and stubs: no models, no network."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+import api.fake
+from api.app import answer_parts, create_app, split_notes
+from llm.client import RateLimitExhausted
+
+REPORTS = {(c, fy) for c in ("Infosys", "TCS", "Wipro") for fy in ("FY24", "FY25")}
+
+
+@pytest.fixture(autouse=True)
+def no_delay(monkeypatch):
+    monkeypatch.setattr(api.fake, "DELAY_S", 0)
+
+
+def events(response):
+    return [json.loads(line) for line in response.text.splitlines()]
+
+
+def test_reports_and_mode():
+    client = TestClient(create_app(reports=REPORTS, mode="fake"))
+    body = client.get("/api/reports").json()
+    assert body["mode"] == "fake" and len(body["reports"]) == 6
+    assert {"company": "TCS", "fiscal_year": "FY25", "pdf": "/api/pdf/TCS/FY25"} in body["reports"]
+
+
+def test_ask_streams_steps_then_answer_with_linked_citations():
+    client = TestClient(create_app(reports=REPORTS, mode="fake"))
+    evs = events(client.post("/api/ask", json={"question": "How did Wipro's EPS change?"}))
+    kinds = [e["type"] for e in evs]
+    assert kinds[-1] == "answer" and set(kinds[:-1]) == {"step"}
+    assert [e["step"]["step"] for e in evs[:-1]][0] == "plan"
+    answer = evs[-1]["answer"]
+    assert answer["not_found"] is False and round(answer["value"], 2) == 20.31
+    cite = answer["citations"][0]
+    assert cite["label"] == "Wipro FY25, p. 287" and cite["url"] == "/api/pdf/Wipro/FY25#page=273"
+    assert {"cite": [0]} in answer["parts"]
+    assert answer["sources"][0] == {"label": "Wipro FY25, p. 287", "url": "/api/pdf/Wipro/FY25#page=273"}
+    assert answer["notes"] and "restated" in json.dumps(answer["notes"])
+
+
+def test_ask_rejects_unknown_or_empty_report_choice():
+    client = TestClient(create_app(reports=REPORTS, mode="fake"))
+    assert client.post("/api/ask", json={"question": "Revenue?", "reports": []}).status_code == 400
+    bad = {"question": "Revenue?", "reports": [{"company": "Acme", "fiscal_year": "FY25"}]}
+    assert client.post("/api/ask", json=bad).status_code == 400
+    assert client.post("/api/ask", json={"question": ""}).status_code == 422
+
+
+def test_chosen_reports_reach_the_agent():
+    seen = {}
+
+    class Stub:
+        def answer(self, question, on_step=None):
+            return {"answer": "Not found in the reports", "citations": [], "not_found": True}
+
+    def factory(reports):
+        seen["reports"] = reports
+        return Stub()
+
+    client = TestClient(create_app(factory, reports=REPORTS, mode="live"))
+    evs = events(client.post("/api/ask", json={"question": "TCS revenue?",
+                                               "reports": [{"company": "TCS", "fiscal_year": "FY25"}]}))
+    assert seen["reports"] == {("TCS", "FY25")} and evs[-1]["answer"]["not_found"] is True
+
+
+def test_quota_exhausted_becomes_an_error_event():
+    class Broke:
+        def answer(self, question, on_step=None):
+            raise RateLimitExhausted("all providers rate-limited", None)
+
+    client = TestClient(create_app(lambda reports: Broke(), reports=REPORTS, mode="live"))
+    evs = events(client.post("/api/ask", json={"question": "TCS revenue?"}))
+    assert evs == [{"type": "error", "message": "The free LLM quota is used up for now. Try again later."}]
+
+
+def test_pdf_only_serves_known_reports(tmp_path, monkeypatch):
+    monkeypatch.setattr("api.app.RAW_DIR", tmp_path)
+    (tmp_path / "tcs_FY25.pdf").write_bytes(b"%PDF-1.4 demo")
+    client = TestClient(create_app(reports=REPORTS, mode="fake"))
+    response = client.get("/api/pdf/TCS/FY25")
+    assert response.status_code == 200 and response.headers["content-type"] == "application/pdf"
+    assert client.get("/api/pdf/TCS/FY24").status_code == 404   # known but file missing
+    assert client.get("/api/pdf/..%2F..%2Fsecrets/FY25").status_code == 404
+
+
+def test_answer_parts_links_only_known_labels():
+    cites = [{"label": "TCS FY25, p. 179"}, {"label": "TCS FY24, p. 201"}]
+    parts = answer_parts("Margin rose [TCS FY25, p. 179; TCS FY24, p. 201] (see [note]).", cites)
+    assert parts == [{"text": "Margin rose "}, {"cite": [0, 1]}, {"text": " (see [note])."}]
+
+
+def test_split_notes():
+    assert split_notes("EPS rose 20%. Note: FY24 was restated. Note: standalone was 9.") == (
+        "EPS rose 20%.", ["FY24 was restated.", "standalone was 9."])

@@ -1253,6 +1253,50 @@ Each entry: what was chosen, the alternatives, and why.
   At hundreds of reports an approximate index would come back, with a fixed build seed and
   high `search_ef`, and the eval would have to be rerun after each rebuild.
 
+### 50. Phase 6 backend: FastAPI that streams the agent's steps
+- **Chosen:** `api/app.py`, with three endpoints:
+  - `GET /api/reports`
+  - `POST /api/ask`, which returns NDJSON: one `step` event per agent step as it happens,
+    then one `answer` or `error` event.
+  - `GET /api/pdf/{company}/{fy}`, which serves the PDF. Citation links add `#page=<pdf_page>`,
+    and browsers' built-in viewers open at that page.
+- **Why stream:** one question takes 2–4 LLM calls, 5–30 s live. Showing the plan and each
+  retrieval as it happens explains the agent better than a spinner, and the steps panel is
+  half the point of the UI.
+  - The agent hook is one line: `answer(question, on_step=...)`. `result["steps"]` became a
+    list that also calls the callback on each append (`StepLog`), so none of the dozen
+    places that record steps changed. Without a callback it behaves exactly as before, and
+    the eval is unaffected.
+- **Alternatives for streaming:**
+  - Server-sent events: the browser's `EventSource` only does GET, and the question doesn't
+    belong in a URL.
+  - WebSocket: two-way, which isn't needed.
+  - Polling a job id: needs job state on the server.
+  - NDJSON over a normal POST, read with `fetch` plus a stream reader, needs none of these.
+- **Choosing reports** reuses the agent's existing `reports` argument. Each request builds a
+  cheap `Agent(tools, llm, reports)`, and the models load once.
+  - With all six reports selected, the planner prompt is the eval's, so its answers hit the
+    LLM cache.
+- **One question at a time:** a lock around the agent. The models are shared, and there is one
+  free-tier quota; concurrent users aren't a goal.
+- **Errors arrive as an event**, not a broken stream. That includes "free quota used up",
+  which says so plainly rather than falling over.
+- **LLM modes**, set with `ANNUALLENS_LLM`:
+  - `live` (default): Groq, falling back to Gemini. CLAUDE.md allows the fallback for
+    interactive use.
+  - `offline`: cached answers only. Groq-only provider chain, because the cache key includes
+    the chain, so this matches the eval's entries. The HTTP transport refuses every call
+    and the key is a dummy, so nothing can reach a provider by accident.
+  - `fake`: the real agent code with canned passages and canned LLM replies (`api/fake.py`).
+    It needs no models and no network, so the frontend can be built while the eval holds
+    the quota. Its answer and pages are made up, and the UI shows a banner saying so.
+- **PDF serving:** only the six known (company, year) pairs map to a file, so the URL can't
+  name any other path. The server is meant to listen on 127.0.0.1.
+- **Upload not built.** CLAUDE.md asks for "upload or select". Docling takes 1.5–2 hours per
+  report on this CPU, so upload would need a job queue and progress page, plus re-indexing
+  while the server runs. Selecting among the indexed reports covers the demo. Upload is the
+  first thing to add if the corpus grows.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

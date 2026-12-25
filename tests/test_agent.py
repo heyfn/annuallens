@@ -187,3 +187,20 @@ def test_rank_results():
                "wip": {"value": -0.7485, "unit": "%"}}
     assert rank_results(results) == "inf 6.065 % > tcs 5.991 % > wip -0.7485 %"
     assert rank_results({"a": {"value": 1, "unit": "%"}, "b": {"value": 2, "unit": "INR"}}) == ""
+
+
+def test_on_step_sees_each_step_as_it_happens():
+    tools = FakeTools({("Wipro", "FY25"): [passage("p273", "Wipro", "FY25", 273, "287")],
+                       ("Wipro", "FY24"): [passage("p248", "Wipro", "FY24", 248, "258")]})
+    llm = ScriptedLLM(
+        plan=PLAN_Q27,
+        extract={"candidates": [
+            {"name": "eps_25", "value": 12.56, "unit": "INR", "basis": "consolidated", "source": 1},
+            {"name": "eps_24", "value": 10.44, "unit": "INR", "basis": "consolidated", "source": 2}],
+            "missing": []},
+        compose={"answer": "EPS rose 20.31% [S1].", "not_found": False})
+    seen = []
+    result = Agent(tools, llm, REPORTS).answer(Q27, on_step=lambda step: seen.append(step["step"]))
+    assert seen == [s["step"] for s in result["steps"]]
+    assert seen[0] == "plan" and "retrieve" in seen and seen[-1] == "compose"
+    assert json.loads(json.dumps(result["steps"]))  # still a plain JSON list
