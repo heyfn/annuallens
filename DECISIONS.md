@@ -1342,6 +1342,39 @@ Each entry: what was chosen, the alternatives, and why.
   - Vitest must run from an upper-case drive path (`D:\…`). From `d:\…` it loads twice and
     finds no tests: a Windows path-case quirk, not a code problem.
 
+### 52. Frontend polish: tested contrast, dark mode, PDF panel, the agent's work
+- **Colour tokens with a contrast test.**
+  - All colours are CSS variables in `index.css`, one set for light and one for dark, mapped
+    to Tailwind names (`text-muted`, `bg-surface`, …). Components never name a raw colour
+    for text.
+  - `theme.test.js` parses both sets and computes the WCAG contrast ratio of every
+    text/background pair the UI uses. It fails below 4.5:1.
+  - Why a test rather than a one-off check: a later "slightly lighter grey" can't silently
+    break AA. Tailwind's default `stone-400`, used for metadata in the first version, was
+    2.5:1 on white and would have failed.
+- **Dark mode:**
+  - A class on `<html>`, set by an inline script before first paint, so the page doesn't
+    flash light.
+  - It follows the system setting until the user picks, and the choice is saved in
+    localStorage.
+- **Companies are told apart by colour:** each company has a text badge (Infosys blue, TCS
+  violet, Wipro amber). The same colours are used for report pills and citation chips, so a
+  cross-company answer shows at a glance which figure came from which report. There are no
+  logos, so no brand assets are used.
+- **Layout:** one column (max 64rem). The report picker became toggle pills inside the
+  question card, which wrap on a phone where a sidebar wouldn't fit. Buttons are at least
+  40 px tall for touch, and the question box grows with its text (CSS `field-sizing`).
+- **Copy and share:**
+  - "Copy" copies the question, the answer and its sources as plain text.
+  - "Share link" copies `?q=…`, plus `&reports=…` when only some reports are selected. The
+    link asks the question on open.
+- **Examples come from `eval/questions.json` by id** (q27, q56, q13) through `/api/info`, so
+  their wording matches the eval's exactly. In offline mode they are answered from the
+  cache, because the cache key includes the prompt.
+- **Screenshots:** a small Node script drives headless Edge over the DevTools protocol. It
+  sets a phone viewport (Edge won't open a window narrower than ~500 px, so window-size
+  alone can't do 390 px), the colour scheme, and waits for the answer.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.

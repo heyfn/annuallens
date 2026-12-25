@@ -1,5 +1,102 @@
 @import "tailwindcss";
 
+/* Dark mode follows a .dark class on <html> (set before first paint in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens. Every text/background pair used is checked for WCAG AA (4.5:1) in
+   src/theme.test.js, in both themes, so change a value here and the test tells you. */
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #efefeb;
+  --line: #dcdcd6;
+  --ink: #1b1b19;
+  --muted: #595953;
+  --accent: #0d6b63;
+  --accent-soft: #e3f2ef;
+  --accent-soft-ink: #0b544e;
+  --button: #0d6b63;
+  --button-ink: #ffffff;
+  --note: #fbf3dc;
+  --note-ink: #5e4205;
+  --error: #fbe9e9;
+  --error-ink: #8f1d1d;
+  --banner: #fff1cc;
+  --banner-ink: #5e4205;
+  --infosys: #e6eefc;
+  --infosys-ink: #1b4aa8;
+  --tcs: #efe8fc;
+  --tcs-ink: #5426a8;
+  --wipro: #fcefe2;
+  --wipro-ink: #84400e;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #101214;
+  --surface: #181b1e;
+  --surface-2: #22262a;
+  --line: #33383d;
+  --ink: #ebebe8;
+  --muted: #a6abb0;
+  --accent: #63d2c5;
+  --accent-soft: #15302d;
+  --accent-soft-ink: #9fe6dc;
+  --button: #63d2c5;
+  --button-ink: #0a2421;
+  --note: #2b2512;
+  --note-ink: #f0d596;
+  --error: #361919;
+  --error-ink: #f5b8b8;
+  --banner: #352c10;
+  --banner-ink: #f2db9c;
+  --infosys: #162843;
+  --infosys-ink: #abc8ff;
+  --tcs: #271c43;
+  --tcs-ink: #ccb8ff;
+  --wipro: #362512;
+  --wipro-ink: #f5c291;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-button: var(--button);
+  --color-button-ink: var(--button-ink);
+  --color-note: var(--note);
+  --color-note-ink: var(--note-ink);
+  --color-error: var(--error);
+  --color-error-ink: var(--error-ink);
+  --color-banner: var(--banner);
+  --color-banner-ink: var(--banner-ink);
+  --color-infosys: var(--infosys);
+  --color-infosys-ink: var(--infosys-ink);
+  --color-tcs: var(--tcs);
+  --color-tcs-ink: var(--tcs-ink);
+  --color-wipro: var(--wipro);
+  --color-wipro-ink: var(--wipro-ink);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
 body {
-  @apply bg-stone-50 text-stone-900 antialiased;
+  @apply bg-bg font-sans text-ink antialiased;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }

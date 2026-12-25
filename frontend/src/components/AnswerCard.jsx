@@ -1,86 +1,109 @@
-// The answer with clickable citations. Each citation opens the report PDF at the cited page.
-
-function CitationLink({ citation }) {
-  return (
-    <a
-      href={citation.url}
-      target="_blank"
-      rel="noreferrer"
-      title={`Open the ${citation.company} ${citation.fiscal_year} report at PDF page ${citation.pdf_page}`}
-      className="mx-0.5 inline-block rounded bg-teal-50 px-1.5 py-0.5 align-baseline text-xs font-medium whitespace-nowrap text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100"
-    >
-      {citation.label}
-    </a>
-  )
-}
+// The answer with clickable page citations, notes, sources, and copy / share buttons.
+import { useState } from 'react'
+import { Citation } from './Company.jsx'
+import { CheckIcon, CopyIcon, LinkIcon } from './icons.jsx'
 
 // parts: [{text}, {cite: [indices into citations]}] from the API
-function Parts({ parts, citations }) {
+function Parts({ parts, citations, onCite }) {
   return parts.map((part, i) =>
     'cite' in part ? (
-      part.cite.map((j) => <CitationLink key={`${i}-${j}`} citation={citations[j]} />)
+      part.cite.map((j) => <Citation key={`${i}-${j}`} citation={citations[j]} onOpen={onCite} />)
     ) : (
       <span key={i}>{part.text}</span>
     ),
   )
 }
 
+function CopyButton({ label, done, getText }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(getText())
+          setCopied(true)
+          setTimeout(() => setCopied(false), 1800)
+        } catch {
+          // clipboard blocked: nothing to do
+        }
+      }}
+      className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted hover:bg-surface-2 hover:text-ink"
+    >
+      {copied ? <CheckIcon /> : label === 'Copy' ? <CopyIcon /> : <LinkIcon />}
+      <span aria-live="polite">{copied ? done : label}</span>
+    </button>
+  )
+}
+
 function Meta({ answer }) {
   const items = [
     `${answer.llm_calls} LLM call${answer.llm_calls === 1 ? '' : 's'}`,
-    answer.cached ? 'cached' : null,
+    answer.cached ? 'from cache' : null,
     answer.retrieval_s != null ? `retrieval ${answer.retrieval_s} s` : null,
-    answer.llm_s != null ? `LLM ${answer.llm_s} s` : null,
-    answer.provider ? `${answer.provider} ${answer.model}` : null,
+    answer.llm_s != null && !answer.cached ? `LLM ${answer.llm_s} s` : null,
+    answer.model ? answer.model : null,
   ].filter(Boolean)
-  return <p className="mt-4 text-xs text-stone-400">{items.join(' · ')}</p>
+  return <p className="tabular text-xs text-muted">{items.join(' · ')}</p>
 }
 
-export default function AnswerCard({ answer }) {
+export default function AnswerCard({ answer, copyText, shareLink, onCite }) {
+  const actions = (
+    <div className="flex items-center gap-1">
+      <CopyButton label="Copy" done="Copied" getText={copyText} />
+      <CopyButton label="Share link" done="Link copied" getText={shareLink} />
+    </div>
+  )
+
   if (answer.not_found) {
     return (
-      <section className="rounded-lg border border-stone-200 bg-stone-100 p-5">
-        <p className="font-medium text-stone-700">Not found in the reports</p>
-        <p className="mt-1 text-sm text-stone-500">
+      <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <h2 className="text-lg font-semibold">Not found in the reports</h2>
+        <p className="mt-1 text-muted">
           The selected reports don't contain enough to answer this, so AnnualLens doesn't guess.
           {answer.reason ? ` (${answer.reason})` : ''}
         </p>
-        <Meta answer={answer} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <Meta answer={answer} />
+          {actions}
+        </div>
       </section>
     )
   }
 
   return (
-    <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <p className="leading-7">
-        <Parts parts={answer.parts} citations={answer.citations} />
+    <section className="rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+      <h2 className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Answer</h2>
+      <p className="text-[17px] leading-8">
+        <Parts parts={answer.parts} citations={answer.citations} onCite={onCite} />
       </p>
       {answer.notes.length > 0 && (
-        <div className="mt-4 space-y-1 rounded-md bg-amber-50 p-3 text-sm leading-6 text-amber-900">
+        <div className="mt-4 space-y-1.5 rounded-lg bg-note p-3.5 text-sm leading-6 text-note-ink">
           {answer.notes.map((note, i) => (
             <p key={i}>
-              <span className="font-medium">Note: </span>
-              <Parts parts={note} citations={answer.citations} />
+              <span className="font-semibold">Note: </span>
+              <Parts parts={note} citations={answer.citations} onCite={onCite} />
             </p>
           ))}
         </div>
       )}
       {answer.citations.length > 0 && (
-        <div className="mt-4 border-t border-stone-100 pt-3">
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-stone-500">Sources</h3>
-          <ul className="space-y-0.5 text-sm">
+        <div className="mt-5 border-t border-line pt-4">
+          <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Sources</h3>
+          <ul className="flex flex-wrap gap-2">
             {answer.citations.map((c) => (
-              <li key={c.label}>
-                <a href={c.url} target="_blank" rel="noreferrer" className="text-teal-800 hover:underline">
-                  {c.label}
-                </a>
-                <span className="text-stone-400"> · PDF page {c.pdf_page}</span>
+              <li key={c.label} className="flex items-center gap-1.5 text-sm">
+                <Citation citation={c} onOpen={onCite} className="ml-0" />
+                <span className="tabular text-xs text-muted">PDF p. {c.pdf_page}</span>
               </li>
             ))}
           </ul>
         </div>
       )}
-      <Meta answer={answer} />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+        <Meta answer={answer} />
+        {actions}
+      </div>
     </section>
   )
 }

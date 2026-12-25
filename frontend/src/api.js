@@ -24,6 +24,12 @@ export async function getReports() {
   return response.json()
 }
 
+export async function getInfo() {
+  const response = await fetch('/api/info')
+  if (!response.ok) throw await failure(response)
+  return response.json()
+}
+
 // reports: [{company, fiscal_year}] or null for all. onEvent gets each {type, ...} event.
 export async function ask(question, reports, onEvent, signal) {
   const response = await fetch('/api/ask', {
