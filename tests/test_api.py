@@ -136,3 +136,59 @@ def test_offline_cache_miss_gets_a_plain_message():
     client = TestClient(create_app(lambda reports: Miss(), reports=REPORTS, mode="offline"))
     evs = events(client.post("/api/ask", json={"question": "Something new?"}))
     assert evs[0]["type"] == "error" and evs[0]["message"].startswith("Offline mode: this question's answer isn't cached")
+
+
+def test_models_warm_up_at_start_and_questions_wait_for_them():
+    import threading
+    import time
+
+    release, calls = threading.Event(), []
+
+    class SlowTools:
+        def retrieve(self, query, company, fy, top_k=None):
+            calls.append(query)
+            release.wait(5)  # "loading the models"
+            return []
+
+    class Agent:
+        tools = SlowTools()
+
+        def answer(self, question, on_step=None):
+            return {"answer": "Not found in the reports", "citations": [], "not_found": True}
+
+    app = create_app(lambda reports: Agent(), reports=REPORTS, mode="live", warm_up=True)
+    with TestClient(app) as client:  # the context manager runs start-up
+        assert client.get("/api/status").json()["ready"] is False
+        answers = []
+        asker = threading.Thread(target=lambda: answers.append(client.post("/api/ask", json={"question": "TCS revenue?"})))
+        asker.start()
+        time.sleep(0.3)
+        assert not answers  # the question waits for the models
+        release.set()
+        asker.join(5)
+        status = client.get("/api/status").json()
+        assert status["ready"] is True and status["error"] is None and status["seconds"] is not None
+        assert events(answers[0])[-1]["answer"]["not_found"] is True
+        assert calls == ["warm up"]  # loaded once, at start-up
+
+
+def test_failed_warm_up_is_reported():
+    class Broken:
+        class tools:
+            @staticmethod
+            def retrieve(*args, **kwargs):
+                raise OSError("model files missing")
+
+    with TestClient(create_app(lambda reports: Broken(), reports=REPORTS, mode="live", warm_up=True)) as client:
+        for _ in range(50):
+            status = client.get("/api/status").json()
+            if status["error"]:
+                break
+            __import__("time").sleep(0.05)
+        assert status == {"ready": False, "error": "OSError: model files missing", "seconds": None, "mode": "live"}
+        evs = events(client.post("/api/ask", json={"question": "TCS revenue?"}))
+        assert "failed to load" in evs[0]["message"]
+
+
+def test_fake_mode_is_ready_at_once():
+    assert TestClient(create_app(reports=REPORTS, mode="fake")).get("/api/status").json()["ready"] is True

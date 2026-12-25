@@ -24,6 +24,12 @@ export async function getReports() {
   return response.json()
 }
 
+export async function getStatus() {
+  const response = await fetch('/api/status')
+  if (!response.ok) throw await failure(response)
+  return response.json()
+}
+
 export async function getInfo() {
   const response = await fetch('/api/info')
   if (!response.ok) throw await failure(response)

@@ -5,6 +5,8 @@
     set ANNUALLENS_LLM=fake & uvicorn api.app:app         # canned demo, no models, no network
 
 Endpoints
+  GET  /api/status               {ready, error, seconds}: the models load in the background at
+                                 start-up (~25 s), so the first question doesn't wait for them
   GET  /api/reports              the reports the agent can search, and the LLM mode
   GET  /api/info                 corpus stats, eval accuracy (read from eval/*_results.json
                                  whenever they change), example questions from eval/questions.json
@@ -21,6 +23,8 @@ import os
 import queue
 import re
 import threading
+import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -159,20 +163,59 @@ def default_agent_factory(mode: str):
     return lambda reports: Agent(tools, llm, reports)
 
 
-def create_app(agent_factory=None, reports: set | None = None, mode: str | None = None) -> FastAPI:
+def create_app(agent_factory=None, reports: set | None = None, mode: str | None = None,
+               warm_up: bool | None = None) -> FastAPI:
+    """warm_up: load the models at start-up. Default: yes for the real agent; no for fake mode
+    and for an injected agent_factory (tests)."""
     mode = mode or os.environ.get("ANNUALLENS_LLM", "live")
     if mode not in MODES:
         raise ValueError(f"ANNUALLENS_LLM must be one of {MODES}, got {mode!r}")
     known = reports if reports is not None else available_reports()
-    state = {"factory": agent_factory}
+    if warm_up is None:
+        warm_up = agent_factory is None and mode != "fake"
+    state = {"factory": agent_factory, "error": None, "seconds": None, "started": False}
+    ready = threading.Event()  # set when the models are loaded (or loading failed)
+    if not warm_up:
+        ready.set()
     lock = threading.Lock()  # one question at a time: shared models, and one free-tier quota
+    start_lock = threading.Lock()
 
     def factory():
         if state["factory"] is None:
             state["factory"] = default_agent_factory(mode)
         return state["factory"]
 
-    app = FastAPI(title="AnnualLens")
+    def load_models():
+        """Build the agent and run one retrieval, which loads the embedder and the reranker
+        (the eval warms up the same way)."""
+        started = time.perf_counter()
+        try:
+            agent = factory()(known)
+            company, fy = sorted(known)[0]
+            agent.tools.retrieve("warm up", company, fy)
+            state["seconds"] = round(time.perf_counter() - started, 1)
+        except Exception as error:
+            state["error"] = f"{type(error).__name__}: {error}"
+        finally:
+            ready.set()
+
+    def start_warm_up():
+        with start_lock:
+            if not ready.is_set() and not state["started"]:
+                state["started"] = True
+                threading.Thread(target=load_models, daemon=True).start()
+
+    @asynccontextmanager
+    async def lifespan(app):
+        start_warm_up()  # in the background: the server answers /api/status meanwhile
+        yield
+
+    app = FastAPI(title="AnnualLens", lifespan=lifespan)
+
+    @app.get("/api/status")
+    def status():
+        return {"ready": ready.is_set() and not state["error"], "error": state["error"],
+                "seconds": state["seconds"], "mode": mode}
 
     @app.get("/api/reports")
     def list_reports():
@@ -202,9 +245,14 @@ def create_app(agent_factory=None, reports: set | None = None, mode: str | None 
             raise HTTPException(400, "choose at least one of the available reports")
         events: queue.Queue = queue.Queue()
 
+        start_warm_up()  # no-op unless the server skipped start-up (e.g. a test client)
+
         def work():
+            ready.wait()  # a question asked during start-up waits for the models instead of loading them again
             with lock:
                 try:
+                    if state["error"]:
+                        raise RuntimeError(f"the models failed to load: {state['error']}")
                     agent = factory()(chosen)
                     result = agent.answer(request.question.strip(),
                                           on_step=lambda step: events.put({"type": "step", "step": step}))

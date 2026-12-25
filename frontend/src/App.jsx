@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ask, getInfo, getReports } from './api.js'
+import { ask, getInfo, getReports, getStatus } from './api.js'
 import AnswerCard from './components/AnswerCard.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import PdfPanel from './components/PdfPanel.jsx'
@@ -50,7 +50,8 @@ export default function App() {
   const [steps, setSteps] = useState([])
   const [answer, setAnswer] = useState(null)
   const [error, setError] = useState('')
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(false) // reports loaded
+  const [modelsReady, setModelsReady] = useState(false) // the API has loaded its models
   const [viewer, setViewer] = useState(null) // the citation shown in the PDF panel
   const closeViewer = useCallback(() => setViewer(null), [])
   const abort = useRef(null)
@@ -70,14 +71,30 @@ export default function App() {
     getInfo().then(setInfo).catch(() => {})
   }, [])
 
-  // A shared link (?q=...) asks its question once the reports are loaded.
+  // The API loads its models in the background at start-up; poll until it says ready.
   useEffect(() => {
-    if (ready && shared.current.question) {
+    let timer
+    const poll = () =>
+      getStatus()
+        .then((s) => {
+          if (s.ready) setModelsReady(true)
+          else if (s.error) setError(`The models failed to load: ${s.error}`)
+          else timer = setTimeout(poll, 1000)
+        })
+        .catch(() => (timer = setTimeout(poll, 2000)))
+    poll()
+    return () => clearTimeout(timer)
+  }, [])
+  const canAsk = ready && modelsReady
+
+  // A shared link (?q=...) asks its question once the reports and models are ready.
+  useEffect(() => {
+    if (canAsk && shared.current.question) {
       const q = shared.current.question
       shared.current.question = ''
       submit(q)
     }
-  }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [canAsk]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // null = all reports: the same agent prompt as the eval, so cached answers are reused
   const chosenReports = () =>
@@ -85,7 +102,7 @@ export default function App() {
 
   async function submit(text = question) {
     const q = text.trim()
-    if (!q || running || !selected.size) return
+    if (!q || running || !selected.size || !canAsk) return
     setQuestion(q)
     setAsked(q)
     setSteps([])
@@ -181,11 +198,17 @@ export default function App() {
             ) : (
               <button
                 type="submit"
-                disabled={!ready || !question.trim() || !selected.size}
+                disabled={!canAsk || !question.trim() || !selected.size}
                 className="min-h-10 rounded-lg bg-button px-5 text-sm font-semibold text-button-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Ask
               </button>
+            )}
+            {ready && !modelsReady && (
+              <span role="status" className="flex items-center gap-2 text-sm text-muted">
+                <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+                Loading models… (about 25 s after the server starts)
+              </span>
             )}
             {ready && !selected.size && <span className="text-sm text-muted">Select at least one report.</span>}
           </div>
@@ -197,7 +220,7 @@ export default function App() {
                   <button
                     key={ex.id}
                     type="button"
-                    disabled={running || !ready}
+                    disabled={running || !canAsk}
                     onClick={() => submit(ex.question)}
                     className="rounded-lg border border-line px-3 py-2 text-left text-sm text-ink hover:border-accent hover:bg-accent-soft hover:text-accent-soft-ink disabled:opacity-50"
                   >

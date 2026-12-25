@@ -1413,6 +1413,18 @@ Each entry: what was chosen, the alternatives, and why.
   cached yet; offline mode makes no LLM requests") instead of a provider error.
   - Found while testing: the dummy key had been the word "offline", which the client's key
     redaction then scrubbed out of the error text.
+- **Models load at start-up, not on the first question.**
+  - A FastAPI lifespan hook starts a background thread that builds the agent's tools and runs
+    one retrieval, which loads the embedder and reranker. That is the eval's warm-up.
+  - `GET /api/status` reports `{ready, error, seconds}`. The UI polls it and shows "Loading
+    models…", with Ask disabled, until ready.
+  - A question that arrives during loading waits for the same load rather than starting a
+    second one. A failed load is reported in the status and the UI.
+  - In the background, not blocking start-up, so the page and `/api/status` answer during
+    the load.
+  - Measured in offline mode: models ready 26.7 s after start; the first question (q13,
+    cached) then took 4.1 s. Before this change the first question paid the load as well.
+  - Fake mode and tests with an injected agent skip the warm-up.
 - **Screenshots:** a small Node script drives headless Edge over the DevTools protocol. It
   sets a phone viewport (Edge won't open a window narrower than ~500 px, so window-size
   alone can't do 390 px), the colour scheme, and waits for the answer.
