@@ -96,3 +96,29 @@ def test_answer_parts_links_only_known_labels():
 def test_split_notes():
     assert split_notes("EPS rose 20%. Note: FY24 was restated. Note: standalone was 9.") == (
         "EPS rose 20%.", ["FY24 was restated.", "standalone was 9."])
+
+
+def test_info_reads_eval_files_and_notices_the_agent_result_appearing(tmp_path, monkeypatch):
+    rows = [{"type": "lookup", "correct": True, "model": "m"}, {"type": "lookup", "correct": False, "model": "m"},
+            {"type": "not_found", "correct": True, "model": "m"}]
+    (tmp_path / "answer_results.json").write_text(json.dumps(rows), encoding="utf-8")
+    (tmp_path / "questions.json").write_text(json.dumps({"questions": [
+        {"id": "q13", "question": "TCS growth?"}, {"id": "q27", "question": "Wipro EPS?"}]}), encoding="utf-8")
+    monkeypatch.setattr("api.app.EVAL_DIR", tmp_path)
+    monkeypatch.setattr("api.app.corpus_stats", lambda _: {"reports": 6, "pages": 2399, "chunks": 1, "passages": 2})
+    client = TestClient(create_app(reports=REPORTS, mode="fake"))
+
+    body = client.get("/api/info").json()
+    assert body["stats"]["pages"] == 2399
+    assert body["eval"]["answer"] == {"correct": 2, "total": 3, "model": "m", "by_type": {
+        "lookup": {"correct": 1, "total": 2}, "not_found": {"correct": 1, "total": 1}}}
+    assert body["eval"]["agent"] is None                       # run not finished
+    assert body["examples"] == [{"id": "q27", "question": "Wipro EPS?"}, {"id": "q13", "question": "TCS growth?"}]
+
+    (tmp_path / "agent_results.json").write_text(json.dumps(rows[:1]), encoding="utf-8")
+    assert client.get("/api/info").json()["eval"]["agent"]["correct"] == 1   # no restart needed
+
+
+def test_examples_exist_in_the_main_question_set():
+    from api.app import EXAMPLE_IDS, example_questions
+    assert [e["id"] for e in example_questions()] == list(EXAMPLE_IDS)

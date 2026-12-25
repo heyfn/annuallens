@@ -6,6 +6,8 @@
 
 Endpoints
   GET  /api/reports              the reports the agent can search, and the LLM mode
+  GET  /api/info                 corpus stats, eval accuracy (read from eval/*_results.json
+                                 whenever they change), example questions from eval/questions.json
   POST /api/ask                  {question, reports?} -> NDJSON stream, one event per line:
                                  {"type": "step", "step": {...}} as the agent works, then
                                  {"type": "answer", "answer": {...}} or {"type": "error", "message"}
@@ -31,7 +33,14 @@ from llm.client import LLMError, RateLimitExhausted
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
+PROCESSED_DIR = ROOT / "data" / "processed"
+EVAL_DIR = ROOT / "eval"
 MODES = ("live", "offline", "fake")
+# Main-set questions the agent answers correctly; their text is read from eval/questions.json,
+# so it matches the eval's exactly and offline mode finds the cached answers.
+EXAMPLE_IDS = ("q27", "q56", "q13")
+# Only the main set's results: the held-out set is never read here.
+EVAL_FILES = {"answer": "answer_results.json", "agent": "agent_results.json"}
 
 
 class ReportRef(BaseModel):
@@ -94,6 +103,37 @@ def present(result: dict) -> dict:
             "retrieval_s": result.get("retrieval_s"), "llm_s": result.get("llm_s")}
 
 
+def corpus_stats(processed_dir: Path = PROCESSED_DIR) -> dict:
+    """Pages from the parsed reports; passages = documents in the search index (large tables
+    are split into row groups, so there are more passages than chunks)."""
+    from retrieval.documents import load_documents  # no models; ~0.5 s
+
+    records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(processed_dir.glob("*_FY*.json"))]
+    return {"reports": len(records), "pages": sum(r["num_pages"] for r in records),
+            "chunks": sum(len(r["chunks"]) for r in records),
+            "passages": len(load_documents(processed_dir)) if records else 0}
+
+
+def eval_summary(path: Path) -> dict | None:
+    """Accuracy from an eval result file, or None while it doesn't exist (run unfinished)."""
+    if not path.is_file():
+        return None
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    by_type: dict[str, list[int]] = {}
+    for r in rows:
+        by_type.setdefault(r["type"], [0, 0])
+        by_type[r["type"]][0] += bool(r["correct"])
+        by_type[r["type"]][1] += 1
+    model = next((r["model"] for r in rows if r.get("model")), None)
+    return {"correct": sum(bool(r["correct"]) for r in rows), "total": len(rows), "model": model,
+            "by_type": {t: {"correct": c, "total": n} for t, (c, n) in by_type.items()}}
+
+
+def example_questions(path: Path = EVAL_DIR / "questions.json") -> list[dict]:
+    questions = {q["id"]: q for q in json.loads(path.read_text(encoding="utf-8"))["questions"]}
+    return [{"id": i, "question": questions[i]["question"]} for i in EXAMPLE_IDS if i in questions]
+
+
 def default_agent_factory(mode: str):
     """reports -> agent. The models load once; each request gets a cheap Agent limited to the
     reports the user picked."""
@@ -137,6 +177,22 @@ def create_app(agent_factory=None, reports: set | None = None, mode: str | None 
     def list_reports():
         return {"mode": mode,
                 "reports": [{"company": c, "fiscal_year": fy, "pdf": pdf_url(c, fy)} for c, fy in sorted(known)]}
+
+    cache: dict = {}
+
+    @app.get("/api/info")
+    def info():
+        if "stats" not in cache:
+            cache["stats"] = corpus_stats(PROCESSED_DIR)
+            cache["examples"] = example_questions(EVAL_DIR / "questions.json")
+        evals = {}
+        for system, name in EVAL_FILES.items():
+            path = EVAL_DIR / name
+            stamp = path.stat().st_mtime if path.is_file() else None
+            if cache.get(system, (0, None))[0] != stamp:  # re-read when the file appears or changes
+                cache[system] = (stamp, eval_summary(path))
+            evals[system] = cache[system][1]
+        return {"stats": cache["stats"], "eval": evals, "examples": cache["examples"]}
 
     @app.post("/api/ask")
     def ask(request: AskRequest):
