@@ -4,12 +4,14 @@ it answers one demo question (Wipro's EPS change); the figures, passages and pag
 up, and the frontend shows a banner saying so.
 """
 import json
+import os
 import time
 
 from agent.agent import Agent
 from llm.client import Reply
 
-DELAY_S = 0.6  # per tool and LLM call, so the streamed steps can be seen arriving
+# Per tool and LLM call, so the streamed steps can be seen arriving; 0 for screenshots.
+DELAY_S = float(os.environ.get("ANNUALLENS_FAKE_DELAY", "0.6"))
 
 
 def _passage(id_, company, fy, page, printed, text):

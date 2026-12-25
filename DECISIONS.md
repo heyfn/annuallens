@@ -1297,6 +1297,40 @@ Each entry: what was chosen, the alternatives, and why.
   while the server runs. Selecting among the indexed reports covers the demo. Upload is the
   first thing to add if the corpus grows.
 
+### 51. Phase 6 frontend: React + Vite + Tailwind, plain JavaScript
+- **Chosen:** `frontend/`, a single page:
+  - report checkboxes, with a link to each PDF;
+  - a question box with the three CLAUDE.md example questions;
+  - the answer with inline citation chips, notes and a source list;
+  - a live timeline of the agent's steps.
+- **Why React over Streamlit:** CLAUDE.md allows Streamlit for a first version, but this is a
+  portfolio project for engineering roles. Streamlit also re-runs the whole script on each
+  interaction, which fights a streamed, step-by-step view.
+- **Vite and Tailwind v4:** no config files beyond `vite.config.js`. In development Vite
+  forwards `/api` to uvicorn, so there is no CORS setup.
+- **Plain JavaScript, not TypeScript:** about 400 lines in five files. Types would add a build
+  step and annotations for little safety at this size. The data shapes are set by the API and
+  covered by its tests.
+- **Citations are linked by the backend.** `api.answer_parts` turns the answer text into text
+  parts and citation parts. The frontend never parses citation strings; it renders the parts.
+  A link opens the PDF at `pdf_page`, and the label shows `printed_page`, or "PDF p. N" when
+  there is none.
+- **Steps are described by the frontend** (`src/steps.js`), mirroring the CLI's `show_step`.
+  Steps name passages S1, S2, …; once the answer arrives they show as page labels, using the
+  ordered source list the API adds.
+- **`?q=<question>`** asks on load. This gives shareable links, and lets a headless browser
+  screenshot a finished answer.
+- **Stop** stops showing the answer. The server still finishes the question, and its answer
+  is cached. Cancelling inside the agent would mean checking a flag between steps, for a
+  rare case.
+- **Tests:**
+  - Vitest for the step descriptions, the Indian-grouped amounts and the NDJSON line
+    splitter.
+  - pytest for the API.
+  - A headless Edge screenshot in fake mode to check the layout.
+  - Vitest must run from an upper-case drive path (`D:\…`). From `d:\…` it loads twice and
+    finds no tests: a Windows path-case quirk, not a code problem.
+
 ### Environment note
 - Python 3.13.6 with torch 2.15.0 (CPU) and docling 2.159.1 installed and imported fine, so
   3.12 was not needed.
