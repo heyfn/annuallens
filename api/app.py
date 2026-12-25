@@ -92,8 +92,8 @@ def present(result: dict) -> dict:
     citations = [{**c, "url": pdf_url(c["company"], c["fiscal_year"], c["pdf_page"])} for c in result["citations"]]
     main, notes = split_notes(result["answer"])
     # Steps name passages S1, S2, ... in this order; the frontend shows their pages instead.
-    sources = [{"label": citation({"metadata": s})["label"],
-                "url": pdf_url(s["company"], s["fiscal_year"], s["pdf_page"])} for s in result.get("sources", [])]
+    sources = [{**citation({"metadata": s}), "url": pdf_url(s["company"], s["fiscal_year"], s["pdf_page"])}
+               for s in result.get("sources", [])]
     return {"answer": result["answer"], "parts": answer_parts(main, citations),
             "notes": [answer_parts(n, citations) for n in notes], "citations": citations, "sources": sources,
             "not_found": result["not_found"], "reason": result.get("reason") or "",

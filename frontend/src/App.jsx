@@ -7,6 +7,7 @@ import { MoonIcon, SunIcon } from './components/icons.jsx'
 import Stats from './components/Stats.jsx'
 import ReportPills, { reportKey } from './components/ReportPills.jsx'
 import Steps from './components/Steps.jsx'
+import WorkCard from './components/WorkCard.jsx'
 import { answerAsText, readShareParams, shareUrl } from './share.js'
 
 const MODE_BANNER = {
@@ -221,6 +222,7 @@ export default function App() {
             onCite={setViewer}
           />
         )}
+        {answer && !answer.not_found && <WorkCard steps={steps} sources={answer.sources} onCite={setViewer} />}
         <Steps steps={steps} sources={answer?.sources ?? []} running={running} />
       </main>
       {viewer && <PdfPanel doc={viewer} onClose={closeViewer} />}

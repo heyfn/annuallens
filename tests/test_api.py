@@ -38,7 +38,8 @@ def test_ask_streams_steps_then_answer_with_linked_citations():
     cite = answer["citations"][0]
     assert cite["label"] == "Wipro FY25, p. 287" and cite["url"] == "/api/pdf/Wipro/FY25#page=273"
     assert {"cite": [0]} in answer["parts"]
-    assert answer["sources"][0] == {"label": "Wipro FY25, p. 287", "url": "/api/pdf/Wipro/FY25#page=273"}
+    assert answer["sources"][0] == {"company": "Wipro", "fiscal_year": "FY25", "printed_page": "287", "pdf_page": 273,
+                                    "label": "Wipro FY25, p. 287", "url": "/api/pdf/Wipro/FY25#page=273"}
     assert answer["notes"] and "restated" in json.dumps(answer["notes"])
 
 
