@@ -4,12 +4,14 @@
 English. AnnualLens finds the figures in the reports, does any arithmetic with a calculator
 instead of the LLM, and cites the exact page for every number.
 
+![AnnualLens answering a TCS revenue-growth question: the answer cites TCS FY25 p. 179, and the card below shows the two values found and the calculation (2,55,324 − 2,40,893) / 2,40,893 × 100 = 5.99%](docs/screenshot.png)
+
 Corpus: Infosys, TCS and Wipro, FY24 and FY25. That is 6 integrated annual reports,
 2,399 pages and 11,245 indexed passages.
 
 ## Results
 
-Evaluated on 61 hand-checked questions with verified answers and source pages, in four
+Evaluated on 61 questions verified against the source PDFs, each with its answer and source pages, in four
 types: 32 lookup, 9 calculation, 8 cross-year and 8 cross-company, plus 4 that are not
 answerable from the reports.
 - Numeric answers count as correct within 1%.
@@ -60,28 +62,45 @@ AnnualLens is built so that every number in an answer can be checked:
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Ingestion["Ingestion (once per report)"]
-        PDF["Annual report PDFs<br/>data/raw"] --> DOC["Docling parse<br/>text, tables, pictures<br/>(cached as JSON)"]
-        DOC --> CHK["Chunker<br/>by section heading;<br/>tables as rows/columns;<br/>pdf_page + printed_page"]
-        CHK --> QC["Text-quality check<br/>broken font maps flagged"]
-        QC --> IDX["Index<br/>BM25 (rank_bm25)<br/>bge-small vectors<br/>(Chroma storage, exact search)"]
+flowchart TB
+    subgraph Ingestion["Ingestion: once per report"]
+        direction TB
+        PDF["Annual report PDFs"] --> DOC["Docling parse"]
+        DOC --> CHK["Chunk by section"]
+        CHK --> QC["Text-quality check"]
+        QC --> IDX["BM25 + vector index"]
     end
 
-    subgraph Agent["Agent (per question)"]
-        Q["Question"] --> PLAN["1 Plan (LLM)<br/>values to find per<br/>company + year,<br/>calculations"]
-        PLAN --> RET["2 Retrieve<br/>BM25 + vector, RRF,<br/>MiniLM reranker,<br/>company/year filters"]
-        RET --> EXT["3 Extract (LLM)<br/>values + source passage;<br/>verified in code"]
-        EXT --> RES["4 Resolve (code)<br/>consolidated first;<br/>restated figures win"]
-        RES --> CALC["5 Calculate (code)<br/>AST-whitelisted calculator,<br/>unit conversion"]
-        CALC --> COMP["6 Compose (LLM)<br/>answer with [S#] markers;<br/>citations added in code"]
+    subgraph Agent["Agent: per question"]
+        direction TB
+        Q["User question"] --> PLAN["1 Plan (LLM)"]
+        PLAN --> RET["2 Hybrid retrieve + rerank"]
+        RET --> EXT["3 Extract values (LLM)"]
+        EXT --> RES["4 Resolve basis, restatements"]
+        RES --> CALC["5 Safe calculator"]
+        CALC --> COMP["6 Compose cited answer"]
     end
 
+    subgraph App["App"]
+        direction TB
+        API["FastAPI step stream"] --> UI["React UI"]
+    end
+
+    LLM["Groq LLM client"]
     IDX --> RET
-    LLM["LLM client<br/>Groq gpt-oss-120b<br/>(Gemini Flash fallback,<br/>retries, disk cache)"] -.-> PLAN & EXT & COMP
-    COMP --> API["FastAPI<br/>streams steps as NDJSON"]
-    API --> UI["React + Tailwind UI<br/>citations open the PDF page"]
+    LLM -.-> PLAN
+    LLM -.-> EXT
+    LLM -.-> COMP
+    COMP --> API
 ```
+
+## Screenshots
+
+![Home page: corpus stats, eval accuracy, report filters and example questions](docs/home.png)
+*Home page: corpus stats and eval accuracy, report filters by company and year, and example questions.*
+
+![The agent's step timeline for a TCS revenue-growth question](docs/agent-steps.png)
+*The agent's steps for one question: plan, three filtered searches, values read from passages, picking values, and the calculation.*
 
 ## Pipeline stages
 
@@ -256,7 +275,7 @@ The full log, with alternatives and measurements, is in [DECISIONS.md](DECISIONS
 Needs Python 3.11+ and Node 20.19+. Everything runs on CPU, and the LLMs are free tiers.
 
 ```powershell
-git clone <repo-url> annuallens
+git clone https://github.com/heyfn/annuallens.git
 cd annuallens
 python -m venv .venv
 .venv\Scripts\Activate.ps1
